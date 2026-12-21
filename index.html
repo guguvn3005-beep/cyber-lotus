@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CYBER LOTUS — Capítulo 1: Último Contrato</title>
+<title>CYBER LOTUS — Demo 0.1 · Capítulo 1: Último Contrato</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05030d;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#f1eaff;touch-action:none;overscroll-behavior:none}
@@ -44,7 +44,20 @@ button{font-family:inherit;cursor:pointer}
 @keyframes chromeSweep{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
 @keyframes neonPulse{0%,100%{text-shadow:0 0 12px #d946ef,0 0 36px #7c3aed,3px 3px 0 rgba(34,211,238,.45)}50%{text-shadow:0 0 22px #e879f9,0 0 64px #a855f7,3px 3px 0 rgba(34,211,238,.8)}82%{opacity:1}84%{opacity:.72}86%{opacity:1}}
 #logo span{background:linear-gradient(100deg,#f0abfc,#e879f9 30%,#fff 52%,#22d3ee 78%,#f0abfc);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chromeSweep 4.6s ease-in-out infinite reverse}
-#tagline{color:#e9d5ff;font-size:clamp(11px,1.5vw,14px);margin:6px 0 12px;letter-spacing:.16em;text-transform:uppercase}
+#tagline{color:#e9d5ff;font-size:clamp(11px,1.5vw,14px);margin:6px 0 12px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+#demoBadge{display:inline-block;vertical-align:top;margin:8px 0 0 10px;padding:3px 11px 4px;font-size:13px;font-style:normal;font-weight:900;letter-spacing:.34em;text-indent:.34em;color:#a5f3fc;-webkit-text-fill-color:#a5f3fc;background:linear-gradient(120deg,rgba(8,47,61,.72),rgba(58,16,110,.55));-webkit-background-clip:border-box;background-clip:border-box;border:1px solid #22d3ee;border-radius:999px;box-shadow:0 0 14px rgba(34,211,238,.55),inset 0 0 10px rgba(34,211,238,.25);transform:rotate(-3deg);filter:none}
+#demoVersion{position:absolute;left:50%;transform:translateX(-50%);bottom:2.2%;color:#c4b5fd;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 4px #000;pointer-events:none;background:rgba(10,4,30,.55);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:4px 14px;white-space:nowrap;backdrop-filter:blur(4px)}
+#demoVersion b{color:#67e8f9}
+body.compact #demoBadge{font-size:10px;margin-top:4px;padding:2px 8px 3px}
+body.compact #demoVersion{font-size:9.5px;bottom:1.2%}
+.chapterCard{width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer}
+.chapterCard:hover,.chapterCard:focus{border-color:#22d3ee;box-shadow:0 0 16px rgba(34,211,238,.35)}
+.demoList{margin:10px 0;padding:0;list-style:none}
+.demoList li{padding:7px 0 7px 24px;position:relative;color:#ede9fe;line-height:1.45;font-size:15px;border-bottom:1px solid rgba(217,70,239,.18)}
+.demoList li::before{content:"◆";position:absolute;left:2px;color:#22d3ee;font-size:11px;top:11px}
+.demoList b{color:#fff}
+.demoKicker{color:#67e8f9;font-size:12px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;margin-bottom:2px}
+body.compact .demoList li{font-size:13px;padding:5px 0 5px 22px}
 #menuInfo{position:absolute;right:3%;bottom:4%;text-align:right;color:#f5d0fe;font-size:13px;text-shadow:0 1px 4px #000;max-width:44%;background:linear-gradient(120deg,rgba(24,6,56,.55),rgba(8,3,24,.35));border:1px solid rgba(240,171,252,.35);border-right:3px solid #22d3ee;padding:8px 12px;backdrop-filter:blur(5px)}
 #menuInfo b{color:#fbbf24}
 #panel{background:rgba(6,3,18,.88)}
@@ -189,11 +202,12 @@ body.compact #dlgText{font-size:14px}body.compact #dlgMain{min-height:78px;paddi
         <path d="M112 38 C94 40 78 50 68 64 C88 64 104 55 112 38Z"/>
         <path d="M22 68 Q60 80 98 68" stroke-linecap="round"/>
       </g><circle cx="60" cy="40" r="4.5" fill="#fff"/></svg>
-      <div id="logo">CYBER<br><span>LOTUS</span></div>
-      <div id="tagline">Capítulo 1 · Último Contrato · Velmora, 2196</div>
+      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">DEMO</em></div>
+      <div id="tagline">Capítulo 1 · Último Contrato</div>
       <div id="menuBtns"></div>
     </div>
     <div id="menuInfo"></div>
+    <div id="demoVersion"><b>Demo 0.1</b> — Capítulo 1: Último Contrato</div>
   </div>
   <div id="panel" class="overlay"><div id="panelBox"></div></div>
   <div id="dialogue" class="overlay">
@@ -236,7 +250,7 @@ function defaultSave(){return{started:false,ark:60,difficulty:'normal',checkpoin
  contracts:{drone:{n:0,claimed:false},stealth:{n:0,claimed:false},parry:{n:0,claimed:false}},
  cleared:{boss:false,farm:false,moto:false},visited:{},collected:{},
  stats:{kills:0,stealthKills:0,parries:0,deaths:0},
- settings:{music:0.5,sfx:0.8,shake:true,particles:1,hudSize:1,hudOpacity:0.92,swap:false,showTouch:true}}}
+ settings:{music:0.5,sfx:0.8,shake:true,particles:1,hudSize:1,hudOpacity:0.92,swap:false,showTouch:true,demoSeen:false}}}
 var save=defaultSave();
 try{var raw=localStorage.getItem(SAVE_KEY);
  if(raw){var p=JSON.parse(raw),d=defaultSave();
@@ -605,17 +619,21 @@ function playerDie(){if(!player||player.dead)return;player.dead=true;player.hp=0
    '<button class="btn primary" onclick="respawn()">Voltar ao Beco da Nix</button>'+backBtn())},1100)}
 function respawn(){mode='story';player=newPlayer(300);loadRoom('hub',300,true);
  state='game';showGameUI();toast('BECO DA NIX','Checkpoint restaurado. Vida cheia.')}
-function bossDefeated(){save.cleared.boss=true;persist();boss.active=false;$('bossBar').style.display='none';
- var ark=Math.round(400*DIFF[save.difficulty].ark);save.ark+=ark;
- var rank=player.hp>maxHP()*0.65?'S':player.hp>maxHP()*0.4?'A':player.hp>maxHP()*0.2?'C':'D';
+function bossDefeated(){save.cleared.boss=true;boss.active=false;$('bossBar').style.display='none';
+ var ark=Math.round(400*DIFF[save.difficulty].ark);save.ark+=ark;persist();
+ var rank=player.hp>=maxHP()?'P':player.hp>maxHP()*0.65?'S':player.hp>maxHP()*0.4?'A':player.hp>maxHP()*0.2?'C':'D';
  setTimeout(function(){
   if(!save.unlocked.double)applyUnlock('double',false);
-  panel('<h2>CAPÍTULO 1 COMPLETO</h2><p>O Executor V-01 cai. No peito dele, um núcleo com o símbolo de uma flor: <b>LOTUS</b>. A Nix fica em silêncio no rádio por três segundos inteiros. A Roux, pela primeira vez, também.</p>'+
+  panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>FIM DA DEMO — CAPÍTULO 1 COMPLETO</h2><p>O Executor V-01 cai. No peito dele, um núcleo com o símbolo de uma flor: <b>LOTUS</b>. A Nix fica em silêncio no rádio por três segundos inteiros. A Roux, pela primeira vez, também.</p>'+
    '<p>“Isso não era um contrato comum, Kael. Era um teste... e o Nó Cego sussurrou seu nome quando ele caiu.” — Nix</p><p>“TESTE APROVADO, PARCEIRO! Agora bora gastar esse ARK!” — Roux</p>'+
-   '<div class="grid2"><div class="card">Ranking<br><span class="rank">'+rank+'</span></div>'+
-   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Novo implante: SALTO DUPLO</span></div></div>'+
-   '<p>Capítulos 2–6 em desenvolvimento. Velmora continua aberta: contratos, Farm Zone e moto te esperam.</p>'+
+   '<div class="grid2"><div class="card">Ranking do chefe<br><span class="rank">'+rank+'</span></div>'+
+   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK · Novo implante: SALTO DUPLO</span></div>'+
+   '<div class="card">Tempo desta sessão<br><b>'+fmtTime(runStats.t)+'</b><br><span class="sub">Abates na sessão: '+runStats.kills+'</span></div>'+
+   '<div class="card">Dificuldade<br><b>'+DIFF[save.difficulty].name+'</b><br><span class="sub">Mortes no save: '+save.stats.deaths+' · Parries perfeitos: '+save.stats.parries+'</span></div></div>'+
+   '<p><b>Obrigado por jogar a demo.</b> Na versão completa, a história continua nos Capítulos 2–6: novos distritos de Velmora e além, chefes como Mantis, General Raven, O Vazio e o TITAN-09 na campanha — e três finais: Humanidade, Evolução ou O Vazio.</p>'+
+   '<p>Enquanto isso, Velmora continua aberta nesta demo: contratos, Farm Zone, fuga de moto e o Pátio Azul te esperam. Seu progresso fica salvo neste aparelho.</p>'+
    '<button class="btn primary" onclick="respawn()">Continuar explorando Velmora</button>'+
+   '<button class="btn" onclick="startFarm()">Farm Zone — 6 ondas e o TITAN-09</button>'+
    '<button class="btn" onclick="showChapters()">Mapa dos capítulos</button>'+backBtn())},1400)}
 
 /* ---------- COMBATE ---------- */
@@ -3399,8 +3417,8 @@ function updateHUD(){if(!player)return;var p=player;
   if(boss.ref.dead){boss.active=false;$('bossBar').style.display='none'}}}
 function menuButtons(){var b=[];
  if(save.started)b.push('<button class="btn primary" onclick="startGame(true)">Continuar<small>'+(save.cleared.boss?'Capítulo 1 completo — Velmora aberta':'Capítulo 1: Último Contrato')+' · '+save.ark+' ARK</small></button>');
- b.push('<button class="btn'+(save.started?'':' primary')+'" onclick="confirmNewGame()">Novo jogo<small>Capítulo 1 completo em Velmora</small></button>');
- b.push('<button class="btn" onclick="showChapters()">Capítulos<small>Mapa da campanha ELYSIUM (6 capítulos)</small></button>');
+ b.push('<button class="btn'+(save.started?'':' primary')+'" onclick="confirmNewGame()">Novo jogo<small>Demo: Capítulo 1 completo em Velmora</small></button>');
+ b.push('<button class="btn" onclick="showChapters()">Capítulos<small>Cap. 1 jogável na demo · 2–6 na versão completa</small></button>');
  b.push('<button class="btn" onclick="startFarm()">Farm Zone<small>6 ondas · TITAN-09 no final</small></button>');
  b.push('<button class="btn" onclick="startMoto()">Fuga de moto<small>2200m contra a ORDEM ZERO</small></button>');
  b.push('<button class="btn" onclick="showShop(false)">Oficina da Mika<small>Upgrades e braço mecânico</small></button>');
@@ -3426,14 +3444,21 @@ function pickDifficultyPanel(){panel('<h2>Dificuldade</h2><p>Inimigos batem fort
  '<button class="btn danger" onclick="newGame(\'mayhem\')">Mayhem<small>Rankings D/C/A/S/P e dor de verdade</small></button>'+backBtn())}
 function newGame(diff){var st=save.settings;save=defaultSave();save.settings=st;
  save.difficulty=diff;save.started=true;armIndex=0;persist();startGame(false)}
-function showChapters(){var h='<h2>Campanha — ELYSIUM</h2><p>Seis capítulos planejados. O Capítulo 1 está jogável por completo; os demais estão em desenvolvimento, sem fingir o contrário.</p><div class="grid2">';
+function showChapters(){var h='<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Campanha — ELYSIUM</h2><p>Esta demo traz o <b>Capítulo 1 jogável por completo</b>. Os Capítulos 2–6 fazem parte da versão completa e estão em desenvolvimento — toque num deles para ver o que vem por aí.</p><div class="grid2">';
  CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=c.n===1;
-  h+='<div class="card'+(open?'':' locked')+'"><b>Capítulo '+c.n+' — '+c.name+'</b>'+
+  h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+(open?'startGame(true)':'showChapterLocked('+c.n+')')+'"><b>Capítulo '+c.n+' — '+c.name+'</b>'+
    '<div class="sub">Chefe: '+c.boss+'<br>'+c.desc+'<br><b style="color:'+(done?'#4ade80':open?'#f0abfc':'#a78bfa')+'">'+
-   (done?'✓ COMPLETO':open?'▶ JOGÁVEL':'EM DESENVOLVIMENTO')+'</b></div></div>'});
+   (done?'✓ COMPLETO NA DEMO':open?'▶ JOGÁVEL NA DEMO':'NA VERSÃO COMPLETA · EM DESENVOLVIMENTO')+'</b></div></button>'});
  h+='</div>';
- if(save.started)h+='<button class="btn primary" onclick="startGame(true)">Jogar Capítulo 1</button>';
+ h+='<button class="btn primary" onclick="startGame(true)">'+(save.started?'Continuar o Capítulo 1':'Jogar o Capítulo 1 da demo')+'</button>';
  panel(h+backBtn())}
+function showChapterLocked(n){var c=CHAPTERS.filter(function(x){return x.n===n})[0];if(!c){showChapters();return}
+ panel('<div class="demoKicker">Versão completa · em desenvolvimento</div><h2>Capítulo '+c.n+' — '+c.name+'</h2>'+
+  '<p>'+c.desc+'</p><p>Chefe previsto: <b>'+c.boss+'</b>.</p>'+
+  '<p>Este capítulo ainda não está jogável: ele faz parte da <b>versão completa</b> de CYBER LOTUS, que continua a história depois do Executor V-01 com novos distritos, chefes e os três finais — Humanidade, Evolução ou O Vazio.</p>'+
+  '<p>Na demo de hoje você joga o Capítulo 1 inteiro em Velmora, com Farm Zone, fuga de moto, contratos e o Pátio Azul.</p>'+
+  '<button class="btn primary" onclick="startGame(true)">'+(save.started?'Continuar o Capítulo 1':'Jogar o Capítulo 1 da demo')+'</button>'+
+  '<button class="btn" onclick="showChapters()">← Voltar ao mapa de capítulos</button>'+backBtn())}
 var SHOP=[{id:'hp',name:'OSIRIS FRAME — Vida',desc:'+25 de vida máxima por nível.',base:120,max:4},
  {id:'dmg',name:'Lâmina de energia',desc:'+18% de dano por nível.',base:140,max:4},
  {id:'energy',name:'Célula do braço',desc:'+25 de energia máxima por nível.',base:100,max:3},
@@ -3479,7 +3504,7 @@ function claimContract(id,fromGame){var c=CONTRACTS[id],st=save.contracts[id];
 function closePanelToGame(){state=mode==='moto'?'moto':'game';showGameUI()}
 function showCodex(){var u=save.unlocked;
  function row(name,keys,desc,got){return '<div class="card'+(got?'':' locked')+'"><b>'+name+'</b> <span class="sub">'+keys+'</span><div class="sub">'+desc+(got?'':'<br><b>Ainda não desbloqueado.</b>')+'</div></div>'}
- panel('<h2>Códice de Velmora</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Códice de Velmora</h2>'+
  '<p><b>Objetivo:</b> atravesse os distritos interconectados — Beco da Nix → Rua das Antenas → Mercado das Agulhas → Viaduto do Nó Cego → Nó Cego (mundo virtual) → Instalação Vanthra — e derrote o <b>Executor V-01</b>. Atalhos ligam os distritos de volta ao hub.</p>'+
  '<h3>Combate</h3><div class="grid2">'+
  row('Lâmina de energia','ATACAR / J','Combo de 3 cortes ligado ao movimento, funciona no ar. Acerte para encher a energia do braço.',true)+
@@ -3499,7 +3524,7 @@ function showCodex(){var u=save.unlocked;
  backBtn())}
 function showSettings(){var s=save.settings;
  function sw(id,label){return '<label class="row">'+label+'<button class="switch '+(s[id]?'on':'')+'" onclick="toggleSetting(\''+id+'\')">'+(s[id]?'LIGADO':'DESLIGADO')+'</button></label>'}
- panel('<h2>Configurações</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Configurações</h2>'+
  '<label class="row">Dificuldade<select onchange="setDifficulty(this.value)">'+
   Object.keys(DIFF).map(function(k){return '<option value="'+k+'"'+(save.difficulty===k?' selected':'')+'>'+DIFF[k].name+'</option>'}).join('')+'</select></label>'+
  '<label class="row">Música<input type="range" min="0" max="1" step="0.05" value="'+s.music+'" oninput="setVol(\'music\',this.value)"></label>'+
@@ -3513,6 +3538,8 @@ function showSettings(){var s=save.settings;
  '<button class="btn" onclick="goFullscreen()">⛶ Tela cheia + paisagem</button>'+
  '<button class="btn" onclick="toggleRotate()">⟳ Girar tela (paisagem forçada)</button>'+
  (player&&(state==='panel')?'<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>':'')+
+ '<button class="btn" onclick="showDemoIntro()">Sobre esta demo<small>O que a Demo 0.1 inclui</small></button>'+
+ '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Demo 0.1 · Capítulo 1: Último Contrato<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>Versão em desenvolvimento: os Capítulos 2–6 chegam na versão completa. O progresso fica salvo neste aparelho.</p>'+
  backBtn())}
 function toggleSetting(id){save.settings[id]=!save.settings[id];persist();
  refreshTouchButtons();showSettings()}
@@ -3543,6 +3570,19 @@ function pauseGame(){if(state!=='game'&&state!=='moto')return;prevState=state;st
 function resumeGame(){state=prevState==='moto'?'moto':'game';showGameUI()}
 function restartCurrent(){if(mode==='farm')startFarm();
  else if(mode==='moto')startMoto();else startGame(true)}
+/* cartão inicial da demo */
+function dismissDemoIntro(){save.settings.demoSeen=true;persist();showMenu()}
+function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Demo 0.1</h2>'+
+ '<p>Você está jogando a <b>demo</b> de CYBER LOTUS: uma versão em desenvolvimento, com o Capítulo 1 completo para testar combate, exploração e história.</p>'+
+ '<ul class="demoList">'+
+ '<li><b>Capítulo 1: Último Contrato</b> — distritos interconectados de Velmora: Beco da Nix, Rua das Antenas, Mercado das Agulhas, Viaduto, Nó Cego e Instalação Vanthra.</li>'+
+ '<li><b>Chefe Executor V-01</b>, parry perfeito, fadiga, stealth, braço mecânico e implantes para desbloquear.</li>'+
+ '<li><b>Farm Zone</b> com 6 ondas e o TITAN-09, <b>fuga de moto</b>, contratos por ARK e o duelo do Pátio Azul.</li>'+
+ '<li>Os Capítulos 2–6, novos distritos e os três finais fazem parte da <b>versão completa</b>.</li></ul>'+
+ '<p><b>Recomendado:</b> celular deitado (paisagem), de preferência em tela cheia. No teclado: A/D, Espaço, J, K, L, F, G.</p>'+
+ '<p>Seu progresso fica <b>salvo neste aparelho</b> — pode fechar e continuar depois pelo menu.</p>'+
+ (save.started?'<button class="btn primary" onclick="save.settings.demoSeen=true;persist();startGame(true)">Continuar o Capítulo 1</button>':'')+
+ '<button class="btn'+(save.started?'':' primary')+'" onclick="dismissDemoIntro()">'+(save.started?'Ir ao menu':'Jogar a demo')+'</button>')}
 /* diálogo */
 function startDialogue(list,onDone){dialogue={list:list,i:0,onDone:onDone};
  prevState=state;state='dialogue';
@@ -3607,6 +3647,7 @@ function frame(ts){requestAnimationFrame(frame);
  pressed={}}
 player=newPlayer(300);
 refreshTouchButtons();showMenu();applyLandscape();
+if(!save.settings.demoSeen)showDemoIntro();
 requestAnimationFrame(frame);
 </script>
 </body>
