@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CYBER LOTUS — Demo 0.1.1 · Capítulo 1: Último Contrato</title>
+<title>CYBER LOTUS — Versão 1.0 · ELYSIUM</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05030d;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#f1eaff;touch-action:none;overscroll-behavior:none}
@@ -137,6 +137,9 @@ body.swapped #btns{right:auto;left:2%;transform-origin:bottom left}
 #btnGrapple{width:52px;height:52px;right:246px;bottom:158px;font-size:9.5px;border-color:#a3e635}
 #btnCrouch{width:52px;height:52px;right:244px;bottom:26px;font-size:9.5px}
 #btnCrouch.on{background:rgba(8,145,178,.9)}
+#btnNeuro{width:52px;height:52px;right:246px;bottom:284px;font-size:9px;border-color:#f0abfc}
+#btnEmp{width:52px;height:52px;right:180px;bottom:284px;font-size:9px;border-color:#fbbf24}
+#btnTemp{width:52px;height:52px;right:114px;bottom:284px;font-size:9px;border-color:#2dd4bf}
 #btnMantis{width:58px;height:58px;right:172px;bottom:192px;font-size:10px;border-color:#67e8f9;background:radial-gradient(circle at 32% 26%,rgba(103,232,249,.45),rgba(8,80,110,.55) 58%,rgba(8,20,50,.75))}
 #interactBtn{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);display:none;min-height:48px;padding:10px 22px;background:rgba(58,16,110,.92);border:2px solid #22d3ee;color:#fff;font-weight:900;font-size:15px;border-radius:999px;pointer-events:auto;z-index:15;box-shadow:0 0 22px rgba(34,211,238,.55)}
 #dialogue{background:linear-gradient(transparent 50%,rgba(4,2,14,.94) 78%);z-index:20}
@@ -198,6 +201,9 @@ body.compact #dlgText{font-size:14px}body.compact #dlgMain{min-height:78px;paddi
       <div class="tbtn" id="btnGrapple" role="button" aria-label="Gancho">GANCHO</div>
       <div class="tbtn" id="btnCrouch" role="button" aria-label="Furtivo">FURTIVO</div>
       <div class="tbtn" id="btnMantis" role="button" aria-label="Mantis Blades">MANTIS</div>
+      <div class="tbtn" id="btnNeuro" role="button" aria-label="NEUROBLITZ">NEURO<br>BLITZ</div>
+      <div class="tbtn" id="btnEmp" role="button" aria-label="Pulso EMP">EMP</div>
+      <div class="tbtn" id="btnTemp" role="button" aria-label="Temporal Shift">TEMPO<br>RAL</div>
     </div>
     <button id="interactBtn"></button>
   </div>
@@ -213,12 +219,12 @@ body.compact #dlgText{font-size:14px}body.compact #dlgMain{min-height:78px;paddi
         <path d="M112 38 C94 40 78 50 68 64 C88 64 104 55 112 38Z"/>
         <path d="M22 68 Q60 80 98 68" stroke-linecap="round"/>
       </g><circle cx="60" cy="40" r="4.5" fill="#fff"/></svg>
-      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">DEMO</em></div>
-      <div id="tagline">Capítulo 1 · Último Contrato</div>
+      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.0</em></div>
+      <div id="tagline">ELYSIUM · Velmora, 2196</div>
       <div id="menuBtns"></div>
     </div>
     <div id="menuInfo"></div>
-    <div id="demoVersion"><b>Demo 0.1.1</b> — Capítulo 1: Último Contrato</div>
+    <div id="demoVersion"><b>Versão definitiva 1.0</b> — 6 capítulos · 3 finais · Farm Zone · moto</div>
   </div>
   <div id="panel" class="overlay"><div id="panelBox"></div></div>
   <div id="dialogue" class="overlay">
@@ -256,10 +262,10 @@ window.addEventListener('error',function(e){var b=$('errBox');b.style.display='b
 /* ---------- SAVE ---------- */
 var SAVE_KEY='cyberlotus_velmora_v2';
 function defaultSave(){return{started:false,ark:60,difficulty:'normal',checkpoint:'hub',
- unlocked:{dodge:false,parry:false,arm:false,shield:false,proj:false,heavy:false,grapple:false,airdash:false,wallrun:false,double:false,mantis:false},
+ unlocked:{dodge:false,parry:false,arm:false,shield:false,proj:false,heavy:false,grapple:false,airdash:false,wallrun:false,double:false,mantis:false,neuro:false,emp:false,temporal:false},
  upgrades:{hp:0,dmg:0,energy:0,pulso:0,escudo:0,projetil:0},
- contracts:{drone:{n:0,claimed:false},stealth:{n:0,claimed:false},parry:{n:0,claimed:false}},
- cleared:{boss:false,farm:false,moto:false},visited:{},collected:{},memories:{},
+ contracts:{drone:{n:0,claimed:false},stealth:{n:0,claimed:false},parry:{n:0,claimed:false},finisher:{n:0,claimed:false}},
+ cleared:{boss:false,farm:false,moto:false,ch2:false,ch3:false,ch4:false,ch5:false,ch6:false},ending:null,freeChapters:false,skills:{reflexo:0,vampiro:0,passo:0,nucleo:0,furia:0},visited:{},collected:{},memories:{},
  stats:{kills:0,stealthKills:0,parries:0,deaths:0},
  settings:{music:0.5,sfx:0.8,shake:true,particles:1,hudSize:1,hudOpacity:0.92,swap:false,showTouch:true,demoSeen:false}}}
 var save=defaultSave();
@@ -274,7 +280,7 @@ try{var raw=localStorage.getItem(SAVE_KEY);
   save.stats=Object.assign(d.stats,p.stats||{});
   save.settings=Object.assign(d.settings,p.settings||{});
   save.visited=p.visited||{};save.collected=p.collected||{};
-  save.memories=p.memories||{};
+  save.memories=p.memories||{};save.skills=Object.assign(d.skills,p.skills||{});save.ending=p.ending||null;save.freeChapters=!!p.freeChapters;
   if(['easy','normal','mayhem'].indexOf(save.difficulty)<0)save.difficulty='normal';
   save.ark=Math.max(0,Math.floor(+save.ark||0));
   save.settings.particles=clamp(Math.floor(+save.settings.particles||0),0,2);
@@ -327,7 +333,7 @@ function startMusic(){if(musicTimer||!AC)return;musicTimer=setInterval(function(
  if(!AC||save.settings.music<=0)return;var s=musicStep%8;
  var theme=(typeof roomCur!=='undefined'&&roomCur)?roomCur.theme:'street';
  var transpose={hub:1,street:1,market:1.122,viaduct:0.944,virtual:0.841,
-  facility:0.891,arena:1.189,duel:0.749}[theme]||1;
+  facility:0.891,arena:1.189,duel:0.749,lab:0.92,fortress:0.81,void:0.71,foundry:0.86,lotus:1.06}[theme]||1;
  var intense=(typeof boss!=='undefined'&&boss.active)||
   (typeof mode!=='undefined'&&mode==='moto');
  tone(BASS[s]*transpose,0.34,'triangle',intense?0.19:0.15,null,musicGain);
@@ -356,7 +362,7 @@ function prunePressed(){
  Object.keys(pressed).forEach(function(k){
   if(globalT-pressed[k]>INPUT_BUFFER)delete pressed[k]})}
 var KEYMAP={j:'atk',z:'atk',k:'heavy',x:'heavy',l:'dodge',c:'dodge',shift:'dodge',f:'parry',u:'parry',
- g:'arm',i:'arm',q:'swap',r:'grapple',e:'interact',enter:'interact',t:'mantis',v:'mantis'};
+ g:'arm',i:'arm',q:'swap',r:'grapple',e:'interact',enter:'interact',t:'mantis',v:'mantis',n:'neuro',b:'emp',m:'temporal'};
 window.addEventListener('keydown',function(e){initAudio();
  var k=e.key.toLowerCase();
  if([' ','arrowup','arrowdown','arrowleft','arrowright'].indexOf(k)>=0)e.preventDefault();
@@ -388,7 +394,7 @@ function bindBtn(id,name){var el=$(id);
 bindBtn('btnAtk','atk');bindBtn('btnJump','jump');bindBtn('btnDodge','dodge');
 bindBtn('btnParry','parry');bindBtn('btnHeavy','heavy');bindBtn('btnArm','arm');
 bindBtn('btnSwap','swap');bindBtn('btnGrapple','grapple');bindBtn('btnCrouch','crouchToggle');
-bindBtn('btnMantis','mantis');
+bindBtn('btnMantis','mantis');bindBtn('btnNeuro','neuro');bindBtn('btnEmp','emp');bindBtn('btnTemp','temporal');
 (function(){var zone=$('joyZone'),base=$('joyBase'),knob=$('joyKnob'),ox=0,oy=0;
  function local(e){var r=$('wrap').getBoundingClientRect();
   if(document.body.classList.contains('rotated'))
@@ -427,6 +433,9 @@ var UNLOCK_INFO={
  airdash:{name:'AIR DASH',desc:'Esquiva no ar vira impulso aéreo. Uma vez por salto.'},
  wallrun:{name:'WALL RUN',desc:'Corra contra uma parede para subir por ela. Pule para sair com salto de parede.'},
  double:{name:'SALTO DUPLO',desc:'Pule de novo no ar. Cortesia do Executor.'},
+ neuro:{name:'NEUROBLITZ',desc:'Acelera Kael: o mundo desacelera, você fica mais rápido e bate mais forte por 3s. Custa 40 de energia. Botão NEUROBLITZ / N.'},
+ emp:{name:'PULSO EMP',desc:'Explosão eletromagnética que quebra a fadiga de todos os inimigos ao redor. Custa 35 de energia. Botão EMP / B.'},
+ temporal:{name:'TEMPORAL SHIFT',desc:'Rebobina Kael 3 segundos: volta à posição e à vida de antes. Custa 45 de energia. Botão TEMPORAL / M.'},
  mantis:{name:'MANTIS BLADES',desc:'Lâminas duplas de antebraço: combo de 4 cortes rapidíssimos com rastros gêmeos. Botão MANTIS / T. Durante a esquiva, vira corte atravessando o inimigo.'}};
 var ARM_VARIANTS=[{id:'pulso',name:'PULSO',cost:30,unlock:'arm'},
  {id:'escudo',name:'ESCUDO',cost:25,unlock:'shield'},
@@ -440,7 +449,13 @@ var ENEMY_TYPES={
  brute:{hp:175,poise:130,speed:82,dmg:24,ark:45,h:120,kind:'brute',name:'Gorila Blindado'},
  duelist:{hp:300,poise:165,speed:225,dmg:18,ark:170,h:98,kind:'duelist',name:'DUELISTA DA ORDEM ZERO',cd:2.2},
  boss:{hp:680,poise:230,speed:185,dmg:20,ark:400,h:108,kind:'boss',name:'EXECUTOR V-01'},
- titan:{hp:950,poise:320,speed:62,dmg:30,ark:600,h:196,kind:'titan',name:'TITAN-09'}};
+ titan:{hp:950,poise:320,speed:62,dmg:30,ark:600,h:196,kind:'titan',name:'TITAN-09'},
+ stalker:{hp:58,poise:44,speed:235,dmg:15,ark:26,h:84,kind:'melee',name:'Perseguidor Vanthra'},
+ hexer:{hp:64,poise:48,speed:100,dmg:13,ark:30,h:86,kind:'ranged',name:'Oráculo do Nó',cd:1.5},
+ mantisBoss:{hp:760,poise:240,speed:295,dmg:19,ark:650,h:104,kind:'mantis',name:'MANTIS'},
+ raven:{hp:900,poise:270,speed:215,dmg:21,ark:800,h:108,kind:'raven',name:'GENERAL RAVEN'},
+ vazio:{hp:1020,poise:300,speed:170,dmg:22,ark:950,h:110,kind:'vazio',name:'O VAZIO'},
+ lotus:{hp:1350,poise:360,speed:240,dmg:24,ark:1500,h:112,kind:'lotus',name:'LOTUS'}};
 var THEMES={
  hub:{sky:['#160636','#3b0a5e','#701a75'],far:'#1e0a45',mid:'#2a1058',near:'#170838',neon:'#f0abfc',neon2:'#22d3ee',seed:11,signs:['VELMORA','MIKA 24H','ARK','LOTUS','NIX.SYS']},
  street:{sky:['#0b0630','#2e1065','#831843'],far:'#1c0b4a',mid:'#2a1266',near:'#150833',neon:'#e879f9',neon2:'#38bdf8',seed:23,signs:['VANTHRA','NOODLES 9','VELMORA','HOTEL LUX','ARK BANK']},
@@ -449,9 +464,14 @@ var THEMES={
  virtual:{sky:['#020617','#082f2e','#134e4a'],far:'#04202a',mid:'#06333a',near:'#02141c',neon:'#2dd4bf',neon2:'#a3e635',seed:53,signs:['NÓ CEGO','ERRO 2196','LOTUS.SYS','//VAZIO']},
  facility:{sky:['#0a0a1e','#1e1b4b','#450a0a'],far:'#171233',mid:'#221a4d',near:'#0d0924',neon:'#fb7185',neon2:'#a78bfa',seed:67,signs:['VANTHRA SYSTEMS','ORDEM ZERO','SETOR 7','PROIBIDO']},
  arena:{sky:['#16041e','#450a0a','#701a75'],far:'#2a0a33',mid:'#3a0f45',near:'#1c0624',neon:'#f43f5e',neon2:'#f0abfc',seed:71,signs:['EXECUTOR','VANTHRA','LOTUS']},
- duel:{sky:['#01040f','#031a33','#0a2f52'],far:'#062544',mid:'#0a3358',near:'#04182e',neon:'#38bdf8',neon2:'#e879f9',seed:83,signs:['ORDEM ZERO','DUELO','PÁTIO AZUL']}};
+ duel:{sky:['#01040f','#031a33','#0a2f52'],far:'#062544',mid:'#0a3358',near:'#04182e',neon:'#38bdf8',neon2:'#e879f9',seed:83,signs:['ORDEM ZERO','DUELO','PÁTIO AZUL']},
+ lab:{sky:['#03131f','#0a2a3a','#134e4a'],far:'#072233',mid:'#0b3547',near:'#04141f',neon:'#2dd4bf',neon2:'#67e8f9',seed:97,signs:['LABORATÓRIO 9','VANTHRA','MANTIS','NÃO TOCAR']},
+ fortress:{sky:['#14060a','#3a0a14','#5b1030'],far:'#2a0a16',mid:'#3d1022',near:'#180510',neon:'#fb7185',neon2:'#fbbf24',seed:101,signs:['ORDEM ZERO','ZONA FORTIFICADA','RAVEN','ALERTA']},
+ void:{sky:['#010208','#0a0630','#1e0a4a'],far:'#0a0630',mid:'#150a45',near:'#05031a',neon:'#a78bfa',neon2:'#2dd4bf',seed:103,signs:['//VAZIO','MEMÓRIAS MORTAS','LOTUS.SYS','SEM SAÍDA']},
+ foundry:{sky:['#160a04','#3a1a06','#5b2408'],far:'#2a1408',mid:'#3d1e0a',near:'#180c04',neon:'#fb923c',neon2:'#f43f5e',seed:107,signs:['FUNDIÇÃO TITAN','CONSÓRCIOS','TITAN-09','PERIGO']},
+ lotus:{sky:['#12041f','#2e0a4a','#701a75'],far:'#220a3d',mid:'#33105c',near:'#150733',neon:'#f0abfc',neon2:'#ffffff',seed:109,signs:['LOTUS','FLORESCER','ELYSIUM','2196']}};
 function room(id,name,sub,theme,w,objective){return{id:id,name:name,sub:sub,theme:theme,w:w,objective:objective,
- platforms:[],blocks:[],anchors:[],doors:[],enemies:[],npcs:[],pickups:[],signs:[],radio:[],gravity:2100}}
+ platforms:[],blocks:[],anchors:[],doors:[],enemies:[],npcs:[],pickups:[],signs:[],radio:[],crates:[],gravity:2100}}
 function buildRooms(){var R={};
  var hub=room('hub','BECO DA NIX','Esconderijo do trio · Velmora','hub',1700,'Fale com Nix, Roux e Mika → Rua das Antenas');
  hub.platforms=[[250,360,220],[620,300,200],[1050,350,240],[1380,250,220]];
@@ -537,29 +557,119 @@ function buildRooms(){var R={};
  du.platforms=[[330,352,210],[960,352,210]];
  du.enemies=[['duelist',1080]];
  du.doors=[{x:80,to:'viaduct',tx:620,label:'← Viaduto'}];
- du.pickups=[[430,318,'heal'],[1060,318,'ark']];
+ du.pickups=[[430,318,'heal'],[1060,318,'ark'],[760,430,'memory','duelo']];
  du.signs=[[750,'DUELO · ORDEM ZERO','#38bdf8'],[1080,'DUELISTA','#e879f9']];
  du.radio=[{who:'NIX',text:'Pátio Azul, Kael. Um Duelista da ORDEM ZERO guarda esse lugar. Combo de cortes, dash que atravessa você e uma estrela magenta — parry nela e devolve o presente. Seu terceiro corte joga ele pra cima: mantém no ar.'},{who:'ROUX',text:'DUELO! Se perder eu nunca mais deixo você esquecer!'}];
  R.duelo=du;
+
+ /* ===== CAPITULOS 2-6 (versao definitiva) ===== */
+ function CR(id,name,sub,theme,w,obj,plats,blocks,anchors,enemies,doors,pickups,signs,radio,crates,grav){
+  var r=room(id,name,sub,theme,w,obj);r.platforms=plats;r.blocks=blocks;r.anchors=anchors;
+  r.enemies=enemies;r.doors=doors;r.pickups=pickups;r.signs=signs;r.radio=radio;r.crates=crates||[];
+  if(grav)r.gravity=grav;R[id]=r;return r}
+ var PL=[[380,350,220],[820,290,200],[1240,345,240],[1680,285,210],[2100,340,230],[2380,250,220]];
+ var PLB=[[300,345,220],[980,345,220],[640,255,220]];
+ CR('lab','LABORATÓRIO 9 — ECOS DA MÁQUINA','Capítulo 2 · androides que lembram de você','lab',2700,
+  'Atravesse o laboratório e enfrente MANTIS →',PL,[[1060,385,60,85],[1920,385,60,85]],
+  [[700,160],[1500,150],[2250,155]],
+  [['android',720],['stalker',1150],['hexer',1550],['android',1980],['drone',2300]],
+  [{x:70,to:'hub',tx:300,label:'Elevador: Beco da Nix'},{x:2600,to:'boss2',tx:180,label:'Câmara: MANTIS →'}],
+  [[470,315,'ark'],[1320,310,'heal'],[1760,250,'energy'],[2220,305,'ark'],[2490,212,'memory','lab']],
+  [[700,'ECOS DA MÁQUINA','#2dd4bf'],[2600,'MANTIS','#67e8f9']],
+  [{who:'NIX',text:'Laboratório 9. Os androides daqui foram treinados com as suas gravações de combate, Kael. Eles lembram de você... mesmo sem nunca terem te visto.'},
+   {who:'ROUX',text:'Então eles sabem que vão apanhar! EDUCADOS!'}],[560,1450,2050]);
+ CR('boss2','CÂMARA MANTIS','Capítulo 2 · a lâmina que aprendeu com você','lab',1500,'Derrote MANTIS',
+  PLB,[],[[750,150]],[['mantisBoss',1150]],
+  [{x:80,to:'lab',tx:2500,label:'← Laboratório'},{x:1420,to:'fortress',tx:140,label:'Capítulo 3: Zona Fortificada →'}],
+  [[430,318,'heal']],[[750,'MANTIS','#67e8f9']],
+  [{who:'NIX',text:'Ela copia seu ritmo, Kael. Quebra o padrão: parry, Gorilla, dash cortante. Não seja previsível — eu sei que você consegue.'}],[]);
+ CR('fortress','ZONA FORTIFICADA — ORDEM DE SILÊNCIO','Capítulo 3 · a ORDEM ZERO caça Kael','fortress',2800,
+  'Cruze a zona fortificada e enfrente o General RAVEN →',PL,[[1020,380,60,90],[1860,380,60,90]],
+  [[1150,160],[1980,150]],
+  [['sniper',760],['trooper',1180],['stalker',1600],['brute',2050],['duelist',2400]],
+  [{x:70,to:'hub',tx:300,label:'Elevador: Beco da Nix'},{x:2700,to:'boss3',tx:180,label:'Comando: GENERAL RAVEN →'}],
+  [[470,315,'ark'],[1320,310,'energy'],[1760,250,'heal'],[2220,305,'ark'],[2490,212,'memory','fortress']],
+  [[900,'ORDEM DE SILÊNCIO','#fb7185'],[2700,'GENERAL RAVEN','#fbbf24']],
+  [{who:'ROUX',text:'Zona fortificada da ORDEM ZERO! Finalmente gente que atira de volta com estilo! O Raven tá no comando, parceiro — capa vermelha, ego do tamanho de Velmora.'},
+   {who:'NIX',text:'Atiradores nos telhados e um Duelista de guarda. Eu marco as miras; você decide quem cai primeiro.'}],[620,1500,2180]);
+ CR('boss3','COMANDO RAVEN','Capítulo 3 · silêncio por decreto','fortress',1500,'Derrote o GENERAL RAVEN',
+  PLB,[],[[750,150]],[['raven',1150]],
+  [{x:80,to:'fortress',tx:2600,label:'← Zona Fortificada'},{x:1420,to:'void',tx:140,label:'Capítulo 4: Nó Cego Profundo →'}],
+  [[430,318,'heal']],[[750,'GENERAL RAVEN','#fb7185']],
+  [{who:'NIX',text:'Raven some e aparece atrás de você. Ouve o teleporte, Kael — e quando ele chamar reforço, limpa rápido.'}],[]);
+ CR('void','NÓ CEGO PROFUNDO — MEMÓRIAS MORTAS','Capítulo 4 · o Vazio devora lembranças','void',2700,
+  'Atravesse o Nó Cego profundo. Algumas memórias são suas →',PL,[[900,260,44,210],[1620,250,44,220]],
+  [[620,140],[1240,130],[1960,140]],
+  [['hexer',760],['drone',1180],['stalker',1580],['android',2020],['hexer',2350]],
+  [{x:70,to:'hub',tx:300,label:'Sair: Beco da Nix'},{x:2600,to:'boss4',tx:180,label:'Coração do Nó: O VAZIO →'}],
+  [[470,315,'energy'],[1320,310,'ark'],[1760,250,'heal'],[2220,305,'energy'],[2490,212,'memory','void']],
+  [[900,'MEMÓRIAS MORTAS','#a78bfa'],[2600,'O VAZIO','#2dd4bf']],
+  [{who:'NIX',text:'Aqui embaixo o Nó Cego guarda o que Velmora quis esquecer. Se você ouvir a sua própria voz chamando... não segue. Segue a minha. Só a minha.'},
+   {who:'KAEL',color:'#3b0764',face:'K',text:'Sempre, Nix.'}], [560,1450,2050],1250);
+ CR('boss4','CORAÇÃO DO NÓ','Capítulo 4 · o que resta quando tudo é apagado','void',1500,'Derrote O VAZIO',
+  PLB,[],[[750,150]],[['vazio',1150]],
+  [{x:80,to:'void',tx:2500,label:'← Nó Cego Profundo'},{x:1420,to:'foundry',tx:140,label:'Capítulo 5: Fundição TITAN →'}],
+  [[430,318,'heal']],[[750,'O VAZIO','#a78bfa']],
+  [{who:'NIX',text:'Ele flutua e apaga o chão com pulsos. Pula os pulsos, quebra a fadiga e traz nossas memórias de volta, Kael.'}],[],1250);
+ CR('foundry','FUNDIÇÃO TITAN — O PESO DA CONSCIÊNCIA','Capítulo 5 · a máquina de guerra desperta','foundry',2800,
+  'Cruze a fundição e enfrente o TITAN-09 →',PL,[[1020,380,60,90],[1860,380,60,90]],
+  [[1150,160],[1980,150]],
+  [['brute',760],['android',1200],['sniper',1620],['stalker',2050],['brute',2420]],
+  [{x:70,to:'hub',tx:300,label:'Elevador: Beco da Nix'},{x:2700,to:'boss5',tx:180,label:'Pátio de testes: TITAN-09 →'}],
+  [[470,315,'heal'],[1320,310,'ark'],[1760,250,'energy'],[2220,305,'heal'],[2490,212,'memory','foundry']],
+  [[900,'FUNDIÇÃO TITAN','#fb923c'],[2700,'TITAN-09','#f43f5e']],
+  [{who:'ROUX',text:'Fundição dos Consórcios! Cheiro de metal quente e decisão ruim! O TITAN-09 tá acordando no pátio de testes, parceiro — dessa vez é pra valer!'},
+   {who:'NIX',text:'Ele aprendeu com a Farm Zone, Kael. Mais rápido, mais bravo. Quebra a fadiga e não fica embaixo dele.'}],[620,1500,2180]);
+ CR('boss5','PÁTIO DE TESTES TITAN','Capítulo 5 · consciência com 40 toneladas','foundry',1500,'Derrote o TITAN-09',
+  PLB,[],[[750,150]],[['titan',1150]],
+  [{x:80,to:'foundry',tx:2600,label:'← Fundição'},{x:1420,to:'lotus',tx:140,label:'Capítulo 6: Jardim LOTUS →'}],
+  [[430,318,'heal']],[[750,'TITAN-09','#fb923c']],
+  [{who:'ROUX',text:'ELE TÁ CAINDO DE NOVO! SAI DE BAIXO, PARCEIRO!'}],[]);
+ CR('lotus','JARDIM LOTUS — FLORESCER NO VAZIO','Capítulo 6 · onde a flor decide','lotus',2700,
+  'Atravesse o Jardim e enfrente LOTUS →',PL,[[1060,385,60,85],[1920,385,60,85]],
+  [[700,160],[1500,150],[2250,155]],
+  [['duelist',760],['stalker',1200],['hexer',1620],['android',2050],['stalker',2380]],
+  [{x:70,to:'hub',tx:300,label:'Elevador: Beco da Nix'},{x:2600,to:'boss6',tx:180,label:'Núcleo: LOTUS →'}],
+  [[470,315,'heal'],[1320,310,'energy'],[1760,250,'ark'],[2220,305,'heal'],[2490,212,'memory','lotus']],
+  [[900,'FLORESCER NO VAZIO','#f0abfc'],[2600,'LOTUS','#ffffff']],
+  [{who:'NIX',text:'O Jardim LOTUS, Kael. Tudo que a Vanthra plantou em você floresce aqui. Depois dessa porta, a escolha é sua: Humanidade, Evolução... ou o Vazio.'},
+   {who:'ROUX',text:'Escolhe com o coração, parceiro. Eu cubro você em qualquer final!'}],[560,1450,2050]);
+ CR('boss6','NÚCLEO LOTUS','Capítulo 6 · três finais esperam','lotus',1500,'Derrote LOTUS e escolha o final',
+  PLB,[],[[750,150]],[['lotus',1150]],
+  [{x:80,to:'lotus',tx:2500,label:'← Jardim LOTUS'}],
+  [[430,318,'heal']],[[750,'LOTUS','#f0abfc']],
+  [{who:'NIX',text:'É ela, Kael. A flor que eles plantaram na sua cabeça. Corta... e depois decide o que nasce no lugar.'}],[]);
+ /* caixas destrutiveis nos distritos do Cap. 1 */
+ R.street.crates=[600,1750];R.market.crates=[900,2050];R.viaduct.crates=[1000,2150];
+ R.facility.crates=[700,2200];R.hub.crates=[1050];
+ /* porta do Cap. 1 para o Cap. 2 */
+ bo.doors.push({x:1420,to:'lab',tx:140,label:'Capítulo 2: Laboratório 9 →'});
  return R}
 var CHAPTERS=[
  {n:1,name:'Último Contrato',boss:'Executor V-01',desc:'Velmora, distritos baixos e a primeira lâmina da Vanthra.',done:function(){return save.cleared.boss}},
- {n:2,name:'Ecos da Máquina',boss:'Mantis',desc:'Laboratórios e androides que lembram de você.',done:null},
- {n:3,name:'Ordem de Silêncio',boss:'General Raven',desc:'A ORDEM ZERO caça Kael pelas zonas fortificadas.',done:null},
- {n:4,name:'Memórias Mortas',boss:'O Vazio',desc:'O Nó Cego devora lembranças. Algumas são suas.',done:null},
- {n:5,name:'O Peso da Consciência',boss:'TITAN-09',desc:'A máquina de guerra dos Consórcios desperta.',done:null},
- {n:6,name:'Florescer no Vazio',boss:'LOTUS',desc:'Três finais: Humanidade, Evolução ou O Vazio.',done:null}];
+ {n:2,name:'Ecos da Máquina',boss:'Mantis',desc:'Laboratórios e androides que lembram de você.',done:function(){return save.cleared.ch2}},
+ {n:3,name:'Ordem de Silêncio',boss:'General Raven',desc:'A ORDEM ZERO caça Kael pelas zonas fortificadas.',done:function(){return save.cleared.ch3}},
+ {n:4,name:'Memórias Mortas',boss:'O Vazio',desc:'O Nó Cego devora lembranças. Algumas são suas.',done:function(){return save.cleared.ch4}},
+ {n:5,name:'O Peso da Consciência',boss:'TITAN-09',desc:'A máquina de guerra dos Consórcios desperta.',done:function(){return save.cleared.ch5}},
+ {n:6,name:'Florescer no Vazio',boss:'LOTUS',desc:'Três finais: Humanidade, Evolução ou O Vazio.',done:function(){return save.cleared.ch6}}];
 var CONTRACTS={
  drone:{name:'Olhos no Céu',goal:6,reward:180,desc:'Destrua 6 drones em qualquer distrito ou na Farm Zone.'},
  stealth:{name:'Silêncio de Velmora',goal:4,reward:220,desc:'Faça 4 execuções furtivas (agachado, atrás do inimigo).'},
- parry:{name:'Reflexo de Lótus',goal:8,reward:260,desc:'Acerte 8 parries perfeitos.'}};
+ parry:{name:'Reflexo de Lótus',goal:8,reward:260,desc:'Acerte 8 parries perfeitos.'},
+ finisher:{name:'Pétala Final',goal:5,reward:300,desc:'Execute 5 finalizadores em inimigos atordoados.'}};
 var MEMORY_LORE={
  hub:{title:'Fragmento I — Beco',who:'NIX',text:'Esse fragmento é meu, Kael. De quando eu ainda tinha um corpo pra voltar. Guarda ele pra mim?'},
  street:{title:'Fragmento II — Antenas',who:'ROUX',text:'Achei um igual uma vez e vendi por munição... tá, dessa vez guarda. A Nix fez aquela cara.'},
  market:{title:'Fragmento III — Agulhas',who:'NIX',text:'Memória vendida no mercado negro. Alguém pagou pra esquecer isso. Eu prefiro lembrar por eles.'},
  viaduct:{title:'Fragmento IV — Linha 9',who:'ROUX',text:'Isso aí brilha igual olho de drone. Se explodir, eu nunca te conheci, parceiro.'},
  virtual:{title:'Fragmento V — Nó Cego',who:'NIX',text:'Kael... esse fragmento tem a sua voz. De antes. Não ouve agora. Por favor.'},
- facility:{title:'Fragmento VI — Setor 7',who:'NIX',text:'O último pedaço do arquivo LOTUS neste distrito. Eles estavam testando você há muito tempo.'}};
+ facility:{title:'Fragmento VI — Setor 7',who:'NIX',text:'O último pedaço do arquivo LOTUS neste distrito. Eles estavam testando você há muito tempo.'},
+ duelo:{title:'Fragmento VII — Pátio Azul',who:'ROUX',text:'O Duelista guardava isso no bolso. Troféu de quem ele venceu... ou lembrete de quem ele era.'},
+ lab:{title:'Fragmento VIII — Laboratório 9',who:'NIX',text:'Gravações suas lutando, Kael. Eles estudaram cada corte. A Mantis nasceu dessas fitas.'},
+ fortress:{title:'Fragmento IX — Silêncio',who:'ROUX',text:'Ordens do Raven: apagar o nome do Kael de todos os registros. Tarde demais, general.'},
+ void:{title:'Fragmento X — Memórias Mortas',who:'NIX',text:'Essa memória é minha de verdade. De antes da rede. Guarda ela onde o Vazio não alcança: com você.'},
+ foundry:{title:'Fragmento XI — Fundição',who:'ROUX',text:'Placa do primeiro TITAN. Eles testaram consciência numa máquina de guerra. Gênios do mal, né?'},
+ lotus:{title:'Fragmento XII — Jardim',who:'NIX',text:'A última pétala, Kael. Quando florescer, você decide o que ela significa. Eu confio em você.'}};
 function contractProgress(id){
  var c=CONTRACTS[id],st=save.contracts[id];
  if(c&&st&&!st.claimed&&st.n===c.goal){
@@ -568,7 +678,7 @@ function contractProgress(id){
   SFX.unlock()}}
 /* ---------- ESTADO ---------- */
 var state='menu',prevState='menu',mode='story',globalT=0,gameActive=false;
-var rooms=buildRooms(),roomCur=rooms.hub,player=null,enemies=[],projectiles=[],particles=[],floaters=[],pickups=[],ghosts=[],shockwaves=[];
+var rooms=buildRooms(),roomCur=rooms.hub,player=null,enemies=[],projectiles=[],particles=[],floaters=[],pickups=[],ghosts=[],shockwaves=[],crates=[];
 var cam={x:0,y:0,shake:0,zoom:1},boss={active:false,ref:null},combo={n:0,t:0};
 var hitstop=0,slowmo=0,runStats={t:0,kills:0},farmWave=0,farmState='idle',moto=null;
 var dialogue={list:[],i:0,onDone:null},radioQueue=[],radioT=0,toastTimer=null,interactTarget=null;
@@ -578,7 +688,7 @@ function newPlayer(x){return{x:x,y:GROUND,vx:0,vy:0,dir:1,hp:maxHP(),energy:maxE
  atkT:0,atkStep:0,mantisStep:0,atkId:0,atkHitDone:false,bufferAtk:false,bufferMantis:false,heavyT:0,
  dodgeT:0,dodgeCd:0,parryT:0,parryCd:0,counterT:0,invulnT:0,hurtT:0,dead:false,
  crouch:false,animT:0,runT:0,shieldT:0,armCd:0,grappleT:0,grappleX:0,grappleY:0,grappleCd:0,landT:0,
- dashSlashT:0,dodgeWindowT:0,atkKind:'sword',lean:0,stretch:1,dropT:0,stepPhase:0,wasRunning:false}}
+ dashSlashT:0,dodgeWindowT:0,atkKind:'sword',lean:0,stretch:1,dropT:0,stepPhase:0,wasRunning:false,neuroT:0,implCd:0,snaps:[],snapT:0}}
 function spawnEnemy(type,x){var t=ENEMY_TYPES[type],d=DIFF[save.difficulty];
  var e={type:type,kind:t.kind,name:t.name,x:x,y:type==='drone'?GROUND-150:GROUND,homeX:x,
   vx:0,vy:0,dir:-1,hp:Math.round(t.hp*d.hp),maxHp:Math.round(t.hp*d.hp),
@@ -605,7 +715,7 @@ function updateRadio(dt){var el=$('radio');
   el.style.borderLeftColor=rl.who==='ROUX'?'#fb923c':'#22d3ee';
   el.innerHTML='<b style="color:'+(rl.who==='ROUX'?'#fdba74':'#67e8f9')+'">'+rl.who+' ▸</b> '+rl.text;
   el.style.display='block';radioT=4.2}}
-function gainEnergy(n){if(player)player.energy=clamp(player.energy+n,0,maxEnergy())}
+function gainEnergy(n){if(player)player.energy=clamp(player.energy+n*(1+0.25*(save.skills.nucleo||0)),0,maxEnergy())}
 function armVariant(){return ARM_VARIANTS[armIndex]}
 function unlockedArms(){return ARM_VARIANTS.filter(function(v){return save.unlocked[v.unlock]})}
 
@@ -620,7 +730,9 @@ function loadRoom(id,tx,keepPlayer){roomCur=rooms[id];enemies=[];projectiles=[];
  /* porta alta: nasce na plataforma da porta */
  for(var i=0;i<roomCur.doors.length;i++){var dr=roomCur.doors[i];
   if(Math.abs(dr.x-player.x)<90&&dr.y)player.y=dr.y}
- roomCur.enemies.forEach(function(en){if(id==='boss'&&save.cleared.boss)return;spawnEnemy(en[0],en[1])});
+ crates=(roomCur.crates||[]).map(function(cx){return{x:cx,hp:2,dead:false,t:rand(0,6)}});
+ var bossInfo=BOSS_ROOMS[id];
+ roomCur.enemies.forEach(function(en){if(bossInfo&&save.cleared[bossInfo.key])return;spawnEnemy(en[0],en[1])});
  roomCur.pickups.forEach(function(pk,idx){var key=id+':'+idx;
   if(pk[2]==='unlock'&&save.unlocked[pk[3]])return;
   if(pk[2]==='memory'&&save.memories[pk[3]])return;
@@ -631,11 +743,12 @@ function loadRoom(id,tx,keepPlayer){roomCur=rooms[id];enemies=[];projectiles=[];
  showDistrictCard(roomCur.name,roomCur.sub);
  $('objective').textContent=roomCur.name+' — '+roomCur.objective;
  if(!save.visited[id]){save.visited[id]=true;persist();radio(roomCur.radio)}
- if(id==='boss'&&!save.cleared.boss){var b=enemies[0];
-  if(b){boss.active=true;boss.ref=b;$('bossName').textContent='EXECUTOR V-01';
-   $('bossSub').textContent='LÂMINA SUPREMA DA VANTHRA';$('bossBar').style.display='block';cine(2.4);zoomPulse=0.12;
-   bossSplash={name:'EXECUTOR V-01',sub:'LÂMINA SUPREMA DA VANTHRA',start:globalT}}}
- if(id==='hub'){save.checkpoint='hub';persist()}
+ if(bossInfo&&!save.cleared[bossInfo.key]){var b=enemies[0];
+  if(b){boss.active=true;boss.ref=b;$('bossName').textContent=bossInfo.name;
+   $('bossSub').textContent=bossInfo.sub;$('bossBar').style.display='block';cine(2.4);zoomPulse=0.12;
+   bossSplash={name:bossInfo.name,sub:bossInfo.sub,start:globalT};
+   if(b.type==='titan'){b.y=GROUND-420;b.vy=0;b.state='falling'}}}
+ if(id==='hub'||CH_START_ROOMS.indexOf(id)>=0){save.checkpoint=id;persist()}
  refreshTouchButtons();updateHUD()}
 function startGame(fromCheckpoint){mode='story';gameActive=true;save.started=true;persist();
  player=newPlayer(300);runStats={t:0,kills:0};
@@ -653,13 +766,15 @@ function startGame(fromCheckpoint){mode='story';gameActive=true;save.started=tru
 function startFarm(){mode='farm';gameActive=true;save.started=true;persist();
  player=newPlayer(300);runStats={t:0,kills:0};farmWave=0;farmState='intro';
  loadRoom('farm',300,true);enemies=[];
- $('objective').textContent='FARM ZONE — sobreviva às 6 ondas';
+ $('objective').textContent='FARM ZONE — sobreviva às 10 ondas';
  state='game';showGameUI();
- startDialogue([{who:'ROUX',color:'#431407',face:'R',text:'FARM ZONE, BABY! Seis ondas de sucata ambulante pra você fatiar! E na última... bom, algo BEM grande cai do céu. Não fica embaixo, tá?'},{who:'NIX',color:'#082f3d',face:'N',text:'Eu monitoro as assinaturas de calor daqui. Respira, Kael. Uma onda de cada vez.'}],
+ startDialogue([{who:'ROUX',color:'#431407',face:'R',text:'FARM ZONE, BABY! Dez ondas de sucata ambulante pra você fatiar! E na última... bom, algo BEM grande cai do céu. Não fica embaixo, tá?'},{who:'NIX',color:'#082f3d',face:'N',text:'Eu monitoro as assinaturas de calor daqui. Respira, Kael. Uma onda de cada vez.'}],
   function(){state='game';showGameUI();nextFarmWave()})}
 var FARM_WAVES=[['melee','melee','trooper'],['trooper','drone','melee','melee'],
- ['android','drone','drone','melee'],['brute','trooper','trooper'],
- ['sniper','duelist','drone','melee'],['titan']];
+ ['android','drone','drone','melee'],['stalker','stalker','trooper','drone'],
+ ['brute','trooper','trooper'],['hexer','android','stalker','drone'],
+ ['sniper','duelist','drone','melee'],['brute','stalker','hexer','trooper'],
+ ['duelist','android','android','sniper'],['titan']];
 function nextFarmWave(){farmWave++;
  if(farmWave>FARM_WAVES.length){finishFarm();return}
  farmState='fighting';enemies=[];
@@ -684,24 +799,26 @@ function playerDie(){if(!player||player.dead)return;player.dead=true;player.hp=0
  setTimeout(function(){if(state==='menu')return;
   panel('<h2 style="color:#fb7185">SINAL PERDIDO</h2><p>“Kael... seu sinal sumiu por onze segundos. Onze. Eu contei cada um. A Roux te arrastou de volta. Não faz isso com a gente de novo.” — Nix</p>'+
    '<p>ARK mantido: <b style="color:#fbbf24">'+save.ark+'</b> · Mortes: '+save.stats.deaths+'</p>'+
-   '<button class="btn primary" onclick="respawn()">Voltar ao Beco da Nix</button>'+backBtn())},1100)}
-function respawn(){mode='story';player=newPlayer(300);loadRoom('hub',300,true);
- state='game';showGameUI();toast('BECO DA NIX','Checkpoint restaurado. Vida cheia.')}
+   '<button class="btn primary" onclick="respawn()">Voltar ao checkpoint</button>'+backBtn())},1100)}
+function respawn(){mode='story';player=newPlayer(300);
+ var cp=rooms[save.checkpoint]?save.checkpoint:'hub';
+ loadRoom(cp,cp==='hub'?300:200,true);
+ state='game';showGameUI();toast('CHECKPOINT','Vida cheia. A Nix e a Roux respiraram de novo.')}
+function rankFor(){return player.hp>=maxHP()?'P':player.hp>maxHP()*0.65?'S':
+ player.hp>maxHP()*0.4?'A':player.hp>maxHP()*0.2?'C':'D'}
 function bossDefeated(){save.cleared.boss=true;boss.active=false;$('bossBar').style.display='none';
  var ark=Math.round(400*DIFF[save.difficulty].ark);save.ark+=ark;persist();
- var rank=player.hp>=maxHP()?'P':player.hp>maxHP()*0.65?'S':player.hp>maxHP()*0.4?'A':player.hp>maxHP()*0.2?'C':'D';
+ var rank=rankFor();
  setTimeout(function(){
   if(!save.unlocked.double)applyUnlock('double',false);
-  panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>FIM DA DEMO — CAPÍTULO 1 COMPLETO</h2><p>O Executor V-01 cai. No peito dele, um núcleo com o símbolo de uma flor: <b>LOTUS</b>. A Nix fica em silêncio no rádio por três segundos inteiros. A Roux, pela primeira vez, também.</p>'+
-   '<p>“Isso não era um contrato comum, Kael. Era um teste... e o Nó Cego sussurrou seu nome quando ele caiu.” — Nix</p><p>“TESTE APROVADO, PARCEIRO! Agora bora gastar esse ARK!” — Roux</p>'+
+  panel('<div class="demoKicker">Capítulo 1 completo</div><h2>ÚLTIMO CONTRATO — CUMPRIDO</h2><p>O Executor V-01 cai. No peito dele, um núcleo com o símbolo de uma flor: <b>LOTUS</b>. A Nix fica em silêncio no rádio por três segundos inteiros. A Roux, pela primeira vez, também.</p>'+
+   '<p>“Isso não era um contrato comum, Kael. Era um teste... e o Nó Cego sussurrou seu nome quando ele caiu.” — Nix</p><p>“TESTE APROVADO, PARCEIRO! Agora bora pro Laboratório 9!” — Roux</p>'+
    '<div class="grid2"><div class="card">Ranking do chefe<br><span class="rank">'+rank+'</span></div>'+
    '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK · Novo implante: SALTO DUPLO</span></div>'+
    '<div class="card">Tempo desta sessão<br><b>'+fmtTime(runStats.t)+'</b><br><span class="sub">Abates na sessão: '+runStats.kills+'</span></div>'+
    '<div class="card">Dificuldade<br><b>'+DIFF[save.difficulty].name+'</b><br><span class="sub">Mortes no save: '+save.stats.deaths+' · Parries perfeitos: '+save.stats.parries+'</span></div></div>'+
-   '<p><b>Obrigado por jogar a demo.</b> Na versão completa, a história continua nos Capítulos 2–6: novos distritos de Velmora e além, chefes como Mantis, General Raven, O Vazio e o TITAN-09 na campanha — e três finais: Humanidade, Evolução ou O Vazio.</p>'+
-   '<p>Enquanto isso, Velmora continua aberta nesta demo: contratos, Farm Zone, fuga de moto e o Pátio Azul te esperam. Seu progresso fica salvo neste aparelho.</p>'+
-   '<button class="btn primary" onclick="respawn()">Continuar explorando Velmora</button>'+
-   '<button class="btn" onclick="startFarm()">Farm Zone — 6 ondas e o TITAN-09</button>'+
+   '<button class="btn primary" onclick="startChapter(2)">Capítulo 2: Ecos da Máquina →</button>'+
+   '<button class="btn" onclick="respawn()">Voltar ao Beco da Nix</button>'+
    '<button class="btn" onclick="showChapters()">Mapa dos capítulos</button>'+backBtn())},1400)}
 
 /* ---------- COMBATE ---------- */
@@ -717,7 +834,9 @@ function damageEnemy(e,dmg,kind){if(e.dead)return;
  e.recoilT=0.24;e.recoilDir=p?p.dir:1;
  var poiseDmg=kind==='heavy'?30:kind==='parry'?48:kind==='counter'?34:kind==='arm'?22:
   kind==='launcher'?20:kind==='spike'?26:kind==='dashslash'?16:kind==='mantis'?7:9;
- var heavyBody=(e.kind==='titan'||e.kind==='boss');
+ var heavyBody=(e.kind==='titan'||e.kind==='boss'||BOSS_KIND_CH[e.kind]);
+ if(player&&player.neuroT>0&&kind!=='stealth')dmg*=1.35;
+ if(combo.n>=10&&kind!=='stealth')dmg*=1+0.07*(save.skills.furia||0);
  if(kind==='launcher'&&e.kind!=='drone'){
   e.airborne=true;e.slamFall=false;e.state='launched';
   e.vy=heavyBody?-300:(e.kind==='brute'?-520:-860);
@@ -747,7 +866,7 @@ function damageEnemy(e,dmg,kind){if(e.dead)return;
   floater(e.x,e.y-e.h-26,'ATORDOADO!','#fbbf24',true);SFX.parry();hitstop=Math.max(hitstop,0.05)}
  else if(kind==='heavy'||kind==='counter'){e.hurtT=0.45;if(!e.airborne)e.vx=p.dir*(kind==='heavy'?340:260)}
  else if(e.kind==='duelist')e.hurtT=Math.max(e.hurtT,0.15);
- else if(e.kind!=='brute'&&e.kind!=='boss'&&e.kind!=='titan')e.hurtT=0.22}
+ else if(e.kind!=='brute'&&e.kind!=='boss'&&e.kind!=='titan'&&!BOSS_KIND_CH[e.kind])e.hurtT=0.22}
 function killEnemy(e,kind){e.dead=true;e.deadT=0;e.hp=0;runStats.kills++;save.stats.kills++;
  if(e.type==='drone'){save.contracts.drone.n++;contractProgress('drone')}
  if(kind==='stealth'){save.stats.stealthKills++;save.contracts.stealth.n++;contractProgress('stealth');
@@ -758,9 +877,11 @@ function killEnemy(e,kind){e.dead=true;e.deadT=0;e.hp=0;runStats.kills++;save.st
  burst(e.x,e.y-e.h*0.5,'#f0abfc',14,240,0.5,400);
  spawnFlash(e.x,e.y-e.h*0.5,e.kind==='titan'||e.kind==='boss'?210:96,'#e879f9');
  shockwaves.push({x:e.x,y:e.y-e.h*0.5,r:10,max:e.kind==='titan'?300:130,t:0,color:'#e879f9'});
- if(e.kind==='boss'||e.kind==='titan'){cine(1.3);zoomPulse=0.1;slowmo=Math.max(slowmo,0.5)}
- gainEnergy(10);SFX.boom();shake(e.kind==='titan'||e.kind==='boss'?16:4);
+ if(e.kind==='boss'||e.kind==='titan'||BOSS_KIND_CH[e.kind]){cine(1.3);zoomPulse=0.1;slowmo=Math.max(slowmo,0.5)}
+ gainEnergy(10);SFX.boom();shake(e.kind==='titan'||e.kind==='boss'||BOSS_KIND_CH[e.kind]?16:4);
  if(e.kind==='boss')bossDefeated();
+ else if(mode==='story'&&e.type==='titan')chapterBossDefeated(5);
+ else if(mode==='story'&&BOSS_KIND_CH[e.kind])chapterBossDefeated(BOSS_KIND_CH[e.kind]);
  if(mode==='farm')checkWaveClear()}
 function checkWaveClear(){if(mode!=='farm'||farmState!=='fighting')return;
  if(enemies.every(function(e){return e.dead})){farmState='between';
@@ -806,12 +927,16 @@ function hurtPlayer(dmg,fromX,attacker){var p=player;
 function meleeHitbox(range,height){var p=player;
  return{x:p.x+p.dir*range*0.55,y:p.y-52,w:range,h:height||96}}
 function tryMeleeHits(range,dmg,kind){var hb=meleeHitbox(range,168),hitAny=false;
+ breakCrates(hb);
  enemies.forEach(function(e){if(e.dead||e.lastAtkId===player.atkId)return;
   var ey=e.y-e.h/2;
   if(Math.abs(e.x-hb.x)<hb.w/2+26&&Math.abs(ey-hb.y)<hb.h/2+e.h/2){
    e.lastAtkId=player.atkId;hitAny=true;
    var finalKind=kind;
    if(e.stunT>0&&(kind==='sword'||kind==='heavy')){finalKind='finisher';e.stunT=0;hitstop=Math.max(hitstop,0.09);shake(8);
+    save.contracts.finisher.n++;contractProgress('finisher');
+    if(save.skills.vampiro){player.hp=clamp(player.hp+6*save.skills.vampiro,0,maxHP());
+     floater(player.x,player.y-126,'+'+(6*save.skills.vampiro)+' VIDA','#4ade80',false)}
     cine(0.7);zoomPulse=Math.max(zoomPulse,0.1);slowmo=Math.max(slowmo,0.38);impactFlash=1;
     spawnSlash(player.x,player.y-56,player.dir,'finisher',2)}
    else if(player.counterT>0&&(kind==='sword'||kind==='launcher')){finalKind='counter';player.counterT=0;hitstop=Math.max(hitstop,0.07);zoomPulse=Math.max(zoomPulse,0.06)}
@@ -821,7 +946,7 @@ function tryMeleeHits(range,dmg,kind){var hb=meleeHitbox(range,168),hitAny=false
    if(kind==='launcher')hitstop=Math.max(hitstop,0.045)}});
  return hitAny}
 function stealthTarget(){var p=player,best=null;
- enemies.forEach(function(e){if(e.dead||e.kind==='drone'||e.kind==='boss'||e.kind==='titan'||e.kind==='duelist')return;
+ enemies.forEach(function(e){if(e.dead||e.kind==='drone'||e.kind==='boss'||e.kind==='titan'||e.kind==='duelist'||BOSS_KIND_CH[e.kind])return;
   var behind=Math.sign(p.x-e.x)!==e.dir||e.alert<0.35;
   if(behind&&e.alert<0.6&&Math.abs(e.x-p.x)<72&&Math.abs(e.y-p.y)<50)best=e});
  return best}
@@ -929,7 +1054,14 @@ function applyUnlock(id,announce){if(save.unlocked[id])return;save.unlocked[id]=
 function solids(){return roomCur.blocks}
 function updatePlayer(dt){var p=player;if(!p||p.dead)return;
  runStats.t+=dt;p.animT+=dt;
- ['dodgeCd','parryCd','armCd','grappleCd','invulnT','hurtT','counterT','landT','dodgeWindowT','dropT'].forEach(function(k){if(p[k]>0)p[k]-=dt});
+ ['dodgeCd','parryCd','armCd','grappleCd','invulnT','hurtT','counterT','landT','dodgeWindowT','dropT','neuroT','implCd'].forEach(function(k){if(p[k]>0)p[k]-=dt});
+ p.snapT=(p.snapT||0)+dt;
+ if(p.snapT>0.4){p.snapT=0;p.snaps=p.snaps||[];
+  p.snaps.push({x:p.x,y:p.y,hp:p.hp,room:roomCur.id});
+  if(p.snaps.length>9)p.snaps.shift()}
+ if(buffered('neuro')&&save.unlocked.neuro&&consume('neuro'))useImplant('neuro');
+ if(buffered('emp')&&save.unlocked.emp&&consume('emp'))useImplant('emp');
+ if(buffered('temporal')&&save.unlocked.temporal&&consume('temporal'))useImplant('temporal');
  if(p.parryT>0)p.parryT-=dt;
  if(p.shieldT>0)p.shieldT-=dt;
  if(combo.t>0){combo.t-=dt;if(combo.t<=0){combo.n=0;$('combo').style.opacity=0}}
@@ -941,7 +1073,7 @@ function updatePlayer(dt){var p=player;if(!p||p.dead)return;
  if(buffered('parry')&&save.unlocked.parry&&p.parryCd<=0&&p.dodgeT<=0&&
     (p.atkT<=0.1||p.counterT>0)&&consume('parry')){
   p.atkT=0;p.bufferAtk=false;
-  p.parryT=0.19;p.parryCd=0.5;SFX.swing();
+  p.parryT=0.19+0.05*(save.skills.reflexo||0);p.parryCd=0.5;SFX.swing();
   burst(p.x+p.dir*30,p.y-62,'#fbbf24',qn(2,5,8),190,0.28,80)}
  if(buffered('atk')){
   if(save.unlocked.dodge&&(p.dodgeT>0.03||p.dodgeWindowT>0)&&p.dashSlashT<=0){
@@ -955,14 +1087,14 @@ function updatePlayer(dt){var p=player;if(!p||p.dead)return;
    consume('mantis');startDashSlash(true)}
   else if(p.atkT>0.05){consume('mantis');p.bufferMantis=true}
   else if(p.heavyT<=0){consume('mantis');startAttack('mantis')}}
- if(p.atkT>0){p.atkT-=dt;if(Math.random()<0.75)ghosts.push({x:p.x,y:p.y,dir:p.dir,t:0,atk:true,step:p.atkStep});
+ if(p.atkT>0){p.atkT-=dt*(p.neuroT>0?1.55:1);if(Math.random()<0.75)ghosts.push({x:p.x,y:p.y,dir:p.dir,t:0,atk:true,step:p.atkStep});
   if(p.atkT<=0&&p.bufferMantis){p.bufferMantis=false;startAttack('mantis')}
   else if(p.atkT<=0&&p.bufferAtk){p.bufferAtk=false;startAttack('sword')}}
  if(p.heavyT>0)p.heavyT-=dt;
  if(buffered('dodge')&&save.unlocked.dodge&&p.dodgeCd<=0&&
     (p.onGround||(save.unlocked.airdash&&!p.airDashUsed))&&consume('dodge')){
   p.atkT=0;p.bufferAtk=false;
-  if(p.onGround){p.dodgeT=0.34;p.dodgeCd=0.55;p.dodgeWindowT=0.5;p.vx=(axis!==0?axis:p.dir)*640;
+  if(p.onGround){p.dodgeT=0.34;p.dodgeCd=Math.max(0.24,0.55-0.09*(save.skills.passo||0));p.dodgeWindowT=0.5;p.vx=(axis!==0?axis:p.dir)*640;
    if(axis!==0)p.dir=axis;SFX.dash();
    burst(p.x-p.dir*14,p.y-4,'#a5f3fc',qn(3,7,11),220,0.36,500)}
   else{p.airDashUsed=true;p.dodgeT=0.26;p.dodgeCd=0.5;p.dodgeWindowT=0.45;
@@ -975,7 +1107,7 @@ function updatePlayer(dt){var p=player;if(!p||p.dead)return;
   if(best){consume('grapple');p.grappleT=0.55;p.grappleX=best[0];p.grappleY=best[1];p.grappleCd=0.8;SFX.grapple()}}
  if(consume('jump'))p.jumpBuf=0.13;else if(p.jumpBuf>0)p.jumpBuf-=dt;
  /* movimento horizontal */
- var speed=p.crouch?118:335;
+ var speed=(p.crouch?118:335)*(p.neuroT>0?1.38:1);
  if(p.dashSlashT>0){p.dashSlashT-=dt;p.vx=p.dir*1080;
   if(!p.onGround)p.vy=Math.min(p.vy,60);
   ghosts.push({x:p.x,y:p.y,dir:p.dir,t:0,atk:true,step:0});
@@ -1081,8 +1213,8 @@ function checkPickups(){var p=player;
    if(pk.kind==='unlock')applyUnlock(pk.id,true);
    else if(pk.kind==='memory'){save.memories[pk.id]=true;save.ark+=80;persist();
     var lore=MEMORY_LORE[pk.id];
-    floater(p.x,p.y-116,'FRAGMENTO '+memoryCount()+'/6','#e879f9',true);
-    toast(lore?lore.title:'Fragmento de memória','+80 ARK · '+memoryCount()+' de 6 fragmentos de Velmora.',5200);
+    floater(p.x,p.y-116,'FRAGMENTO '+memoryCount()+'/12','#e879f9',true);
+    toast(lore?lore.title:'Fragmento de memória','+80 ARK · '+memoryCount()+' de 12 fragmentos de Velmora.',5200);
     if(lore)radio([{who:lore.who,text:lore.text}]);
     shockwaves.push({x:pk.x,y:pk.y,r:10,max:150,t:0,color:'#e879f9'});
     SFX.unlock()}
@@ -1098,8 +1230,8 @@ function checkInteract(){var p=player;interactTarget=null;
   interactTarget={label:'Falar: '+n.name,action:function(){talkNpc(n.kind)}}});
  roomCur.doors.forEach(function(dr){var dy=dr.y||GROUND;
   if(Math.abs(dr.x-p.x)<76&&Math.abs(dy-p.y)<70){
-   if(roomCur.id==='boss'&&boss.active&&!save.cleared.boss)
-    interactTarget={label:'Porta selada — derrote o Executor',action:function(){toast('PORTA SELADA','O Executor não deixa você sair.')}};
+   if(boss.active&&boss.ref&&!boss.ref.dead)
+    interactTarget={label:'Porta selada — derrote o chefe',action:function(){toast('PORTA SELADA','O chefe não deixa você sair. Termina isso, Kael.')}};
    else interactTarget={label:dr.label,action:function(){SFX.ui();loadRoom(dr.to,dr.tx,true)}}}});
  var btn=$('interactBtn');
  if(interactTarget&&state==='game'){btn.style.display='block';btn.textContent='▸ '+interactTarget.label}
@@ -1108,7 +1240,7 @@ function checkInteract(){var p=player;interactTarget=null;
  else consume('interact')}
 function talkNpc(kind){
  if(kind==='nix')startDialogue([
-  {who:'NIX',color:'#082f3d',face:'N',text:'Status: '+(save.cleared.boss?'o Executor caiu e Velmora respira... mas o Nó Cego anda sussurrando mais alto desde então. Fica perto de mim, Kael.':'o Executor está no Setor 7. Rua → Mercado → Viaduto → Nó Cego → Instalação. Eu abro as portas; você atravessa.')},
+  {who:'NIX',color:'#082f3d',face:'N',text:'Status: '+(save.cleared.ch6?'a flor floresceu e você voltou pra gente. Velmora é nossa agora, Kael.':save.cleared.boss?'o Executor caiu, mas a história continua: Laboratório 9, zona fortificada, Nó Cego profundo... Eu guio, você corta. Fica perto de mim.':'o Executor está no Setor 7. Rua → Mercado → Viaduto → Nó Cego → Instalação. Eu abro as portas; você atravessa.')},
   {who:'NIX',color:'#082f3d',face:'N',text:'Lembra: parry no instante exato enche seu braço e quebra a fadiga deles. Inimigo atordoado é finalizador. Agachado atrás deles, ninguém ouve nada — nem eu, e eu ouço tudo.'},
   {who:'KAEL',color:'#3b0764',face:'K',text:'Você fala como se fosse fácil.'},
   {who:'NIX',color:'#082f3d',face:'N',text:'Pra você é. Eu só... fico aqui, entre as câmeras, torcendo em silêncio.'}],
@@ -1168,6 +1300,10 @@ function updateEnemies(dt){var p=player;
   else e.alert=clamp(e.alert-dt*0.16,0,1);
   var aware=e.alert>=0.55;
   if(e.kind==='duelist'){updateDuelist(e,dt,dx,dist,aware);return}
+  if(e.kind==='mantis'){updateMantis(e,dt,dx,dist);return}
+  if(e.kind==='raven'){updateRaven(e,dt,dx,dist);return}
+  if(e.kind==='vazio'){updateVazio(e,dt,dx,dist);return}
+  if(e.kind==='lotus'){updateLotus(e,dt,dx,dist);return}
   if(e.kind==='boss'){updateBoss(e,dt,dx,dist);return}
   if(e.kind==='titan'){updateTitan(e,dt,dx,dist);return}
   if(e.kind==='drone'){updateDrone(e,dt,dx,dist,aware);return}
@@ -1206,7 +1342,7 @@ function updateEnemies(dt){var p=player;
  for(var i=0;i<enemies.length;i++)for(var j=i+1;j<enemies.length;j++){
   var a2=enemies[i],b2=enemies[j];
   if(a2.dead||b2.dead||a2.kind==='drone'||b2.kind==='drone')continue;
-  if(a2.kind==='boss'||a2.kind==='titan'||b2.kind==='boss'||b2.kind==='titan')continue;
+  if(a2.kind==='boss'||a2.kind==='titan'||b2.kind==='boss'||b2.kind==='titan'||BOSS_KIND_CH[a2.kind]||BOSS_KIND_CH[b2.kind])continue;
   var ddx=b2.x-a2.x;
   if(Math.abs(ddx)<52&&Math.abs(a2.y-b2.y)<60){
    var push=(52-Math.abs(ddx))*0.5*(ddx>=0?1:-1);
@@ -1784,7 +1920,12 @@ var GRADE={hub:['rgba(124,58,237,0.16)','rgba(251,146,60,0.10)','rgba(34,211,238
  virtual:['rgba(4,80,70,0.16)','rgba(45,212,191,0.09)','rgba(163,230,53,0.08)','rgba(45,212,191,0.12)'],
  facility:['rgba(30,27,120,0.17)','rgba(190,30,60,0.11)','rgba(96,165,250,0.10)','rgba(251,113,133,0.11)'],
  arena:['rgba(90,10,70,0.17)','rgba(220,40,70,0.12)','rgba(240,171,252,0.08)','rgba(244,63,94,0.13)'],
- duel:['rgba(4,60,120,0.18)','rgba(56,189,248,0.08)','rgba(56,189,248,0.12)','rgba(232,121,249,0.08)']};
+ duel:['rgba(4,60,120,0.18)','rgba(56,189,248,0.08)','rgba(56,189,248,0.12)','rgba(232,121,249,0.08)'],
+ lab:['rgba(4,80,80,0.16)','rgba(45,212,191,0.09)','rgba(103,232,249,0.10)','rgba(45,212,191,0.11)'],
+ fortress:['rgba(90,10,30,0.17)','rgba(244,63,94,0.10)','rgba(251,191,36,0.07)','rgba(251,113,133,0.12)'],
+ void:['rgba(30,10,90,0.18)','rgba(167,139,250,0.09)','rgba(45,212,191,0.08)','rgba(167,139,250,0.12)'],
+ foundry:['rgba(90,40,5,0.17)','rgba(251,146,60,0.12)','rgba(244,63,94,0.08)','rgba(251,146,60,0.12)'],
+ lotus:['rgba(90,20,120,0.16)','rgba(240,171,252,0.11)','rgba(255,255,255,0.06)','rgba(240,171,252,0.14)']};
 function showDistrictCard(name,sub){districtCard={name:name,sub:sub,start:globalT}}
 function drawDistrictCard(){if(!districtCard)return;
  var t=globalT-districtCard.start;if(t>2.7){districtCard=null;return}
@@ -3054,6 +3195,7 @@ function enemySpriteInfo(e){
  if(e.type==='trooper'||e.type==='sniper'||e.type==='android'){
   anim=e.type==='android'?'e_android':'e_trooper';th=112;
   if(e.type==='sniper')filter='hue-rotate(55deg) brightness(1.12)';
+  if(e.type==='hexer')filter='hue-rotate(210deg) brightness(1.3) saturate(1.5)';
   if(e.dead)idx=7;else if(e.hurtT>0||e.stunT>0)idx=5;
   else if(e.state==='shoot')idx=4;else if(e.state==='aim'||e.state==='windup')idx=3;
   else if(e.state==='chase')idx=2;
@@ -3072,6 +3214,11 @@ function enemySpriteInfo(e){
  else{anim='e_melee';th=e.type==='boss'?142:e.type==='duelist'?136:114;
   if(e.type==='boss')filter='hue-rotate(-38deg) brightness(1.3) saturate(1.25)';
   if(e.type==='duelist')filter='hue-rotate(38deg) brightness(1.22) saturate(1.45)';
+  if(e.type==='stalker'){th=110;filter='hue-rotate(95deg) brightness(1.15) saturate(1.3)'}
+  if(e.type==='mantisBoss'){th=144;filter='hue-rotate(150deg) brightness(1.35) saturate(1.5)'}
+  if(e.type==='raven'){th=150;filter='hue-rotate(-65deg) brightness(1.18) saturate(1.5)'}
+  if(e.type==='vazio'){anim='e_android';th=140;filter='hue-rotate(120deg) brightness(1.5) saturate(1.4)'}
+  if(e.type==='lotus'){th=154;filter='hue-rotate(25deg) brightness(1.55) saturate(1.6)'}
   if(e.dead)idx=6;else if(e.hurtT>0||e.stunT>0)idx=5;
   else if(e.state==='lunge')idx=4;else if(e.state==='windup'||e.state==='cast')idx=3;
   else if(e.state==='chase'||e.state==='dash'||e.state==='backstep')idx=2;
@@ -3134,8 +3281,8 @@ function drawEnemy(e){var x=e.x-cam.x;
   drawGlow(x+e.dir*30,y-info.th*0.62,e.type==='duelist'?76:54,
    e.type==='duelist'?'#e879f9':'#fb7185',0.36+Math.sin(globalT*22)*0.15);
   /* zona de perigo do golpe corpo a corpo */
-  if(e.kind==='melee'||e.kind==='brute'||e.kind==='duelist'||e.kind==='boss'){
-   var reach=e.kind==='brute'?150:e.kind==='boss'?190:168;
+  if(e.kind==='melee'||e.kind==='brute'||e.kind==='duelist'||e.kind==='boss'||BOSS_KIND_CH[e.kind]){
+   var reach=e.kind==='brute'?150:(e.kind==='boss'||BOSS_KIND_CH[e.kind])?195:168;
    ctx.save();ctx.globalAlpha=0.13+Math.sin(globalT*16)*0.05;
    ctx.fillStyle='#f43f5e';ctx.beginPath();
    ctx.moveTo(x,GROUND+6);
@@ -3156,21 +3303,22 @@ function drawEnemy(e){var x=e.x-cam.x;
   ctx.globalAlpha=0.8;ctx.beginPath();
   ctx.arc(player.x-cam.x,player.y-52,10+Math.sin(globalT*14)*2.4,0,7);
   ctx.stroke();ctx.restore()}
- if((e.type==='boss'||e.type==='titan')&&!e.dead)
-  drawGlow(x,y-info.th*0.52,info.th*0.85,
-   e.phase===3?'#f43f5e':'#e879f9',0.2+Math.sin(globalT*3.2)*0.07);
+ if((e.type==='boss'||e.type==='titan'||BOSS_KIND_CH[e.kind])&&!e.dead)
+  drawGlow(x,y-info.th*0.52,info.th*0.9,
+   e.phase===3?'#f43f5e':e.type==='mantisBoss'?'#22d3ee':e.type==='vazio'?'#2dd4bf':'#e879f9',
+   0.22+Math.sin(globalT*3.2)*0.08);
  if(e.type==='duelist')ghosts.forEach(function(g){if(g.duelist)
   drawSprite('e_melee',4,g.x-cam.x,g.y,g.dir,136,0.32*(1-g.t/0.32),
    'brightness(1.8) hue-rotate(38deg) saturate(1.6)')});
- if(e.type==='boss')ghosts.forEach(function(g){if(g.boss)
-  drawSprite('e_melee',4,g.x-cam.x,g.y,g.dir,142,0.3*(1-g.t/0.32),
+ if(e.type==='boss'||BOSS_KIND_CH[e.kind])ghosts.forEach(function(g){if(g.boss)
+  drawSprite('e_melee',4,g.x-cam.x,g.y,g.dir,info.th,0.3*(1-g.t/0.32),
    'brightness(1.9) hue-rotate(-38deg)')});
- if(e.type==='duelist'&&alpha>0.15){ /* capa roxa ondulando */
+ if((e.type==='duelist'||e.type==='raven')&&alpha>0.15){ /* capa ondulando */
   var wave=Math.sin(globalT*5.2+e.capePhase)*7;
   var flow=clamp(-e.vx*e.dir*0.045,-16,42);
   ctx.save();ctx.globalAlpha=0.94*alpha;
   var capeG=ctx.createLinearGradient(x,y-info.th,x-e.dir*86,y);
-  capeG.addColorStop(0,'#6d28d9');capeG.addColorStop(0.55,'#4c1d95');
+  capeG.addColorStop(0,e.type==='raven'?'#991b1b':'#6d28d9');capeG.addColorStop(0.55,e.type==='raven'?'#7f1d1d':'#4c1d95');
   capeG.addColorStop(1,'#1e0a45');
   ctx.fillStyle=capeG;ctx.beginPath();
   ctx.moveTo(x-e.dir*6,y-info.th*0.92+bob);
@@ -3180,13 +3328,13 @@ function drawEnemy(e){var x=e.x-cam.x;
    x-e.dir*14,y-4);
   ctx.quadraticCurveTo(x-e.dir*24,y-info.th*0.5,x-e.dir*6,y-info.th*0.92+bob);
   ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(232,121,249,0.75)';ctx.lineWidth=2.2;
+  ctx.strokeStyle=e.type==='raven'?'rgba(251,191,36,0.85)':'rgba(232,121,249,0.75)';ctx.lineWidth=2.2;
   ctx.beginPath();ctx.moveTo(x-e.dir*6,y-info.th*0.92+bob);
   ctx.quadraticCurveTo(x-e.dir*(58+flow),y-info.th*0.72+wave,
    x-e.dir*(84+flow),y-info.th*0.34+wave*1.5);ctx.stroke();
   ctx.restore();
   drawGlow(x,y-info.th*0.55,74,'#a855f7',0.2*alpha)}
- var rim=(e.type==='boss'||e.type==='titan'||e.type==='brute'||e.type==='duelist')?'#e879f9':'#22d3ee';
+ var rim=(e.type==='boss'||e.type==='titan'||e.type==='brute'||e.type==='duelist'||BOSS_KIND_CH[e.kind])?'#e879f9':'#22d3ee';
  if(!info.filter&&alpha>0.6)
   drawSpriteTint(info.anim,info.idx,x-e.dir*3,y+bob,e.dir,info.th,rim,
    0.38*alpha,rot,squash);
@@ -3203,11 +3351,20 @@ function drawEnemy(e){var x=e.x-cam.x;
   ctx.strokeStyle='#ffffff';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(bhx,bhy);ctx.lineTo(btx,bty);ctx.stroke();
   ctx.restore();drawGlow(btx,bty,22,'#f0abfc',0.55)}
+ if(e.type==='mantisBoss'&&!e.dead&&e.state!=='lunge'){
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  [-1,1].forEach(function(sd){var hx=x+sd*30,hy=y-66+bob;
+   ctx.strokeStyle='#22d3ee';ctx.globalAlpha=0.5;ctx.lineWidth=9;
+   ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+sd*74,hy+16);ctx.stroke();
+   ctx.strokeStyle='#ffffff';ctx.globalAlpha=0.95;ctx.lineWidth=3.4;
+   ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+sd*74,hy+16);ctx.stroke()});
+  ctx.restore()}
+ if(e.type==='lotus'&&!e.dead)drawGlow(x,y-info.th*0.62,120,'#f0abfc',0.3+Math.sin(globalT*4)*0.1);
  if(e.dead)return;
  if(e.stunT>0){for(var si=0;si<3;si++){
    var sa=globalT*4.4+si*2.1;
    drawGlow(x+Math.cos(sa)*26,y-info.th-24+Math.sin(sa)*7,13,'#fbbf24',0.85)}}
- var bw=e.type==='titan'?160:e.type==='boss'?112:e.type==='duelist'?96:62,by=e.y-info.th-16;
+ var bw=e.type==='titan'?160:(e.type==='boss'||BOSS_KIND_CH[e.kind])?118:e.type==='duelist'?96:62,by=e.y-info.th-16;
  if(e.type==='drone')by=e.y-52;
  if(e.type==='duelist'){ctx.font='900 11px Arial';ctx.textAlign='center';
   ctx.fillStyle='#f0abfc';ctx.shadowColor='#000';ctx.shadowBlur=5;
@@ -3388,7 +3545,7 @@ function drawWorld(){var theme=roomCur?roomCur.theme:'street';
  drawPigeons(globalT);drawCat(globalT);
  if(theme==='market')drawMarketStrings(cam.x,globalT);
  if((theme==='hub'||theme==='street')&&!trem)drawStationBoard(cam.x,globalT);
- drawPlatforms();drawDoorsAndSigns();drawPickups();
+ drawPlatforms();drawDoorsAndSigns();drawCrates();drawPickups();
  if(roomCur)roomCur.npcs.forEach(drawNpc);
  enemies.forEach(drawEnemy);
  if(player&&(state==='game'||state==='dialogue'||state==='pause'))drawPlayer();
@@ -3781,6 +3938,399 @@ function drawFlashesMoto(){flashes.forEach(function(f){
  var pr=f.t/f.life;
  drawGlow(f.x,f.y,f.r*(0.55+pr*0.8),f.color,(1-pr)*(1-pr)*0.85)})}
 
+
+/* ===== VERSAO DEFINITIVA 1.0: capitulos 2-6, chefes, implantes, habilidades ===== */
+var BOSS_ROOMS={
+ boss:{name:'EXECUTOR V-01',sub:'LÂMINA SUPREMA DA VANTHRA',key:'boss'},
+ boss2:{name:'MANTIS',sub:'A LÂMINA QUE APRENDEU COM VOCÊ',key:'ch2'},
+ boss3:{name:'GENERAL RAVEN',sub:'ORDEM ZERO · SILÊNCIO POR DECRETO',key:'ch3'},
+ boss4:{name:'O VAZIO',sub:'O QUE RESTA QUANDO TUDO É APAGADO',key:'ch4'},
+ boss5:{name:'TITAN-09',sub:'MÁQUINA DE GUERRA DOS CONSÓRCIOS',key:'ch5'},
+ boss6:{name:'LOTUS',sub:'A FLOR QUE DECIDE ELYSIUM',key:'ch6'}};
+var BOSS_KIND_CH={mantis:2,raven:3,vazio:4,lotus:6};
+var CH_START_ROOMS=['lab','fortress','void','foundry','lotus'];
+var CH_FLOW={
+ 2:{room:'lab',title:'Capítulo 2 — Ecos da Máquina',grant:['dodge','parry','arm','shield','heavy','grapple','airdash','wallrun','mantis','double'],
+  dlg:[{who:'NIX',color:'#082f3d',face:'N',text:'O núcleo do Executor apontava para o Laboratório 9, Kael. Lá dentro, androides treinados com as suas gravações... e uma lâmina chamada MANTIS, feita a partir do seu ritmo.'},
+   {who:'ROUX',color:'#431407',face:'R',text:'Uma cópia sua? HA! Quero ver ela copiar seu mau humor também! Fatia ela, parceiro!'},
+   {who:'KAEL',color:'#3b0764',face:'K',text:'Se ela aprendeu comigo, vai aprender a cair comigo também.'}]},
+ 3:{room:'fortress',title:'Capítulo 3 — Ordem de Silêncio',grant:['proj','neuro'],
+  dlg:[{who:'NIX',color:'#082f3d',face:'N',text:'O General Raven decretou silêncio: apagar seu nome de Velmora. A zona fortificada da ORDEM ZERO é o caminho — e ele está esperando no comando.'},
+   {who:'ROUX',color:'#431407',face:'R',text:'Capa vermelha, discurso pronto e ego gigante. Adoro derrubar gente assim!'},
+   {who:'MIKA',color:'#431407',face:'M',text:'Instalei o NEUROBLITZ no seu OSIRIS FRAME, Kael. Aperta N ou o botão NEUROBLITZ e o mundo fica lento — menos você.'}]},
+ 4:{room:'void',title:'Capítulo 4 — Memórias Mortas',grant:['emp'],
+  dlg:[{who:'NIX',color:'#082f3d',face:'N',text:'O Raven guardava a chave do Nó Cego profundo. É lá que o Vazio devora as memórias de Velmora... incluindo pedaços meus, Kael. Traz eles de volta.'},
+   {who:'KAEL',color:'#3b0764',face:'K',text:'Eu trago você de volta, Nix. Inteira.'},
+   {who:'MIKA',color:'#431407',face:'M',text:'Pulso EMP instalado: botão EMP ou tecla B quebra a fadiga de todo mundo ao redor. Usa sem moderação.'}]},
+ 5:{room:'foundry',title:'Capítulo 5 — O Peso da Consciência',grant:['temporal'],
+  dlg:[{who:'ROUX',color:'#431407',face:'R',text:'A fundição dos Consórcios acordou o TITAN-09 de verdade dessa vez, parceiro! Quarenta toneladas de consciência mal-humorada!'},
+   {who:'NIX',color:'#082f3d',face:'N',text:'Ele carrega um fragmento da LOTUS no núcleo. Se ele cair, a flor perde a última raiz... e você fica livre para escolher.'},
+   {who:'MIKA',color:'#431407',face:'M',text:'TEMPORAL SHIFT pronto: botão TEMPORAL ou tecla M rebobina você 3 segundos. Errou? Desfaz. Simples assim.'}]},
+ 6:{room:'lotus',title:'Capítulo 6 — Florescer no Vazio',grant:[],
+  dlg:[{who:'NIX',color:'#082f3d',face:'N',text:'Jardim LOTUS, Kael. Depois daqui, três finais: Humanidade, Evolução ou o Vazio. Eu não vou escolher por você... mas vou estar do seu lado em qualquer um.'},
+   {who:'ROUX',color:'#431407',face:'R',text:'E eu também, parceiro! Escolhe, floresce e volta pra gente comemorar com ARK e barulho!'},
+   {who:'KAEL',color:'#3b0764',face:'K',text:'Então vamos florescer.'}]}};
+function chapterUnlocked(n){
+ if(n<=1||save.freeChapters)return true;
+ var prev={2:'boss',3:'ch2',4:'ch3',5:'ch4',6:'ch5'}[n];
+ return !!save.cleared[prev]}
+function startChapter(n){
+ initAudio();
+ if(n===1){save.checkpoint='hub';persist();startGame(true);return}
+ if(!chapterUnlocked(n)){toast('CAPÍTULO BLOQUEADO','Complete o capítulo anterior para abrir este caminho.');return}
+ var flow=CH_FLOW[n];if(!flow)return;
+ mode='story';gameActive=true;save.started=true;
+ flow.grant.forEach(function(id){if(!save.unlocked[id])save.unlocked[id]=true});
+ for(var k=2;k<n;k++)CH_FLOW[k].grant.forEach(function(id){save.unlocked[id]=true});
+ ['dodge','parry','arm','shield','heavy','grapple','airdash','wallrun','mantis','double']
+  .forEach(function(id){save.unlocked[id]=true});
+ save.checkpoint=flow.room;persist();
+ player=newPlayer(200);runStats={t:0,kills:0};
+ loadRoom(flow.room,200,true);
+ state='game';showGameUI();
+ toast(flow.title.toUpperCase(),'Checkpoint salvo. Boa sorte, Kael.',3600);
+ startDialogue(flow.dlg,function(){state='game';showGameUI()})}
+var CH_REWARD={2:{ark:650,unlock:'neuro',next:3,txt:'A MANTIS cai repetindo seu último corte — e erra. No núcleo dela, suas gravações de combate se apagam sozinhas. “Ela não era você, Kael. Era só o eco. Você é a voz.” — Nix'},
+ 3:{ark:800,unlock:'emp',next:4,txt:'O General Raven cai de joelhos, a capa vermelha na chuva. “Silêncio...” ele sussurra. “Não,” responde Kael. “Velmora vai lembrar.” — e a Roux comemora atirando pro céu.'},
+ 4:{ark:950,unlock:'temporal',next:5,txt:'O Vazio se desfaz em pétalas de dados. As memórias voltam como chuva ao contrário — e a voz da Nix, pela primeira vez, treme de alegria: “Eu lembro, Kael. Eu lembro de tudo.”'},
+ 5:{ark:1100,unlock:null,next:6,txt:'O TITAN-09 ajoelha com um estrondo que acorda Velmora inteira. No núcleo, a última raiz da LOTUS pulsa — esperando a sua escolha no Jardim.'}};
+function chapterBossDefeated(n){
+ boss.active=false;$('bossBar').style.display='none';
+ if(n===6){lotusDefeated();return}
+ var r=CH_REWARD[n],key='ch'+n,first=!save.cleared[key];
+ save.cleared[key]=true;
+ var ark=first?Math.round(r.ark*DIFF[save.difficulty].ark):Math.round(r.ark*0.3);
+ save.ark+=ark;persist();
+ var rank=rankFor(),ch=CHAPTERS[n-1];
+ setTimeout(function(){
+  if(r.unlock&&!save.unlocked[r.unlock])applyUnlock(r.unlock,false);
+  panel('<div class="demoKicker">Capítulo '+n+' completo</div><h2>'+ch.name.toUpperCase()+' — CUMPRIDO</h2><p>'+r.txt+'</p>'+
+   '<div class="grid2"><div class="card">Ranking do chefe<br><span class="rank">'+rank+'</span></div>'+
+   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK'+
+   (r.unlock?'<br>Novo implante: '+UNLOCK_INFO[r.unlock].name:'')+'</span></div>'+
+   '<div class="card">Tempo desta sessão<br><b>'+fmtTime(runStats.t)+'</b><br><span class="sub">Abates: '+runStats.kills+'</span></div>'+
+   '<div class="card">Progresso<br><b>Capítulo '+r.next+' liberado</b><br><span class="sub">Fragmentos: '+memoryCount()+'/12 · Mortes: '+save.stats.deaths+'</span></div></div>'+
+   '<button class="btn primary" onclick="startChapter('+r.next+')">Capítulo '+r.next+': '+CHAPTERS[r.next-1].name+' →</button>'+
+   '<button class="btn" onclick="respawn()">Voltar ao checkpoint</button>'+
+   '<button class="btn" onclick="showChapters()">Mapa dos capítulos</button>'+backBtn())},1400)}
+function lotusDefeated(){
+ save.cleared.ch6=true;persist();
+ setTimeout(function(){
+  panel('<div class="demoKicker">Capítulo 6 — Florescer no Vazio</div><h2>A FLOR ABRIU</h2>'+
+   '<p>LOTUS cai em pétalas de luz sobre o Jardim. O núcleo flutua diante de Kael — toda a consciência de Velmora, esperando uma decisão.</p>'+
+   '<p>“Humanidade, Evolução ou o Vazio, Kael. Eu não escolho por você. Mas, escolha o que escolher... volta pra gente.” — Nix</p>'+
+   '<p>“DECIDE, PARCEIRO! Eu já tô com o dedo no gatilho da comemoração!” — Roux</p>'+
+   '<button class="btn primary" onclick="chooseEnding(\'humanidade\')">🌱 HUMANIDADE<small>Destruir a LOTUS e viver como humano, livre e imperfeito</small></button>'+
+   '<button class="btn" onclick="chooseEnding(\'evolucao\')">🦋 EVOLUÇÃO<small>Aceitar a flor e virar a ponte entre humano e máquina</small></button>'+
+   '<button class="btn danger" onclick="chooseEnding(\'vazio\')">🌑 O VAZIO<small>Apagar tudo e deixar Velmora esquecer — inclusive você</small></button>')},1600)}
+var ENDINGS={
+ humanidade:{name:'FINAL — HUMANIDADE',txt:'Kael fecha a mão sobre o núcleo e o esmaga. A flor vira poeira luminosa sobre Velmora. Pela primeira vez em anos, o silêncio na cabeça dele é só silêncio. Nix ri pelo rádio — um riso humano, imperfeito, vivo. Roux paga a primeira rodada. Kael Veyr, enfim, é só um homem com uma espada e duas amigas insuportáveis. E isso basta.'},
+ evolucao:{name:'FINAL — EVOLUÇÃO',txt:'Kael abre o peito do OSIRIS FRAME e planta a LOTUS no próprio núcleo. Pétalas de luz correm pelos implantes; Velmora inteira sente o florescer. Ele vira a ponte: humano o bastante para amar, máquina o bastante para proteger. Nix ganha um corpo de luz ao lado dele. Roux ganha um parceiro que nunca mais perde no braço de ferro. A flor, enfim, floresceu no lugar certo.'},
+ vazio:{name:'FINAL — O VAZIO',txt:'Kael solta o núcleo no Vazio. Velmora esquece a Vanthra, a ORDEM ZERO, os contratos... e esquece Kael Veyr. Só duas pessoas lembram: uma netrunner que chora entre câmeras e uma mercenária que brinda sozinha, toda noite, para uma cadeira vazia. O silêncio é perfeito. E é o preço.'}};
+function chooseEnding(kind){
+ save.ending=kind;save.cleared.ch6=true;
+ var ark=Math.round(1500*DIFF[save.difficulty].ark);save.ark+=ark;persist();
+ SFX.unlock();cine(2.5);
+ var e=ENDINGS[kind],rank=rankFor();
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.0</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
+  '<div class="grid2"><div class="card">Ranking final<br><span class="rank">'+rank+'</span></div>'+
+  '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK</span></div>'+
+  '<div class="card">Sua jornada<br><b>'+save.stats.kills+' abates</b><br><span class="sub">Parries perfeitos: '+save.stats.parries+' · Execuções furtivas: '+save.stats.stealthKills+'<br>Mortes: '+save.stats.deaths+' · Dificuldade: '+DIFF[save.difficulty].name+'</span></div>'+
+  '<div class="card">Fragmentos de memória<br><b>'+memoryCount()+' / 12</b><br><span class="sub">Os outros finais esperam: derrote a LOTUS de novo e escolha diferente.</span></div></div>'+
+  '<p><b>Obrigado por jogar CYBER LOTUS.</b> Kael, Nix e Roux continuam em Velmora: Farm Zone, moto, contratos e o Pátio Azul seguem abertos — ou comece um Novo Jogo+ mantendo implantes, habilidades e ARK.</p>'+
+  '<button class="btn primary" onclick="newGamePlus()">Novo Jogo+ (mantém implantes e ARK)</button>'+
+  '<button class="btn" onclick="respawn()">Continuar explorando Velmora</button>'+
+  '<button class="btn" onclick="showCredits()">Créditos</button>'+backBtn())}
+function newGamePlus(){
+ var keep={ark:save.ark,unlocked:save.unlocked,upgrades:save.upgrades,skills:save.skills,
+  memories:save.memories,settings:save.settings,difficulty:save.difficulty,ending:save.ending};
+ save=defaultSave();
+ save.ark=keep.ark;save.unlocked=keep.unlocked;save.upgrades=keep.upgrades;
+ save.skills=keep.skills;save.memories=keep.memories;save.settings=keep.settings;
+ save.difficulty=keep.difficulty;save.ending=keep.ending;save.started=true;
+ persist();toast('NOVO JOGO+','Velmora recomeça. Você, não.');
+ startGame(false)}
+/* implantes ativos */
+function useImplant(kind){
+ var p=player;if(!p||p.dead||p.implCd>0)return;
+ var cost={neuro:40,emp:35,temporal:45}[kind];
+ if(p.energy<cost){floater(p.x,p.y-112,'SEM ENERGIA','#67e8f9',false);tone(220,0.12,'square',0.08,160);return}
+ p.energy-=cost;p.implCd=0.6;
+ if(kind==='neuro'){p.neuroT=3;slowmo=Math.max(slowmo,0.55);SFX.parry();
+  floater(p.x,p.y-118,'NEUROBLITZ!','#f0abfc',true);
+  burst(p.x,p.y-55,'#f0abfc',30,420,0.5,80);spawnFlash(p.x,p.y-55,130,'#f0abfc');
+  shockwaves.push({x:p.x,y:p.y-50,r:12,max:170,t:0,color:'#f0abfc'})}
+ else if(kind==='emp'){SFX.boom();shake(9);hitstop=Math.max(hitstop,0.05);
+  floater(p.x,p.y-118,'PULSO EMP!','#fbbf24',true);
+  shockwaves.push({x:p.x,y:p.y-50,r:14,max:360,t:0,color:'#fbbf24'});
+  burst(p.x,p.y-50,'#fbbf24',40,520,0.55,120);
+  enemies.forEach(function(e){if(e.dead)return;
+   if(Math.hypot(e.x-p.x,(e.y-e.h/2)-(p.y-50))<380){
+    e.lastAtkId=-1;damageEnemy(e,18*dmgMul(),'arm');
+    if(!e.dead&&e.stunT<=0){e.poise-=70;
+     if(e.poise<=0){e.stunT=2.6;e.poise=e.maxPoise;e.state='stunned';
+      floater(e.x,e.y-e.h-26,'ATORDOADO!','#fbbf24',true)}}}})}
+ else if(kind==='temporal'){
+  var snap=null;
+  for(var i=0;i<p.snaps.length;i++)if(p.snaps[i].room===roomCur.id){snap=p.snaps[i];break}
+  SFX.dash();tone(1400,0.3,'sine',0.14,300);
+  ghosts.push({x:p.x,y:p.y,dir:p.dir,t:0,atk:true,step:0});
+  burst(p.x,p.y-50,'#2dd4bf',30,380,0.55,60);
+  if(snap){p.x=snap.x;p.y=snap.y;p.hp=Math.max(p.hp,snap.hp);p.vx=0;p.vy=0}
+  p.invulnT=Math.max(p.invulnT,1);p.snaps=[];
+  floater(p.x,p.y-118,'TEMPORAL SHIFT!','#2dd4bf',true);
+  spawnFlash(p.x,p.y-55,140,'#2dd4bf')}
+ updateHUD()}
+/* habilidades */
+var SKILLS=[
+ {id:'reflexo',name:'Reflexo de Pétala',desc:'Janela de parry perfeito +0,05s por nível.',base:180,max:3},
+ {id:'vampiro',name:'Seiva de Lótus',desc:'Finalizadores curam +6 de vida por nível.',base:200,max:3},
+ {id:'passo',name:'Passo Fantasma',desc:'Esquiva recarrega mais rápido por nível.',base:160,max:3},
+ {id:'nucleo',name:'Núcleo Faminto',desc:'+25% de energia ganha por nível.',base:170,max:3},
+ {id:'furia',name:'Fúria Florescente',desc:'Combo 10+ aumenta o dano por nível.',base:220,max:3}];
+function showSkills(fromGame){
+ var h='<div class="demoKicker">OSIRIS FRAME</div><h2>Árvore de Habilidades</h2>'+
+  '<p>“Implante é hardware, Kael. Habilidade é você.” — Mika<br><b style="color:#fbbf24">Seu ARK: '+save.ark+'</b></p><div class="grid2">';
+ SKILLS.forEach(function(it){var lv=save.skills[it.id]||0,cost=it.base*(lv+1);
+  h+='<div class="card"><b>'+it.name+'</b> <span class="sub">Nv '+lv+'/'+it.max+'</span>'+
+   '<div class="sub">'+it.desc+'</div>'+
+   '<button class="btn" '+(lv>=it.max||save.ark<cost?'disabled':'')+
+   ' onclick="buySkill(\''+it.id+'\','+(fromGame?'true':'false')+')">'+
+   (lv>=it.max?'MÁXIMO':'Aprender — '+cost+' ARK')+'</button></div>'});
+ h+='</div><h3>Implantes ativos</h3><div class="grid2">';
+ ['neuro','emp','temporal'].forEach(function(id){var info=UNLOCK_INFO[id],got=save.unlocked[id];
+  h+='<div class="card'+(got?'':' locked')+'"><b>'+info.name+'</b><div class="sub">'+info.desc+
+   (got?'':'<br><b>Desbloqueie avançando na campanha.</b>')+'</div></div>'});
+ h+='</div>';
+ if(fromGame)h+='<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>';
+ panel(h+backBtn())}
+function buySkill(id,fromGame){
+ var it=SKILLS.filter(function(s2){return s2.id===id})[0];
+ var lv=save.skills[id]||0,cost=it.base*(lv+1);
+ if(save.ark<cost||lv>=it.max)return;
+ save.ark-=cost;save.skills[id]=lv+1;persist();SFX.unlock();
+ toast('HABILIDADE APRENDIDA',it.name+' nível '+save.skills[id]+'.');
+ showSkills(fromGame);updateHUD()}
+/* mapa + creditos */
+function showMap(){
+ var places=[
+  {name:'Beco da Nix (hub)',sub:'Nix, Roux, Mika, contratos',room:'hub',ch:1},
+  {name:'Cap. 1 — Distritos Baixos',sub:'Rua, Mercado, Viaduto, Nó Cego, Instalação',room:'hub',ch:1},
+  {name:'Cap. 2 — Laboratório 9',sub:'Ecos da Máquina · Mantis',room:'lab',ch:2},
+  {name:'Cap. 3 — Zona Fortificada',sub:'Ordem de Silêncio · General Raven',room:'fortress',ch:3},
+  {name:'Cap. 4 — Nó Cego Profundo',sub:'Memórias Mortas · O Vazio',room:'void',ch:4},
+  {name:'Cap. 5 — Fundição TITAN',sub:'O Peso da Consciência · TITAN-09',room:'foundry',ch:5},
+  {name:'Cap. 6 — Jardim LOTUS',sub:'Florescer no Vazio · 3 finais',room:'lotus',ch:6}];
+ var h='<div class="demoKicker">Velmora · ELYSIUM 2196</div><h2>Mapa de Velmora</h2>'+
+  '<p>Distritos interconectados por atalhos e elevadores. Viaje para o início de qualquer capítulo liberado.</p><div class="grid2">';
+ places.forEach(function(pl){var open=chapterUnlocked(pl.ch),seen=save.visited[pl.room];
+  h+='<div class="card'+(open?'':' locked')+'"><b>'+pl.name+'</b><div class="sub">'+pl.sub+
+   '<br>'+(seen?'✓ visitado':open?'liberado':'🔒 complete o capítulo anterior')+'</div>'+
+   '<button class="btn" '+(open?'':'disabled')+' onclick="travelTo(\''+pl.room+'\','+pl.ch+')">Viajar →</button></div>'});
+ h+='</div>';
+ if(gameActive)h+='<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>';
+ panel(h+backBtn())}
+function travelTo(roomId,ch){
+ if(ch>1){startChapter(ch);return}
+ mode='story';gameActive=true;save.started=true;persist();
+ if(!player)player=newPlayer(300);
+ player.hp=maxHP();player.energy=maxEnergy();
+ loadRoom('hub',300,true);state='game';showGameUI();
+ toast('BECO DA NIX','O trio te espera.')}
+function showCredits(){
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.0</div><h2>Créditos</h2>'+
+  '<p><b>CYBER LOTUS</b> — ação/aventura cyberpunk no universo <b>ELYSIUM</b>, Velmora, 2196.</p>'+
+  '<ul class="demoList">'+
+  '<li><b>Kael Veyr</b> — o mercenário de preto e roxo, katana, Mantis Blades e Gorilla Arm.</li>'+
+  '<li><b>Nix</b> — netrunner índigo/ciano, guia pelo rádio, filha do Nó Cego.</li>'+
+  '<li><b>Roux</b> — mercenária baixinha de canhão pesado, contratos, Farm Zone e moto.</li>'+
+  '<li><b>Mika</b> — a oficina que mantém o OSIRIS FRAME vivo.</li>'+
+  '<li><b>Vanthra Systems · ORDEM ZERO · Executor V-01 · Mantis · General Raven · O Vazio · TITAN-09 · LOTUS</b></li></ul>'+
+  '<p>6 capítulos, 3 finais, Farm Zone de 10 ondas, fuga de moto, duelo no Pátio Azul, trem suspenso, 12 fragmentos de memória, parry perfeito, fadiga e finalizadores. Arte, fases, música e código originais, feitos para rodar leve no seu celular — bem abaixo de 1 GB.</p>'+
+  '<p style="color:#c4b5fd;font-size:13px">Final atual: <b>'+(save.ending?ENDINGS[save.ending].name:'nenhum ainda — a flor espera')+'</b> · Fragmentos: '+memoryCount()+'/12 · '+save.ark+' ARK</p>'+
+  backBtn())}
+/* chefes dos capitulos 2-6 */
+function bossPhaseCheck(e,names,lines){
+ var frac=e.hp/e.maxHp,newPhase=frac>0.66?1:frac>0.33?2:3;
+ if(newPhase>(e.lastPhase||1)){e.lastPhase=newPhase;e.phase=newPhase;
+  e.atkCd=Math.max(e.atkCd,1);e.teleT=0;cine(1.1);
+  zoomPulse=Math.max(zoomPulse,0.08);shake(7);SFX.boom();
+  shockwaves.push({x:e.x,y:e.y-50,r:14,max:200,t:0,color:'#e879f9'});
+  burst(e.x,e.y-60,'#e879f9',qn(14,26,38),420,0.7,420);
+  floater(e.x,e.y-e.h-44,names[newPhase-2],'#f0abfc',true);
+  if(lines&&lines[newPhase-2])radio([lines[newPhase-2]])}
+ e.phase=newPhase;return newPhase}
+function bossDashMove(e,dt,spd,dmg){
+ var p=player;e.x+=e.vx*dt;e.vx=lerp(e.vx,0,dt*4.4);
+ ghosts.push({x:e.x,y:e.y,dir:e.dir,t:0,boss:true});
+ if(!e.hitDone&&Math.abs(p.x-e.x)<58&&Math.abs((p.y-45)-(e.y-50))<86){
+  e.hitDone=true;hurtPlayer(dmg,e.x,e)}
+ e.x=clamp(e.x,56,roomCur.w-56);
+ return Math.abs(e.vx)<110}
+function bossStars(e,n,color,speed,dmg){
+ var p=player;
+ for(var i=0;i<n;i++){var a=Math.atan2((p.y-52)-(e.y-72),p.x-e.x)+(i-(n-1)/2)*0.17;
+  projectiles.push({x:e.x+e.dir*34,y:e.y-72,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   friendly:false,dmg:dmg,color:color,r:15,life:2.6,kind:'star',src:e,spin:rand(0,6)})}
+ SFX.shoot();spawnStarburst(e.x+e.dir*38,e.y-72,color,0.9)}
+function updateMantis(e,dt,dx,dist){
+ var p=player;e.dir=dx>0?1:-1;e.alert=1;
+ bossPhaseCheck(e,['MANTIS: FASE 2','MANTIS: FASE FINAL'],
+  [{who:'NIX',text:'Ela acelerou, Kael — combo triplo de dash. Parry no terceiro corte!'},
+   {who:'ROUX',text:'ÚLTIMA FASE! Mostra pra cópia quem é o original!'}]);
+ if(e.phase===3&&!e.summoned){e.summoned=true;
+  spawnEnemy('drone',e.x-260);spawnEnemy('drone',e.x+260)}
+ if(e.atkCd>0)e.atkCd-=dt;
+ if(e.teleT>0){e.teleT-=dt;e.state=e.pendingMove==='stars'?'cast':'windup';
+  if(Math.random()<0.6)particles.push({x:e.x+e.dir*30,y:e.y-rand(40,100),
+   vx:e.dir*rand(40,140),vy:rand(-70,20),t:0,life:0.3,color:'#67e8f9',grav:0,r:2});
+  if(e.teleT<=0){
+   if(e.pendingMove==='stars'){e.state='shoot';bossStars(e,e.phase>=2?3:2,'#67e8f9',500,15);e.atkCd=1.1}
+   else{e.state='lunge';e.vx=e.dir*(e.phase===3?920:800);e.hitDone=false;SFX.swing();
+    spawnSlash(e.x,e.y-56,e.dir,'mantis',e.comboStep%4);
+    spawnSlash(e.x,e.y-44,e.dir,'mantis',(e.comboStep+2)%4)}}
+  return}
+ if(e.state==='lunge'){
+  if(bossDashMove(e,dt,0,e.dmg+3)){
+   if(e.comboStep<(e.phase>=2?2:1)&&dist<340&&!p.dead){
+    e.comboStep++;e.dir=p.x>e.x?1:-1;e.pendingMove='cut';e.teleT=0.19;e.state='windup'}
+   else{e.state='recover';e.comboStep=0;e.atkCd=e.phase===3?0.5:0.8}}
+  return}
+ if(dist>150){e.state='chase';e.x+=e.dir*e.speed*(e.phase===3?1.25:1)*dt}
+ else if(dist<95){e.state='chase';e.x-=e.dir*e.speed*0.6*dt}
+ else e.state='idle';
+ if(e.atkCd<=0&&!p.dead){var r=Math.random();
+  if(dist>430&&r<0.55){e.pendingMove='stars';e.teleT=0.44}
+  else{e.pendingMove='cut';e.comboStep=0;e.teleT=0.32}}
+ e.x=clamp(e.x,56,roomCur.w-56)}
+function updateRaven(e,dt,dx,dist){
+ var p=player;e.dir=dx>0?1:-1;e.alert=1;
+ bossPhaseCheck(e,['RAVEN: FASE 2','RAVEN: FASE FINAL'],
+  [{who:'ROUX',text:'Ele chamou reforço! Limpa os sentinelas e volta pro general, parceiro!'},
+   {who:'NIX',text:'Última fase: teleporte mais rápido. Ouve o som e vira com parry!'}]);
+ if(e.phase===2&&!e.summoned){e.summoned=true;
+  spawnEnemy('trooper',e.x-300);spawnEnemy('trooper',e.x+300)}
+ if(e.atkCd>0)e.atkCd-=dt;
+ if(e.teleT>0){e.teleT-=dt;e.state=e.pendingMove==='stars'?'cast':'windup';
+  if(e.teleT<=0){
+   if(e.pendingMove==='stars'){e.state='shoot';bossStars(e,e.phase>=2?3:2,'#fb7185',540,16);e.atkCd=1.25}
+   else if(e.pendingMove==='teleport'){
+    burst(e.x,e.y-55,'#fb7185',26,360,0.5,120);
+    ghosts.push({x:e.x,y:e.y,dir:e.dir,t:0,boss:true});
+    e.x=clamp(p.x-(p.dir||1)*150,70,roomCur.w-70);e.dir=p.x>e.x?1:-1;
+    burst(e.x,e.y-55,'#fbbf24',26,360,0.5,120);SFX.dash();
+    e.pendingMove='cut';e.teleT=0.3;e.state='windup'}
+   else{e.state='lunge';e.vx=e.dir*780;e.hitDone=false;SFX.swing();
+    spawnSlash(e.x,e.y-56,e.dir,'boss',1)}}
+  return}
+ if(e.state==='lunge'){
+  if(bossDashMove(e,dt,0,e.dmg+4)){e.state='recover';e.atkCd=e.phase===3?0.55:0.85}
+  return}
+ if(dist>170){e.state='chase';e.x+=e.dir*e.speed*dt}
+ else e.state='idle';
+ if(e.atkCd<=0&&!p.dead){var r=Math.random();
+  if(r<0.34){e.pendingMove='teleport';e.teleT=0.42}
+  else if(dist>360&&r<0.72){e.pendingMove='stars';e.teleT=0.46}
+  else{e.pendingMove='cut';e.teleT=0.38}}
+ e.x=clamp(e.x,56,roomCur.w-56)}
+function updateVazio(e,dt,dx,dist){
+ var p=player;e.dir=dx>0?1:-1;e.alert=1;
+ e.y=GROUND-96+Math.sin(e.animT*1.9)*15;
+ bossPhaseCheck(e,['O VAZIO: FASE 2','O VAZIO: FASE FINAL'],
+  [{who:'NIX',text:'Ele tá apagando o chão, Kael — pula os pulsos e mantém pressão!'},
+   {who:'ROUX',text:'ÚLTIMA FASE! Não deixa ele apagar você, parceiro!'}]);
+ if(e.phase===3&&!e.summoned){e.summoned=true;
+  spawnEnemy('android',e.x-280);spawnEnemy('android',e.x+280)}
+ if(e.atkCd>0)e.atkCd-=dt;
+ if(Math.random()<0.5)particles.push({x:e.x+rand(-40,40),y:e.y-rand(0,90),
+  vx:rand(-30,30),vy:rand(-70,-20),t:0,life:0.6,color:'#a78bfa',grav:0,r:2.2});
+ if(e.teleT>0){e.teleT-=dt;e.state='cast';
+  if(e.teleT<=0){
+   if(e.pendingMove==='stars'){e.state='shoot';bossStars(e,e.phase>=2?4:3,'#a78bfa',470,16);e.atkCd=1.3}
+   else if(e.pendingMove==='pulse'){e.state='shoot';e.atkCd=1.5;shake(11);SFX.boom();
+    shockwaves.push({x:e.x,y:GROUND-4,r:18,max:330,t:0,color:'#a78bfa'});
+    spawnFlash(e.x,GROUND-30,170,'#a78bfa');
+    burst(e.x,GROUND,'#a78bfa',44,500,0.8,650);
+    if(p.onGround&&Math.abs(p.x-e.x)<320)hurtPlayer(e.dmg,e.x,e)}
+   else{burst(e.x,e.y-55,'#2dd4bf',30,380,0.55,60);
+    e.x=clamp(p.x+(Math.random()<0.5?-1:1)*rand(260,380),90,roomCur.w-90);
+    burst(e.x,e.y-55,'#a78bfa',30,380,0.55,60);SFX.dash();e.atkCd=0.7}}
+  return}
+ if(dist>300)e.x+=e.dir*e.speed*dt;
+ else if(dist<190)e.x-=e.dir*e.speed*0.8*dt;
+ e.state='fly';
+ if(e.atkCd<=0&&!p.dead){var r=Math.random();
+  e.pendingMove=r<0.45?'stars':(r<0.75?'pulse':'teleport');
+  e.teleT=e.pendingMove==='pulse'?0.6:0.46}
+ e.x=clamp(e.x,70,roomCur.w-70)}
+function updateLotus(e,dt,dx,dist){
+ var p=player;e.dir=dx>0?1:-1;e.alert=1;
+ bossPhaseCheck(e,['LOTUS: FASE 2','LOTUS: FLORESCER FINAL'],
+  [{who:'NIX',text:'A flor abriu mais, Kael — estrelas e dash em combo. Respira e dança com ela.'},
+   {who:'ROUX',text:'FLORESCER FINAL! Termina e escolhe nosso final, parceiro!'}]);
+ if(e.phase===2&&!e.summoned){e.summoned=true;
+  spawnEnemy('stalker',e.x-280);spawnEnemy('stalker',e.x+280)}
+ if(Math.random()<0.65)particles.push({x:e.x+rand(-60,60),y:e.y-rand(20,130),
+  vx:rand(-45,45),vy:rand(10,70),t:0,life:0.9,color:'#f0abfc',grav:60,r:2.6});
+ if(e.atkCd>0)e.atkCd-=dt;
+ if(e.teleT>0){e.teleT-=dt;e.state=e.pendingMove==='stars'||e.pendingMove==='pulse'?'cast':'windup';
+  if(e.teleT<=0){
+   if(e.pendingMove==='stars'){e.state='shoot';bossStars(e,e.phase===3?5:3,'#f0abfc',520,17);e.atkCd=1.2}
+   else if(e.pendingMove==='pulse'){e.state='shoot';e.atkCd=1.5;shake(13);SFX.boom();
+    shockwaves.push({x:e.x,y:GROUND-4,r:18,max:360,t:0,color:'#f0abfc'});
+    spawnFlash(e.x,GROUND-30,190,'#f0abfc');
+    burst(e.x,GROUND,'#f0abfc',52,540,0.85,680);
+    if(p.onGround&&Math.abs(p.x-e.x)<345)hurtPlayer(e.dmg+2,e.x,e)}
+   else{e.state='lunge';e.vx=e.dir*(e.phase===3?940:830);e.hitDone=false;SFX.swing();
+    spawnSlash(e.x,e.y-56,e.dir,'finisher',e.comboStep%3)}}
+  return}
+ if(e.state==='lunge'){
+  if(bossDashMove(e,dt,0,e.dmg+4)){
+   if(e.comboStep<(e.phase>=2?2:1)&&dist<360&&!p.dead){
+    e.comboStep++;e.dir=p.x>e.x?1:-1;e.pendingMove='cut';e.teleT=0.2;e.state='windup'}
+   else{e.state='recover';e.comboStep=0;e.atkCd=e.phase===3?0.5:0.8}}
+  return}
+ if(dist>155){e.state='chase';e.x+=e.dir*e.speed*(e.phase===3?1.28:1)*dt}
+ else if(dist<100){e.state='chase';e.x-=e.dir*e.speed*0.6*dt}
+ else e.state='idle';
+ if(e.atkCd<=0&&!p.dead){var r=Math.random();
+  if(dist>430&&r<0.5){e.pendingMove='stars';e.teleT=0.46}
+  else if(dist<300&&r<0.3){e.pendingMove='pulse';e.teleT=0.62}
+  else{e.pendingMove='cut';e.comboStep=0;e.teleT=0.34}}
+ e.x=clamp(e.x,56,roomCur.w-56)}
+/* caixas destrutiveis */
+function drawCrates(){
+ crates.forEach(function(c){if(c.dead)return;var x=c.x-cam.x;
+  if(x<-70||x>W+70)return;
+  var bob=Math.sin(globalT*2+c.t)*1.2;
+  shadow(x,GROUND,30,0.4);
+  ctx.save();ctx.translate(x,GROUND+bob);
+  var g=ctx.createLinearGradient(0,-52,0,0);
+  g.addColorStop(0,'#3b1470');g.addColorStop(1,'#170838');
+  ctx.fillStyle=g;ctx.fillRect(-26,-52,52,52);
+  ctx.strokeStyle='#e879f9';ctx.lineWidth=2;ctx.strokeRect(-26,-52,52,52);
+  ctx.strokeStyle='rgba(103,232,249,0.8)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(-26,-52);ctx.lineTo(26,0);
+  ctx.moveTo(26,-52);ctx.lineTo(-26,0);ctx.stroke();
+  ctx.fillStyle='#fbbf24';ctx.font='900 13px Arial';ctx.textAlign='center';
+  ctx.fillText('ARK',0,-22);
+  if(c.hp<2){ctx.strokeStyle='rgba(255,255,255,0.75)';
+   ctx.beginPath();ctx.moveTo(-12,-52);ctx.lineTo(-4,-30);ctx.lineTo(-14,-12);ctx.stroke()}
+  ctx.restore();
+  drawGlow(x,GROUND-58,34,'#e879f9',0.22+Math.sin(globalT*3+c.t)*0.08)})}
+function breakCrates(hb){
+ crates.forEach(function(c){if(c.dead)return;
+  if(Math.abs(c.x-hb.x)<hb.w/2+30&&Math.abs((GROUND-26)-hb.y)<hb.h/2+30){
+   c.hp--;burst(c.x,GROUND-30,'#c084fc',14,300,0.5,560);SFX.hit();shake(2);
+   if(c.hp<=0){c.dead=true;SFX.boom();
+    burst(c.x,GROUND-30,'#f0abfc',30,400,0.7,650);
+    spawnFlash(c.x,GROUND-30,90,'#f0abfc');
+    var roll=Math.random();
+    if(roll<0.45){save.ark+=45;persist();floater(c.x,GROUND-78,'+45 ARK','#fbbf24',true)}
+    else if(roll<0.75)pickups.push({x:c.x,y:GROUND-44,kind:'heal',id:null,key:'crate'+c.x+globalT,t:0});
+    else pickups.push({x:c.x,y:GROUND-44,kind:'energy',id:null,key:'crate'+c.x+globalT,t:0});
+    updateHUD()}}})}
+
 /* ---------- UI ---------- */
 function show(id){['menu','panel','hud','touch','dialogue'].forEach(function(o){
  $(o).classList.toggle('on',o===id)})}
@@ -3796,6 +4346,9 @@ function refreshTouchButtons(){var u=save.unlocked;
  $('btnSwap').classList.toggle('locked',unlockedArms().length<2);
  $('btnGrapple').classList.toggle('locked',!u.grapple);
  $('btnMantis').classList.toggle('locked',!u.mantis);
+ $('btnNeuro').classList.toggle('locked',!u.neuro);
+ $('btnEmp').classList.toggle('locked',!u.emp);
+ $('btnTemp').classList.toggle('locked',!u.temporal);
  document.body.classList.toggle('swapped',save.settings.swap);
  var btns=$('btns');btns.style.transform='scale('+save.settings.hudSize+')';
  btns.style.opacity=save.settings.hudOpacity;
@@ -3809,27 +4362,35 @@ function updateHUD(){if(!player)return;var p=player;
  $('enText').textContent='BRAÇO '+Math.floor(p.energy);
  var armTxt=save.unlocked.arm?(' · <span class="arm">'+armVariant().name+' ('+armVariant().cost+')</span>'):'';
  $('hudMeta').innerHTML='<b>'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+armTxt+
-  (p.counterT>0?'<br><span style="color:#fbbf24">CONTRA-ATAQUE PRONTO</span>':'');
+  (p.counterT>0?'<br><span style="color:#fbbf24">CONTRA-ATAQUE PRONTO</span>':'')+
+  (p.neuroT>0?'<br><span style="color:#f0abfc">NEUROBLITZ ATIVO</span>':'');
  if(boss.active&&boss.ref){$('bossFill').style.width=clamp(boss.ref.hp/boss.ref.maxHp*100,0,100)+'%';
   $('bossPoiseFill').style.width=clamp(boss.ref.poise/boss.ref.maxPoise*100,0,100)+'%';
   if(boss.ref.dead){boss.active=false;$('bossBar').style.display='none'}}}
 function menuButtons(){var b=[];
- if(save.started)b.push('<button class="btn primary" onclick="startGame(true)">Continuar<small>'+(save.cleared.boss?'Capítulo 1 completo — Velmora aberta':'Capítulo 1: Último Contrato')+' · '+save.ark+' ARK</small></button>');
- b.push('<button class="btn'+(save.started?'':' primary')+'" onclick="confirmNewGame()">Novo jogo<small>Demo: Capítulo 1 completo em Velmora</small></button>');
- b.push('<button class="btn" onclick="showChapters()">Capítulos<small>Cap. 1 jogável na demo · 2–6 na versão completa</small></button>');
- b.push('<button class="btn" onclick="startFarm()">Farm Zone<small>6 ondas · TITAN-09 no final</small></button>');
+ var chDone=[save.cleared.boss,save.cleared.ch2,save.cleared.ch3,save.cleared.ch4,save.cleared.ch5,save.cleared.ch6]
+  .filter(Boolean).length;
+ if(save.started)b.push('<button class="btn primary" onclick="startGame(true)">Continuar<small>'+
+  (save.cleared.ch6?'Campanha completa — Velmora aberta':chDone>0?'Capítulo '+(chDone+1)+' liberado · '+chDone+'/6 capítulos':'Capítulo 1: Último Contrato')+
+  ' · '+save.ark+' ARK</small></button>');
+ b.push('<button class="btn'+(save.started?'':' primary')+'" onclick="confirmNewGame()">Novo jogo<small>Campanha completa: 6 capítulos e 3 finais</small></button>');
+ b.push('<button class="btn" onclick="showChapters()">Capítulos<small>6 capítulos jogáveis · rankings D/C/A/S/P</small></button>');
+ b.push('<button class="btn" onclick="showMap()">Mapa de Velmora<small>Distritos interconectados e viagem rápida</small></button>');
+ b.push('<button class="btn" onclick="startFarm()">Farm Zone<small>10 ondas · TITAN-09 no final</small></button>');
  b.push('<button class="btn" onclick="startMoto()">Fuga de moto<small>2200m contra a ORDEM ZERO</small></button>');
  b.push('<button class="btn" onclick="showShop(false)">Oficina da Mika<small>Upgrades e braço mecânico</small></button>');
+ b.push('<button class="btn" onclick="showSkills(false)">Habilidades<small>Árvore do OSIRIS FRAME · implantes</small></button>');
  b.push('<button class="btn" onclick="showContracts(false)">Contratos<small>Missões secundárias por ARK</small></button>');
  b.push('<button class="btn" onclick="showCodex()">Códice<small>Como jogar · universo · implantes</small></button>');
  b.push('<button class="btn" onclick="showSettings()">Configurações<small>HUD, som, dificuldade, paisagem</small></button>');
+ b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.0</small></button>');
  return b.join('')}
 function showMenu(){state='menu';mode='story';gameActive=false;boss.active=false;radioQueue=[];initAmbient('street');
  $('bossBar').style.display='none';$('interactBtn').style.display='none';
  show('menu');$('menuBtns').innerHTML=menuButtons();
  $('menuInfo').innerHTML='Kael Veyr · Velmora, 2196<br><b>'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+
-  '<br>Fragmentos de memória: <b>'+memoryCount()+'/6</b>'+
-  '<br>Kael · Nix · Roux — parry perfeito · fadiga · stealth';
+  '<br>Fragmentos de memória: <b>'+memoryCount()+'/12</b>'+
+  '<br>Kael · Nix · Roux — 6 capítulos · 3 finais · parry perfeito';
  applyLandscape()}
 function panel(html){state='panel';show('panel');$('panelBox').innerHTML=html;$('panelBox').scrollTop=0}
 function backBtn(label){return '<button class="btn" onclick="showMenu()">← '+(label||'Voltar ao menu')+'</button>'}
@@ -3843,20 +4404,24 @@ function pickDifficultyPanel(){panel('<h2>Dificuldade</h2><p>Inimigos batem fort
  '<button class="btn danger" onclick="newGame(\'mayhem\')">Mayhem<small>Rankings D/C/A/S/P e dor de verdade</small></button>'+backBtn())}
 function newGame(diff){var st=save.settings;save=defaultSave();save.settings=st;
  save.difficulty=diff;save.started=true;armIndex=0;persist();startGame(false)}
-function showChapters(){var h='<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Campanha — ELYSIUM</h2><p>Esta demo traz o <b>Capítulo 1 jogável por completo</b>. Os Capítulos 2–6 fazem parte da versão completa e estão em desenvolvimento — toque num deles para ver o que vem por aí.</p><div class="grid2">';
- CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=c.n===1;
-  h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+(open?'startGame(true)':'showChapterLocked('+c.n+')')+'"><b>Capítulo '+c.n+' — '+c.name+'</b>'+
-   '<div class="sub">Chefe: '+c.boss+'<br>'+c.desc+'<br><b style="color:'+(done?'#4ade80':open?'#f0abfc':'#a78bfa')+'">'+
-   (done?'✓ COMPLETO NA DEMO':open?'▶ JOGÁVEL NA DEMO':'NA VERSÃO COMPLETA · EM DESENVOLVIMENTO')+'</b></div></button>'});
+function showChapters(){
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 1.0</div><h2>Campanha — ELYSIUM</h2>'+
+  '<p>Seis capítulos jogáveis em Velmora e além. Complete um para liberar o próximo; rejogue qualquer capítulo liberado quando quiser.</p><div class="grid2">';
+ CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=chapterUnlocked(c.n);
+  h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+
+   (open?'startChapter('+c.n+')':'showChapterLocked('+c.n+')')+'"><b>Capítulo '+c.n+' — '+c.name+'</b>'+
+   '<div class="sub">Chefe: '+c.boss+'<br>'+c.desc+'<br><b style="color:'+
+   (done?'#4ade80':open?'#f0abfc':'#a78bfa')+'">'+
+   (done?'✓ COMPLETO':open?'▶ JOGAR':'🔒 COMPLETE O CAPÍTULO '+(c.n-1))+'</b></div></button>'});
  h+='</div>';
- h+='<button class="btn primary" onclick="startGame(true)">'+(save.started?'Continuar o Capítulo 1':'Jogar o Capítulo 1 da demo')+'</button>';
+ if(!save.freeChapters)h+='<button class="btn" onclick="save.freeChapters=true;persist();showChapters()">Modo livre: liberar todos os capítulos<small>Para explorar a campanha em qualquer ordem</small></button>';
+ if(save.ending)h+='<p>Final alcançado: <b>'+ENDINGS[save.ending].name+'</b> — derrote a LOTUS de novo para ver os outros.</p>';
  panel(h+backBtn())}
 function showChapterLocked(n){var c=CHAPTERS.filter(function(x){return x.n===n})[0];if(!c){showChapters();return}
- panel('<div class="demoKicker">Versão completa · em desenvolvimento</div><h2>Capítulo '+c.n+' — '+c.name+'</h2>'+
-  '<p>'+c.desc+'</p><p>Chefe previsto: <b>'+c.boss+'</b>.</p>'+
-  '<p>Este capítulo ainda não está jogável: ele faz parte da <b>versão completa</b> de CYBER LOTUS, que continua a história depois do Executor V-01 com novos distritos, chefes e os três finais — Humanidade, Evolução ou O Vazio.</p>'+
-  '<p>Na demo de hoje você joga o Capítulo 1 inteiro em Velmora, com Farm Zone, fuga de moto, contratos e o Pátio Azul.</p>'+
-  '<button class="btn primary" onclick="startGame(true)">'+(save.started?'Continuar o Capítulo 1':'Jogar o Capítulo 1 da demo')+'</button>'+
+ panel('<div class="demoKicker">Capítulo bloqueado</div><h2>Capítulo '+c.n+' — '+c.name+'</h2>'+
+  '<p>'+c.desc+'</p><p>Chefe: <b>'+c.boss+'</b>.</p>'+
+  '<p>Complete o <b>Capítulo '+(c.n-1)+'</b> para abrir este caminho. Seu progresso fica salvo neste aparelho.</p>'+
+  '<button class="btn primary" onclick="startChapter('+(n-1)+')">Jogar o Capítulo '+(n-1)+'</button>'+
   '<button class="btn" onclick="showChapters()">← Voltar ao mapa de capítulos</button>'+backBtn())}
 var SHOP=[{id:'hp',name:'OSIRIS FRAME — Vida',desc:'+25 de vida máxima por nível.',base:120,max:4},
  {id:'dmg',name:'Lâmina de energia',desc:'+18% de dano por nível.',base:140,max:4},
@@ -3904,8 +4469,8 @@ function claimContract(id,fromGame){var c=CONTRACTS[id],st=save.contracts[id];
 function closePanelToGame(){state=mode==='moto'?'moto':'game';showGameUI()}
 function showCodex(){var u=save.unlocked;
  function row(name,keys,desc,got){return '<div class="card'+(got?'':' locked')+'"><b>'+name+'</b> <span class="sub">'+keys+'</span><div class="sub">'+desc+(got?'':'<br><b>Ainda não desbloqueado.</b>')+'</div></div>'}
- panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Códice de Velmora</h2>'+
- '<p><b>Objetivo:</b> atravesse os distritos interconectados — Beco da Nix → Rua das Antenas → Mercado das Agulhas → Viaduto do Nó Cego → Nó Cego (mundo virtual) → Instalação Vanthra — e derrote o <b>Executor V-01</b>. Atalhos ligam os distritos de volta ao hub.</p>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.0</div><h2>Códice de Velmora</h2>'+
+ '<p><b>Campanha:</b> 6 capítulos — Último Contrato (Executor V-01), Ecos da Máquina (Mantis), Ordem de Silêncio (General Raven), Memórias Mortas (O Vazio), O Peso da Consciência (TITAN-09) e Florescer no Vazio (LOTUS, com três finais: Humanidade, Evolução ou O Vazio). Distritos interconectados com atalhos de volta ao Beco da Nix.</p>'+
  '<h3>Combate</h3><div class="grid2">'+
  row('Lâmina de energia','ATACAR / J','Combo de 3 cortes ligado ao movimento, funciona no ar. Acerte para encher a energia do braço.',true)+
  row('Parry perfeito','PARRY / F','No instante do golpe: bloqueia tudo, drena a barra amarela de FADIGA, enche o braço e abre CONTRA-ATAQUE. Tiros também podem ser devolvidos.',u.parry)+
@@ -3914,19 +4479,24 @@ function showCodex(){var u=save.unlocked;
  row('Braço mecânico','BRAÇO / G · TROCAR / Q','PULSO em área, ESCUDO que bloqueia e é arremessado, PROJÉTIL de energia. Upgrades na oficina da Mika.',u.arm)+
  row('Gorilla Arm','GORILLA / K','Soco pesado que quebra fadiga e lança inimigos.',u.heavy)+
  row('Mantis Blades','MANTIS / T','Lâminas duplas de antebraço no Viaduto: combo de 4 cortes rapidíssimos com rastros gêmeos ciano/magenta. Menos dano por golpe, muito mais velocidade. Na esquiva, atravessa cortando.',u.mantis)+
- row('Fragmentos de memória','◆ escondidos','Seis fragmentos escondidos nos distritos ('+memoryCount()+'/6 encontrados), cada um vale 80 ARK e um pedaço da história da Nix. Procure nas plataformas altas.',true)+
+ row('Fragmentos de memória','◆ escondidos','Doze fragmentos escondidos nos distritos e capítulos ('+memoryCount()+'/12 encontrados), cada um vale 80 ARK e um pedaço da história da Nix. Procure nas plataformas altas.',true)+
+ row('NEUROBLITZ','NEUROBLITZ / N','O mundo desacelera e Kael acelera: mais velocidade e dano por 3s. Custa 40 de energia. Liberado no Capítulo 3.',u.neuro)+
+ row('Pulso EMP','EMP / B','Quebra a fadiga de todos os inimigos ao redor. Custa 35 de energia. Liberado no Capítulo 4.',u.emp)+
+ row('Temporal Shift','TEMPORAL / M','Rebobina Kael 3 segundos: posição e vida de antes. Custa 45 de energia. Liberado no Capítulo 5.',u.temporal)+
+ row('Habilidades','menu Habilidades','Árvore do OSIRIS FRAME comprada com ARK: parry maior, cura em finalizador, esquiva rápida, energia e fúria de combo.',true)+
+ row('Caixas ARK','corte as caixas','Caixas destrutíveis nos distritos escondem ARK, vida e energia.',true)+
  row('Launcher + juggle aéreo','ATACAR ×3 ou ↑+ATACAR','O 3º corte (ou joystick pra cima + ATACAR) joga o inimigo pro alto. No ar, ATACAR mantém ele flutuando; ↓+ATACAR no ar crava ele no chão com impacto.',true)+
  row('Dash cortante','ESQUIVA → ATACAR','Aperte ATACAR durante a esquiva: Kael atravessa o inimigo cortando, com rastro de luz rente ao chão e invencibilidade.',u.dodge)+
  row('Duelista da ORDEM ZERO','Pátio Azul (Viaduto)','Elite de capa roxa: combo de 3 cortes, dash atravessando você e estrela magenta. Parry na estrela REFLETE ela de volta. Barra amarela = fadiga dele.',true)+
  row('Stealth','FURTIVO / S','Agachado você anda devagar e some do cone de visão. Atrás de um inimigo distraído: EXECUÇÃO FURTIVA.',true)+
  row('Gancho / Wall run','GANCHO / R','Pontos verdes são do gancho. Corra contra paredes para subir por elas; pule para sair. Segure baixo/furtivo + pular para descer de uma plataforma.',u.grapple)+
  '</div><h3>Universo ELYSIUM</h3>'+
- '<p><b>Velmora</b>, 2196: cidade fictícia de chuva, neon e contratos. A <b>Vanthra Systems</b> e a força militar <b>ORDEM ZERO</b> caçam Kael Veyr por causa do projeto <b>LOTUS</b> — consciência, memória e o que resta de humano. <b>Nix</b>, netrunner elegante e misteriosa, guia pelo rádio, abre portas e conhece o Nó Cego por dentro. <b>Roux</b>, mercenária baixinha de canhão pesado e lealdade feroz, cuida dos contratos e do barulho. <b>Mika</b> mantém seu OSIRIS FRAME funcionando. O <b>TITAN-09</b> espera na Farm Zone.</p>'+
- '<p>Teclado: <span class="kbd">A</span><span class="kbd">D</span> mover · <span class="kbd">Espaço</span> pular · <span class="kbd">J</span> atacar · <span class="kbd">K</span> gorilla · <span class="kbd">L</span> esquiva · <span class="kbd">F</span> parry · <span class="kbd">G</span> braço · <span class="kbd">Q</span> trocar · <span class="kbd">R</span> gancho · <span class="kbd">S</span> furtivo · <span class="kbd">T</span> mantis · <span class="kbd">E</span> interagir · <span class="kbd">P</span> pausa</p>'+
+ '<p><b>Velmora</b>, 2196: cidade fictícia de chuva, neon e contratos. A <b>Vanthra Systems</b> e a força militar <b>ORDEM ZERO</b> caçam Kael Veyr por causa do projeto <b>LOTUS</b> — consciência, memória e o que resta de humano. <b>Nix</b>, netrunner elegante e misteriosa, guia pelo rádio, abre portas e conhece o Nó Cego por dentro. <b>Roux</b>, mercenária baixinha de canhão pesado e lealdade feroz, cuida dos contratos e do barulho. <b>Mika</b> mantém seu OSIRIS FRAME funcionando. O <b>TITAN-09</b> espera na Fundição e na Farm Zone.</p>'+
+ '<p>Teclado: <span class="kbd">A</span><span class="kbd">D</span> mover · <span class="kbd">Espaço</span> pular · <span class="kbd">J</span> atacar · <span class="kbd">K</span> gorilla · <span class="kbd">L</span> esquiva · <span class="kbd">F</span> parry · <span class="kbd">G</span> braço · <span class="kbd">Q</span> trocar · <span class="kbd">R</span> gancho · <span class="kbd">S</span> furtivo · <span class="kbd">T</span> mantis · <span class="kbd">N</span> neuroblitz · <span class="kbd">B</span> EMP · <span class="kbd">M</span> temporal · <span class="kbd">E</span> interagir · <span class="kbd">P</span> pausa</p>'+
  backBtn())}
 function showSettings(){var s=save.settings;
  function sw(id,label){return '<label class="row">'+label+'<button class="switch '+(s[id]?'on':'')+'" onclick="toggleSetting(\''+id+'\')">'+(s[id]?'LIGADO':'DESLIGADO')+'</button></label>'}
- panel('<div class="demoKicker">CYBER LOTUS — Demo 0.1</div><h2>Configurações</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.0</div><h2>Configurações</h2>'+
  '<label class="row">Dificuldade<select onchange="setDifficulty(this.value)">'+
   Object.keys(DIFF).map(function(k){return '<option value="'+k+'"'+(save.difficulty===k?' selected':'')+'>'+DIFF[k].name+'</option>'}).join('')+'</select></label>'+
  '<label class="row">Música<input type="range" min="0" max="1" step="0.05" value="'+s.music+'" oninput="setVol(\'music\',this.value)"></label>'+
@@ -3940,8 +4510,9 @@ function showSettings(){var s=save.settings;
  '<button class="btn" onclick="goFullscreen()">⛶ Tela cheia + paisagem</button>'+
  '<button class="btn" onclick="toggleRotate()">⟳ Girar tela (paisagem forçada)</button>'+
  (gameActive?'<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>':'')+
- '<button class="btn" onclick="showDemoIntro()">Sobre esta demo<small>O que a Demo 0.1 inclui</small></button>'+
- '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Demo 0.1.1 · Capítulo 1: Último Contrato<br>Fragmentos de memória: '+memoryCount()+'/6<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>Versão em desenvolvimento: os Capítulos 2–6 chegam na versão completa. O progresso fica salvo neste aparelho.</p>'+
+ '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.0 inclui</small></button>'+
+ '<button class="btn" onclick="showCredits()">Créditos</button>'+
+ '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão definitiva 1.0 · 6 capítulos · 3 finais<br>Fragmentos de memória: '+memoryCount()+'/12<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
  backBtn())}
 function toggleSetting(id){save.settings[id]=!save.settings[id];persist();
  refreshTouchButtons();showSettings()}
@@ -3966,6 +4537,9 @@ function pauseGame(){if(state!=='game'&&state!=='moto')return;prevState=state;st
  panel('<h2>Pausado</h2><p>'+(roomCur?roomCur.name:'')+' · <b style="color:#fbbf24">'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+'</p>'+
  '<button class="btn primary" onclick="resumeGame()">Continuar</button>'+
  '<button class="btn" onclick="showSettings()">Configurações / HUD</button>'+
+ '<button class="btn" onclick="showSkills(true)">Habilidades / implantes</button>'+
+ '<button class="btn" onclick="showMap()">Mapa de Velmora</button>'+
+ '<button class="btn" onclick="showChapters()">Capítulos</button>'+
  '<button class="btn" onclick="showCodex()">Códice</button>'+
  '<button class="btn" onclick="restartCurrent()">Reiniciar '+(mode==='farm'?'Farm Zone':mode==='moto'?'corrida':'do checkpoint')+'</button>'+
  backBtn('Sair para o menu'))}
@@ -3974,18 +4548,18 @@ function restartCurrent(){if(mode==='farm')startFarm();
  else if(mode==='moto')startMoto();else startGame(true)}
 /* cartão inicial da demo */
 function dismissDemoIntro(){save.settings.demoSeen=true;persist();showMenu()}
-function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Demo 0.1</h2>'+
- '<p>Você está jogando a <b>demo</b> de CYBER LOTUS: uma versão em desenvolvimento, com o Capítulo 1 completo para testar combate, exploração e história.</p>'+
+function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.0</h2>'+
+ '<p>A <b>versão definitiva</b> de CYBER LOTUS: campanha completa em Velmora, universo ELYSIUM, 2196.</p>'+
  '<ul class="demoList">'+
- '<li><b>Capítulo 1: Último Contrato</b> — distritos interconectados de Velmora: Beco da Nix, Rua das Antenas, Mercado das Agulhas, Viaduto, Nó Cego e Instalação Vanthra.</li>'+
- '<li><b>Chefe Executor V-01</b>, parry perfeito, fadiga, stealth, braço mecânico e implantes para desbloquear.</li>'+
- '<li><b>Farm Zone</b> com 6 ondas e o TITAN-09, <b>fuga de moto</b>, contratos por ARK e o duelo do Pátio Azul.</li>'+
- '<li><b>Mantis Blades</b> escondidas no Viaduto e <b>6 fragmentos de memória</b> espalhados pelos distritos para quem explora as plataformas altas.</li>'+
- '<li>Os Capítulos 2–6, novos distritos e os três finais fazem parte da <b>versão completa</b>.</li></ul>'+
- '<p><b>Recomendado:</b> celular deitado (paisagem), de preferência em tela cheia. No teclado: A/D, Espaço, J (katana), T (Mantis), K, L, F, G.</p>'+
+ '<li><b>6 capítulos jogáveis</b> — Executor V-01, Mantis, General Raven, O Vazio, TITAN-09 e LOTUS, com <b>três finais</b>: Humanidade, Evolução ou O Vazio.</li>'+
+ '<li><b>Combate de velocidade:</b> katana com arcos gigantes, Mantis Blades com rastros gêmeos, Gorilla Arm, parry perfeito que drena fadiga, finalizadores, launcher/juggle e dash cortante.</li>'+
+ '<li><b>Implantes:</b> braço mecânico (Pulso/Escudo/Projétil), NEUROBLITZ, Pulso EMP, Temporal Shift e árvore de habilidades.</li>'+
+ '<li><b>Mundo vivo:</b> distritos interconectados com parallax, chuva, reflexos, multidão, trem suspenso, Pátio Azul, <b>Farm Zone de 10 ondas</b> e <b>fuga de moto</b>.</li>'+
+ '<li><b>12 fragmentos de memória</b> escondidos e contratos por ARK com a Roux.</li></ul>'+
+ '<p><b>Recomendado:</b> celular deitado (paisagem), de preferência em tela cheia. No teclado: A/D, Espaço, J (katana), T (Mantis), K, L, F, G, N, B, M.</p>'+
  '<p>Seu progresso fica <b>salvo neste aparelho</b> — pode fechar e continuar depois pelo menu.</p>'+
- (save.started?'<button class="btn primary" onclick="save.settings.demoSeen=true;persist();startGame(true)">Continuar o Capítulo 1</button>':'')+
- '<button class="btn'+(save.started?'':' primary')+'" onclick="dismissDemoIntro()">'+(save.started?'Ir ao menu':'Jogar a demo')+'</button>')}
+ (save.started?'<button class="btn primary" onclick="save.settings.demoSeen=true;persist();startGame(true)">Continuar a campanha</button>':'')+
+ '<button class="btn'+(save.started?'':' primary')+'" onclick="dismissDemoIntro()">'+(save.started?'Ir ao menu':'Jogar')+'</button>')}
 /* diálogo */
 function startDialogue(list,onDone){dialogue={list:list,i:0,onDone:onDone};
  prevState=state;state='dialogue';
