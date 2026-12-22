@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CYBER LOTUS — Versão 1.9 OVERDRIVE · ELYSIUM</title>
+<title>CYBER LOTUS — Versão 2.0 OVERDRIVE · ELYSIUM</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05030d;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#f1eaff;touch-action:none;overscroll-behavior:none}
@@ -240,12 +240,12 @@ body.compact #dlgText{font-size:16.5px}body.compact #dlgMain{min-height:70px;pad
         <path d="M112 38 C94 40 78 50 68 64 C88 64 104 55 112 38Z"/>
         <path d="M22 68 Q60 80 98 68" stroke-linecap="round"/>
       </g><circle cx="60" cy="40" r="4.5" fill="#fff"/></svg>
-      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.9</em></div>
+      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">2.0</em></div>
       <div id="tagline">ELYSIUM · Velmora, 2196</div>
       <div id="menuBtns"></div>
     </div>
     <div id="menuInfo"></div>
-    <div id="demoVersion"><b>Versão 1.9</b> — cigarro preso na mão · postura das pernas corrigida · fundo vivo · HUD no topo</div>
+    <div id="demoVersion"><b>Versão 2.0</b> — espada com técnica de verdade · corrida refeita · Kael em destaque · idle aprovado preservado</div>
   </div>
   <div id="panel" class="overlay"><div id="panelBox" tabindex="-1" aria-label="Painel"></div></div>
   <div id="dialogue" class="overlay">
@@ -312,7 +312,7 @@ function adaptRender(workMs,deltaMs){frameWorkEma=frameWorkEma*0.92+workMs*0.08;
   if(++renderUpVotes>=3){renderStep++;renderUpVotes=0;
    renderCooldown=300;fitCanvas(true)}}
  else renderUpVotes=0}
-var SPRITES={"k_idle": [[42, 30, 132, 186], [261, 30, 126, 186], [483, 35, 114, 181], [696, 35, 120, 181], [912, 57, 120, 159]], "k_run": [[1102, 70, 172, 146], [1299, 75, 210, 141], [1528, 66, 184, 150], [14, 283, 187, 149]], "k_jump": [[246, 305, 155, 127], [471, 276, 138, 156], [690, 269, 132, 163], [909, 289, 126, 143], [1116, 298, 143, 134]], "k_atk1": [[1326, 258, 155, 174], [1554, 258, 132, 174], [27, 474, 161, 174]], "k_atk2": [[235, 475, 178, 173], [441, 512, 197, 136], [651, 487, 210, 161]], "k_heavy": [[892, 474, 159, 174], [1095, 475, 186, 173], [1310, 475, 187, 173], [1553, 476, 133, 172], [63, 731, 89, 133]], "k_up": [[252, 671, 143, 193], [480, 671, 120, 193], [681, 680, 149, 184], [905, 677, 134, 187]], "k_down": [[1113, 671, 149, 193], [1323, 671, 161, 193], [1545, 682, 149, 182]], "k_spin": [[36, 887, 143, 193], [258, 887, 132, 193], [465, 898, 149, 182], [689, 932, 134, 148]], "k_guard": [[912, 926, 120, 154], [1116, 922, 143, 158]], "k_dodge": [[1321, 955, 166, 125], [1539, 948, 161, 132], [59, 1190, 98, 106]], "k_fin": [[252, 1182, 143, 114], [450, 1138, 179, 158]], "k_summon": [[710, 1154, 92, 142], [920, 1155, 103, 141], [1133, 1144, 109, 152], [1347, 1138, 113, 158]], "e_trooper": [[1564, 1162, 111, 134], [53, 1372, 109, 140], [273, 1372, 101, 140], [473, 1376, 134, 136], [681, 1372, 149, 140], [882, 1379, 179, 133], [1129, 1377, 117, 135], [1329, 1372, 150, 140], [1533, 1394, 173, 118]], "e_android": [[55, 1590, 105, 138], [262, 1589, 124, 139], [485, 1592, 110, 136], [686, 1595, 140, 133], [902, 1584, 139, 144], [1098, 1590, 179, 138], [1348, 1593, 111, 135], [1562, 1584, 116, 144], [29, 1824, 158, 120]], "e_drone": [[242, 1834, 164, 110], [456, 1834, 167, 110], [673, 1856, 166, 88], [898, 1848, 147, 96], [1115, 1848, 146, 96], [1325, 1873, 157, 71], [1534, 1843, 171, 101], [14, 2059, 188, 101], [237, 2060, 174, 100], [457, 2052, 165, 108]], "e_melee": [[674, 2025, 163, 135], [919, 2025, 106, 135], [1125, 2034, 126, 126], [1299, 2038, 210, 122], [1515, 2041, 210, 119], [3, 2254, 210, 122], [219, 2254, 210, 122]], "e_titan": [[435, 2178, 210, 198], [653, 2166, 206, 210], [867, 2176, 210, 200], [1083, 2257, 210, 119], [1299, 2180, 210, 196], [1515, 2260, 210, 116]], "mika": [[278, 2382, 92, 210]]};
+var SPRITES={"k_idle": [[42, 30, 132, 186], [261, 30, 126, 186], [483, 35, 114, 181], [696, 35, 120, 181], [912, 57, 120, 159]], "k_run": [[1102, 70, 172, 146], [1299, 75, 210, 141], [1528, 66, 184, 150], [14, 283, 187, 149]], "k_jump": [[246, 305, 155, 127], [471, 276, 138, 156], [690, 269, 116, 163], [909, 289, 126, 143], [1116, 298, 143, 134]], "k_atk1": [[1326, 258, 155, 174], [1554, 262, 132, 166], [27, 474, 150, 174]], "k_atk2": [[235, 479, 162, 169], [441, 512, 180, 136], [651, 487, 172, 161]], "k_heavy": [[892, 474, 159, 174], [1095, 479, 168, 165], [1296, 474, 150, 173], [1418, 474, 122, 173], [63, 731, 89, 133]], "k_up": [[252, 671, 143, 193], [480, 671, 120, 193], [681, 680, 149, 184], [905, 677, 134, 187]], "k_down": [[1113, 671, 149, 193], [1323, 671, 138, 193], [1545, 682, 149, 182]], "k_spin": [[36, 887, 143, 193], [258, 887, 132, 193], [465, 898, 140, 182], [689, 932, 134, 148]], "k_guard": [[912, 926, 120, 154], [1116, 922, 140, 158]], "k_dodge": [[1321, 955, 166, 125], [1539, 948, 161, 132], [59, 1190, 98, 106]], "k_fin": [[252, 1182, 143, 114], [450, 1138, 179, 158]], "k_summon": [[710, 1154, 92, 142], [920, 1155, 103, 141], [1133, 1144, 109, 152], [1347, 1138, 113, 158]], "e_trooper": [[1564, 1162, 111, 134], [53, 1372, 109, 140], [273, 1372, 101, 140], [473, 1376, 134, 136], [681, 1372, 149, 140], [882, 1379, 179, 133], [1129, 1377, 117, 135], [1329, 1372, 150, 140], [1533, 1394, 173, 118]], "e_android": [[55, 1590, 105, 138], [262, 1589, 124, 139], [485, 1592, 110, 136], [686, 1595, 140, 133], [902, 1584, 139, 144], [1098, 1590, 179, 138], [1348, 1593, 111, 135], [1562, 1584, 116, 144], [29, 1824, 158, 120]], "e_drone": [[242, 1834, 164, 110], [456, 1834, 167, 110], [673, 1856, 166, 88], [898, 1848, 147, 96], [1115, 1848, 146, 96], [1325, 1873, 157, 71], [1534, 1843, 171, 101], [14, 2059, 188, 101], [237, 2060, 174, 100], [457, 2052, 165, 108]], "e_melee": [[674, 2025, 163, 135], [919, 2025, 106, 135], [1125, 2034, 126, 126], [1299, 2038, 210, 122], [1515, 2041, 210, 119], [3, 2254, 210, 122], [219, 2254, 210, 122]], "e_titan": [[435, 2178, 210, 198], [653, 2166, 206, 210], [867, 2176, 210, 200], [1083, 2257, 210, 119], [1299, 2180, 210, 196], [1515, 2260, 210, 116]], "mika": [[278, 2382, 92, 210]]};
 window.addEventListener('error',function(e){var b=$('errBox');b.style.display='block';
  b.textContent='Erro: '+(e.message||'desconhecido')+' — tire um print e mande pra Nix. Toque aqui para fechar.';
  b.onclick=function(){b.style.display='none'}});
@@ -865,7 +865,7 @@ var phaseActive=false,phaseGlitch=0,enemySeq=1,trainGustT=0;
 var od=null,odLock=false;
 function newPlayer(x){return{x:x,y:GROUND,vx:0,vy:0,dir:1,hp:maxHP(),energy:maxEnergy()*0.6,
  onGround:true,coyote:0,jumpBuf:0,jumps:0,airDashUsed:false,wallDir:0,wallRunT:0,
- atkT:0,atkStep:0,mantisStep:0,atkId:0,atkHitDone:false,bufferAtk:false,bufferMantis:false,heavyT:0,
+ atkT:0,atkStep:0,mantisStep:0,airStep:0,gorillaStep:0,tech:'horiz',atkDur:0.38,wasMoving:false,atkId:0,atkHitDone:false,bufferAtk:false,bufferMantis:false,heavyT:0,
  dodgeT:0,dodgeCd:0,dodgeInvulnT:0,parryT:0,parryDur:0,parryCd:0,counterT:0,invulnT:0,hurtT:0,dead:false,phaseCd:0,
  animT:0,runT:0,deadT:0,turnT:0,prevDir:1,grappleT:0,grappleX:0,grappleY:0,grappleCd:0,landT:0,
  dashSlashT:0,dodgeWindowT:0,atkKind:'sword',lean:0,stretch:1,dropT:0,stepPhase:0,wasRunning:false,neuroT:0,neuroMax:0,neuroFull:4.2,neuroCharge:100,neuroCd:0,ghostT:0,slideT:0,implCd:0,snaps:[],snapT:0,
@@ -1079,7 +1079,7 @@ function aimAssist(){var p=player;if(!p||moveAxis()!==0)return;
   var d=Math.abs(e.x-p.x);if(d<bd&&Math.abs(e.y-p.y)<150){bd=d;best=e}});
  if(best)p.dir=best.x>=p.x?1:-1}
 function startWeaponAttack(){aimAssist();var w=currentWeapon();
- if(w==='gorilla'){if(player.heavyT<=0)startAttack('heavy')}
+ if(w==='gorilla'){if(player.heavyT<=0.16)startAttack('heavy')}
  else if(w==='mantis')startAttack('mantis');
  else startAttack('sword')}
 function comboHit(){combo.n++;combo.t=2.2;
@@ -1143,7 +1143,8 @@ function damageEnemy(e,dmg,kind){if(e.dead||e.hacked)return;
  gainEnergy(kind==='parry'||kind==='perfectParry'?0:kind==='heavy'?9:
   kind==='mantis'?3:kind==='counter'?10:
   kind==='finisher'||kind==='heavyFinisher'?14:kind==='dashslash'?7:5);
- if(kind==='sword'||kind==='juggle'||kind==='mantis')hitstop=Math.max(hitstop,0.016);
+ if(kind==='sword'||kind==='juggle')hitstop=Math.max(hitstop,0.024);
+ if(kind==='mantis')hitstop=Math.max(hitstop,0.015);
  if(kind==='heavy'||kind==='launcher'||kind==='spike')hitstop=Math.max(hitstop,0.032);
  SFX.hit();
  if(e.hp<=0){killEnemy(e,kind);return}
@@ -1202,7 +1203,6 @@ function hurtPlayer(dmg,fromX,attacker){var p=player;
   /* parry de lamina: arco limpo + onda, sem faiscas */
   zoomPulse=Math.max(zoomPulse,0.06);impactFlash=Math.max(impactFlash,0.3);
   shockwaves.push({x:p.x+p.dir*34,y:p.y-58,r:8,max:120,t:0,color:'#fbbf24'});
-  spawnSlash(p.x,p.y-56,p.dir,'counter',1);
   SFX.parry();shake(5);
   if(attacker&&!attacker.dead)damageEnemy(attacker,perfect?7:4,perfect?'perfectParry':'parry');
   return perfect?'perfect':'parried'}
@@ -1238,10 +1238,10 @@ function tryMeleeHits(range,dmg,kind){var hb=meleeHitbox(range,168),hitAny=false
     cine(0.85);zoomPulse=Math.max(zoomPulse,0.13);slowmo=Math.max(slowmo,0.48);
     impactFlash=save.settings.reduceFlash?0.35:1;
     floater(e.x,e.y-e.h-34,kind==='heavy'?'FINALIZADOR GORILLA!':'FINALIZADOR!','#fbbf24',true);
-    spawnSlash(player.x,player.y-56,player.dir,'finisher',2);
-    spawnSlash(player.x,player.y-48,player.dir,'counter',1);
+    if(kind!=='heavy'){player.tech='finisher';
+     player.atkT=player.atkDur=Math.max(player.atkT,0.5)}
     shockwaves.push({x:e.x,y:e.y-10,r:12,max:170,t:0,color:'#fbbf24'})}
-   else if(player.counterT>0&&(kind==='sword'||kind==='launcher')){finalKind='counter';player.counterT=0;hitstop=Math.max(hitstop,0.07);zoomPulse=Math.max(zoomPulse,0.06)}
+   else if(player.counterT>0&&(kind==='sword'||kind==='launcher')){finalKind='counter';player.counterT=0;player.tech='counter';hitstop=Math.max(hitstop,0.07);zoomPulse=Math.max(zoomPulse,0.06)}
    damageEnemy(e,dmg,finalKind);
    if(kind==='juggle'&&!player.onGround)player.vy=Math.min(player.vy,-315);
    if(kind==='spike'&&!player.onGround){player.vy=-560;player.jumps=Math.min(player.jumps,1)}
@@ -1253,55 +1253,120 @@ function tryMeleeHits(range,dmg,kind){var hb=meleeHitbox(range,168),hitAny=false
    Esta funcao fica como no-op para nenhum caminho antigo voltar a
    cuspir particula de lamina. */
 function speedStreaks(x,y,dir,kind,step){return}
+/* ===== 2.0 TECNICAS DE ESPADA (ataques que existem) =====
+   Cada tecnica e uma sequencia de poses-chave da sheet original:
+   [guarda/preparo, antecipacao, golpe, recuperacao]. O corpo inteiro
+   gira atras do corte, o passo transfere o peso e a recuperacao ja
+   arma o proximo golpe do combo. A lamina e a da sheet, presa as
+   maos do Kael — nada de lamina solta girando no peito.
+   wind/strike = fracoes da duracao: antecipacao / fim do corte. */
+var TECH={
+ /* combo terrestre da katana: horizontal, diagonal descendente,
+    diagonal ascendente, estocada, descendente pesado a duas maos */
+ horiz:{f:[['k_atk1',0],['k_atk2',0],['k_atk2',1],['k_atk2',2]],
+  dur:0.38,wind:0.3,strike:0.56,dmg:16,range:164,lunge:270,hs:0.022},
+ diag:{f:[['k_atk2',0],['k_heavy',1],['k_atk1',2],['k_atk1',0]],
+  dur:0.4,wind:0.32,strike:0.58,dmg:19,range:164,lunge:250,hs:0.026},
+ asc:{f:[['k_atk1',0],['k_up',0],['k_up',2],['k_up',3]],
+  dur:0.4,wind:0.3,strike:0.56,dmg:20,range:162,lunge:240,hs:0.026},
+ thrust:{f:[['k_up',1],['k_atk1',0],['k_atk1',1],['k_atk2',2]],
+  dur:0.36,wind:0.3,strike:0.52,dmg:18,range:182,lunge:380,hs:0.024},
+ over:{f:[['k_heavy',0],['k_heavy',1],['k_heavy',2],['k_heavy',3]],
+  dur:0.58,wind:0.42,strike:0.66,dmg:34,range:170,lunge:200,hs:0.05},
+ /* especiais */
+ launch:{f:[['k_atk1',0],['k_up',0],['k_up',2],['k_up',3]],
+  dur:0.42,wind:0.3,strike:0.56,dmg:24,range:166,lunge:210,hs:0.04},
+ airUp:{f:[['k_atk1',0],['k_up',1],['k_up',2],['k_up',3]],
+  dur:0.34,wind:0.26,strike:0.54,dmg:17,range:166,lunge:150,hs:0.02},
+ airSpin:{f:[['k_spin',0],['k_spin',1],['k_spin',2],['k_spin',3]],
+  dur:0.42,wind:0.24,strike:0.6,dmg:21,range:174,lunge:170,hs:0.028},
+ spike:{f:[['k_down',0],['k_down',0],['k_down',1],['k_down',2]],
+  dur:0.46,wind:0.3,strike:0.62,dmg:30,range:168,lunge:120,hs:0.045},
+ counter:{f:[['k_guard',1],['k_up',1],['k_up',2],['k_up',3]],
+  dur:0.34,wind:0.22,strike:0.5,dmg:20,range:172,lunge:330,hs:0.05},
+ finisher:{f:[['k_down',0],['k_down',0],['k_down',1],['k_fin',1]],
+  dur:0.62,wind:0.34,strike:0.62,dmg:30,range:176,lunge:260,hs:0.07},
+ dash:{f:[['k_spin',0],['k_spin',1],['k_atk2',1],['k_atk2',2]],
+  dur:0.3,wind:0.2,strike:0.55,dmg:27,range:170,lunge:0,hs:0.035},
+ /* Mantis: cortes gemeos rapidissimos, corpo acrobatico */
+ mantis0:{f:[['k_atk2',0],['k_spin',0],['k_atk2',1],['k_spin',3]],
+  dur:0.21,wind:0.2,strike:0.52,dmg:10,range:152,lunge:280,hs:0.014},
+ mantis1:{f:[['k_spin',3],['k_up',0],['k_up',2],['k_spin',1]],
+  dur:0.21,wind:0.2,strike:0.52,dmg:11,range:152,lunge:280,hs:0.014},
+ mantis2:{f:[['k_spin',1],['k_heavy',1],['k_atk1',2],['k_atk2',2]],
+  dur:0.22,wind:0.2,strike:0.54,dmg:12,range:156,lunge:300,hs:0.016},
+ mantis3:{f:[['k_spin',0],['k_spin',1],['k_spin',2],['k_spin',3]],
+  dur:0.3,wind:0.24,strike:0.6,dmg:20,range:168,lunge:360,hs:0.03}};
+var KATANA_COMBO=['horiz','diag','asc','thrust','over'];
 function startAttack(kind){var p=player;p.atkId++;
  if(p.neuroT>0)setTimeout(function(){spawnKaelGhost(true,1.15)},0);
  if(kind==='mantis'){
   p.atkStep=(p.atkT>0||combo.t>0)?(p.mantisStep=(p.mantisStep+1)%4):(p.mantisStep=0);
-  p.atkKind='mantis';p.atkT=0.2;p.bufferMantis=false;
+  var mt=TECH['mantis'+p.atkStep];
+  p.atkKind='mantis';p.tech='mantis'+p.atkStep;
+  p.atkT=p.atkDur=mt.dur;p.bufferAtk=false;
   SFX.swingMantis(p.atkStep);
-  spawnSlash(p.x,p.y-56,p.dir,'mantis',p.atkStep);
-  speedStreaks(p.x,p.y-56,p.dir,'mantis',p.atkStep);
-  if(p.onGround)p.vx=p.dir*90;
-  else{p.vx+=p.dir*60;p.vy=Math.min(p.vy,60)}
-  var mdmg=[10,11,12,20][p.atkStep]*dmgMul();
-  p.pendingHit={t:0.07,range:148,dmg:mdmg,kind:'mantis',
-   lunge:p.atkStep===3?340:265};
+  spawnSlash(p.x,p.y-58,p.dir,'mantis',p.atkStep,p);
+  if(p.onGround)p.vx=p.dir*Math.max(60,Math.abs(p.vx)*0.35);
+  else{p.vx+=p.dir*70;p.vy=Math.min(p.vy,50)}
+  p.pendingHit={t:mt.dur*(mt.wind+(mt.strike-mt.wind)*0.45),
+   range:mt.range,dmg:mt.dmg*dmgMul(),kind:'mantis',lunge:mt.lunge,hs:mt.hs};
   return}
  if(kind==='sword'){
   var upHeld=!!(keys['w']||keys['arrowup']||(joy.active&&joy.dy<-0.52));
   var downHeld2=!!(keys['s']||keys['arrowdown']||(joy.active&&joy.dy>0.52));
-  var variant='sword';
-  if(p.onGround&&upHeld)variant='launcher';
-  else if(!p.onGround&&downHeld2)variant='spike';
-  else if(!p.onGround)variant='juggle';
-  p.atkStep=(p.atkT>0||combo.t>0)?(p.atkStep+1)%3:0;
-  if(variant==='launcher')p.atkStep=1;
-  if(variant==='spike')p.atkStep=2;
-  if(p.onGround&&variant==='sword'&&p.atkStep===2)variant='launcher';
-  p.atkKind=variant;
-  p.atkT=0.34;p.bufferAtk=false;SFX.swing(p.atkStep);
-  spawnSlash(p.x,p.y-56,p.dir,p.counterT>0?'counter':variant,p.atkStep);
-  speedStreaks(p.x,p.y-56,p.dir,variant,p.atkStep);
-  var launchNow=false;
-  if(variant==='launcher'&&p.onGround)launchNow=true;
-  else if(variant==='spike'){p.vy=Math.max(p.vy,720)}
-  else if(p.onGround)p.vx=p.dir*70; /* recuo da antecipacao */
-  else p.vx+=p.dir*45;
-  var dmg=(variant==='launcher'?24:variant==='spike'?30:variant==='juggle'?17:[16,18,25][p.atkStep])*dmgMul();
-  var rng2=variant==='sword'?152:168;
-  p.pendingHit={t:variant==='sword'?0.13:0.11,range:rng2,dmg:dmg,
-   kind:variant,lunge:p.atkStep===2?300:215,launch:launchNow}}
- else if(kind==='heavy'){p.heavyT=0.44;SFX.heavy();
-  if(p.onGround)p.vx=p.dir*40;else p.vy=Math.max(p.vy,560);
-  p.pendingHit={t:0.2,range:138,dmg:36*dmgMul(),kind:'heavy',fx:true,
-   lunge:230}}}
+  var variant='sword',techName;
+  var chained=(p.atkT>0||combo.t>0);
+  if(!p.onGround&&downHeld2){variant='spike';techName='spike'}
+  else if(!p.onGround){variant='juggle';
+   p.airStep=chained?((p.airStep||0)+1)%2:0;
+   techName=p.airStep?'airSpin':'airUp'}
+  else if(p.counterT>0){techName='counter'}
+  else if(upHeld){variant='launcher';techName='launch'}
+  else{
+   p.atkStep=chained?(p.atkStep+1)%KATANA_COMBO.length:0;
+   techName=KATANA_COMBO[p.atkStep];
+   /* corrida -> ataque: o embalo vira estocada */
+   if(p.atkStep===0&&Math.abs(p.vx)>235&&Math.sign(p.vx)===p.dir)
+    techName='thrust'}
+  var tc=TECH[techName];
+  p.atkKind=variant;p.tech=techName;
+  p.atkT=p.atkDur=tc.dur;p.bufferAtk=false;
+  SFX.swing(KATANA_COMBO.indexOf(techName)>=0?
+   KATANA_COMBO.indexOf(techName):2);
+  if(techName==='over'||techName==='spike')SFX.heavy();
+  var launchNow=(variant==='launcher'&&p.onGround);
+  if(variant==='spike')p.vy=Math.max(p.vy,760);
+  else if(p.onGround){
+   /* antecipacao: peso recua um instante antes do passo do corte;
+      vindo da corrida, o embalo e preservado, nao zerado */
+   if(Math.abs(p.vx)>235&&Math.sign(p.vx)===p.dir)p.vx*=0.82;
+   else p.vx=-p.dir*46}
+  else{p.vx+=p.dir*62;if(variant==='juggle')p.vy=Math.min(p.vy,90)}
+  p.pendingHit={t:tc.dur*(tc.wind+(tc.strike-tc.wind)*0.45),
+   range:tc.range,dmg:tc.dmg*dmgMul(),kind:variant,
+   lunge:tc.lunge,launch:launchNow,hs:tc.hs,
+   fx:techName==='over'?'over':null};
+  return}
+ if(kind==='heavy'){ /* Gorilla Arm: forca bruta, corpo inteiro */
+  p.gorillaStep=(p.heavyT>0||combo.t>0)?((p.gorillaStep||0)+1)%3:0;
+  var slam=p.gorillaStep===2;
+  p.atkKind='heavy';p.tech=slam?'gorillaSlam':'gorilla';
+  p.heavyT=p.atkDur=slam?0.58:0.46;p.bufferAtk=false;SFX.heavy();
+  if(p.onGround)p.vx=-p.dir*38;else p.vy=Math.max(p.vy,580);
+  p.pendingHit={t:slam?0.34:0.25,range:slam?158:144,
+   dmg:(slam?48:35)*dmgMul(),kind:'heavy',fx:true,
+   lunge:slam?170:250,hs:slam?0.08:0.055}}}
 function startDashSlash(mantis){var p=player;
- p.atkId++;p.atkKind=mantis?'mantisdash':'dashslash';p.atkT=0.30;p.atkStep=0;p.dashSlashT=0.30;
+ p.atkId++;p.atkKind=mantis?'mantisdash':'dashslash';
+ p.tech=mantis?'mantis3':'dash';p.atkStep=mantis?3:0;
+ p.atkT=p.atkDur=0.3;p.dashSlashT=0.3;
  p.dodgeT=0;p.dodgeWindowT=0;p.invulnT=Math.max(p.invulnT,0.42);
  p.vx=p.dir*1080;if(!p.onGround)p.vy=Math.min(p.vy,40);
- SFX.dash();SFX.swing();shake(3);
- spawnSlash(p.x,p.y-56,p.dir,mantis?'mantisdash':'dashslash',0);
- speedStreaks(p.x,p.y-48,p.dir,mantis?'mantis':'dashslash',0)}
+ SFX.dash();SFX.swing(3);shake(3);
+ if(mantis)spawnSlash(p.x,p.y-58,p.dir,'mantisdash',0,p);
+ /* katana no dash: o arco e o da sheet + pos-imagens, sem lamina solta */
+ spawnKaelGhost(true,1.2)}
 function applyUnlock(id,announce){if(save.unlocked[id])return;save.unlocked[id]=true;persist();
  refreshTouchButtons();SFX.unlock();
  if(announce!==false){var info=UNLOCK_INFO[id];
@@ -1429,16 +1494,25 @@ function updatePlayer(dt){var p=player;if(!p||p.dead)return;
      burst(p.x,p.y,'#67e8f9',qn(5,10,15),240,0.4,420)}
     else if(ph.lunge&&p.onGround)p.vx=p.dir*ph.lunge;
     else if(ph.lunge&&!p.onGround)p.vx+=p.dir*ph.lunge*0.35;
-   if(ph.fx){spawnSlash(p.x,p.y-54,p.dir,'heavy',0);
-    speedStreaks(p.x,p.y-54,p.dir,'heavy',0);
-    if(tryMeleeHits(ph.range,ph.dmg,'heavy')){hitstop=Math.max(hitstop,0.07);shake(7)}
-    shockwaves.push({x:p.x+p.dir*70,y:p.y-6,r:8,max:112,t:0,color:'#f472b6'});
-    burst(p.x+p.dir*72,p.y-4,'#f9a8d4',qn(6,12,18),340,0.45,650)}
-   else tryMeleeHits(ph.range,ph.dmg,ph.kind)}}
+   if(ph.fx===true){spawnSlash(p.x,p.y-56,p.dir,'heavy',0,p);
+    if(tryMeleeHits(ph.range,ph.dmg,'heavy')){hitstop=Math.max(hitstop,ph.hs||0.07);shake(8)}
+    shockwaves.push({x:p.x+p.dir*74,y:p.y-6,r:8,max:126,t:0,color:'#f472b6'});
+    burst(p.x+p.dir*76,p.y-4,'#f9a8d4',qn(7,14,20),380,0.45,650);
+    burst(p.x+p.dir*60,p.y-2,'#a5f3fc',qn(3,7,11),300,0.4,700)}
+   else{
+    var hitNow=tryMeleeHits(ph.range,ph.dmg,ph.kind);
+    if(hitNow&&ph.hs)hitstop=Math.max(hitstop,ph.hs);
+    if(ph.fx==='over'){ /* descendente pesado: o solo sente */
+     shake(hitNow?7:4);
+     shockwaves.push({x:p.x+p.dir*78,y:p.y-5,r:8,max:118,t:0,color:'#c084fc'});
+     burst(p.x+p.dir*80,p.y-3,'#a5f3fc',qn(5,10,16),360,0.42,720);
+     burst(p.x+p.dir*66,p.y-2,'#e9d5ff',qn(3,6,10),260,0.38,640)}}}}
  if(p.atkT>0){p.atkT-=dt*(1+0.52*neuroEnv);
-  if(p.atkT<=0&&p.bufferAtk){p.bufferAtk=false;startWeaponAttack()}}
+  if(p.bufferAtk&&p.atkT<=(p.atkDur||0.38)*0.34){
+   p.bufferAtk=false;startWeaponAttack()}}
  if(p.heavyT>0){p.heavyT-=dt;
-  if(p.heavyT<=0&&p.bufferAtk){p.bufferAtk=false;startWeaponAttack()}}
+  if(p.bufferAtk&&p.heavyT<=(p.atkDur||0.46)*0.3){
+   p.bufferAtk=false;startWeaponAttack()}}
  if(buffered('dodge')&&save.unlocked.dodge&&p.dodgeCd<=0&&
     (p.onGround||(save.unlocked.airdash&&!p.airDashUsed))&&consume('dodge')){
   p.atkT=0;p.bufferAtk=false;
@@ -1555,8 +1629,12 @@ function updatePlayer(dt){var p=player;if(!p||p.dead)return;
  if(p.onGround)p.coyote=0.11;else if(p.coyote>0)p.coyote-=dt;
  if(p.y>GROUND+4)p.y=GROUND;
  var movedX=Math.abs(p.x-prevX);
+ if(p.onGround&&axis!==0&&Math.abs(prevX-p.x)>0&&Math.abs(p.vx)>150&&
+    !p.wasMoving){p.wasMoving=true;
+  burst(p.x-p.dir*14,p.y-2,'#a5f3fc',qn(3,6,10),220,0.34,560)}
+ if(Math.abs(p.vx)<46)p.wasMoving=false;
  if(p.onGround&&movedX>0.01){
-  p.gaitPhase=(p.gaitPhase||0)+movedX/132*Math.PI*2;
+  p.gaitPhase=(p.gaitPhase||0)+movedX/clamp(96+Math.abs(p.vx)*0.3,112,198)*Math.PI*2;
   var stepCycle=Math.floor(p.gaitPhase/Math.PI);
   if(stepCycle!==(p.lastStepCycle||0)){
    p.lastStepCycle=stepCycle;
@@ -1720,7 +1798,7 @@ function updateEnemies(dt){var p=player;
   if(e.atkCd>0)e.atkCd-=dt;
   if(e.teleT>0){e.teleT-=dt;e.state='windup';
    if(e.teleT<=0){e.state='lunge';e.vx=e.dir*(e.kind==='brute'?430:560);SFX.swing();
-    spawnSlash(e.x,e.y-52,e.dir,e.kind==='brute'?'boss':'enemy',0);e.hitDone=false}
+    spawnSlash(e.x,e.y-52,e.dir,e.kind==='brute'?'boss':'enemy',0,e);e.hitDone=false}
    return}
   if(e.state==='lunge'){e.x=clamp(e.x+e.vx*dt,36,roomCur.w-36);
    if(e.x<=37||e.x>=roomCur.w-37)e.vx=0;
@@ -1786,9 +1864,9 @@ function updateDuelist(e,dt,dx,dist,aware){var p=player;
   if(e.teleT<=0){
    if(e.pendingMove==='star'){e.state='shoot';duelistStar(e);e.atkCd=rand(0.95,1.35)}
    else if(e.pendingMove==='dash'){e.state='dash';e.vx=e.dir*940;e.hitDone=false;
-    e.moveT=0.34;SFX.dash();spawnSlash(e.x,e.y-44,e.dir,'dashslash',0)}
+    e.moveT=0.34;SFX.dash();spawnSlash(e.x,e.y-44,e.dir,'dashslash',0,e)}
    else{e.state='lunge';e.vx=e.dir*735;e.hitDone=false;SFX.swing();
-    spawnSlash(e.x,e.y-56,e.dir,'duelist',e.comboStep%3)}}
+    spawnSlash(e.x,e.y-56,e.dir,'duelist',e.comboStep%3,e)}}
   return}
  if(e.state==='lunge'||e.state==='dash'){
   e.x+=e.vx*dt;e.vx=lerp(e.vx,0,dt*(e.state==='dash'?3.4:5.2));
@@ -1834,7 +1912,7 @@ function updateBoss(e,dt,dx,dist){var p=player;if(e.teleT<=0&&e.state!=='lunge')
  if(e.atkCd>0)e.atkCd-=dt;
  if(e.teleT>0){e.teleT-=dt;e.state='windup';
   if(e.teleT<=0){e.state='lunge';e.vx=e.dir*(e.phase===3?800:650);e.hitDone=false;SFX.swing();
-   spawnSlash(e.x,e.y-56,e.dir,'boss',1)}
+   spawnSlash(e.x,e.y-56,e.dir,'boss',1,e)}
   return}
  if(e.state==='lunge'){e.x+=e.vx*dt;e.vx=lerp(e.vx,0,dt*4.6);
   ghosts.push({x:e.x,y:e.y,dir:e.dir,t:0,boss:true});
@@ -2091,7 +2169,7 @@ function Q(){return clamp(save.settings.particles|0,0,2)}
 function qn(a,b,c){return[a,b,c][Q()]}
 function cine(d){cineT=Math.max(cineT,d);cineDur=Math.max(cineT,d)}
 function spawnFlash(x,y,r,color){flashes.push({x:x,y:y,r:r,color:color,t:0,life:0.28})}
-function spawnSlash(x,y,dir,kind,step){
+function spawnSlash(x,y,dir,kind,step,follow){
  /* 1.7 ESPADA REFEITA: lamina em escala do Kael (~86px p/ 126 de altura),
     ancorada na mao, vida sincronizada com a duracao do golpe.
     Nada de foice gigante de luz desconectada do corpo. */
@@ -2102,7 +2180,7 @@ function spawnSlash(x,y,dir,kind,step){
   launcher:[88,'#22d3ee',0.34],juggle:[84,'#c084fc',0.32],
   spike:[88,'#e879f9',0.34],dashslash:[92,'#67e8f9',0.3],
   duelist:[84,'#e879f9',0.34],
-  mantis:[[62,62,64,72],'#67e8f9',0.2],
+  mantis:[[68,68,70,80],'#67e8f9',0.21],
   mantisdash:[78,'#67e8f9',0.3]}[kind]||[84,'#a855f7',0.34];
  var r=Array.isArray(C[0])?C[0][clamp(step||0,0,C[0].length-1)]:C[0];
  var color=C[1]||stepColors[clamp(step||0,0,2)];
@@ -2111,7 +2189,7 @@ function spawnSlash(x,y,dir,kind,step){
    'counter','finisher'].indexOf(kind)>=0);
  if(neuro)color='#22d3ee';
  slashes.push({x:x,y:y,dir:dir,kind:kind,step:step||0,t:0,life:C[2],r:r,
-  color:color,neuro:neuro})}
+  color:color,neuro:neuro,follow:follow||null})}
 function spawnStarburst(x,y,color,scale){
  flashes.push({x:x,y:y,r:82*(scale||1),color:color,t:0,life:0.3,star:true})}
 function hash2(a,b){var s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
@@ -2589,31 +2667,43 @@ function drawRipples(){ctx.save();ctx.strokeStyle='rgba(165,243,252,0.55)';ctx.l
    Sem faiscas no golpe normal; no NEUROBLITZ o rastro vira ciano/violeta
    com linhas paralelas no mesmo arco (faiscas so no impacto, ver
    damageEnemy). */
+/* 2.0: arco de lamina (Mantis, Gorilla, inimigos) com tecnica —
+   varredura diagonal contida (~110 graus, nao volta completa),
+   antecipacao curta com a lamina recolhida, corte rapido pelo meio
+   e recuperacao com overshoot. A katana do Kael nao usa isto: a
+   lamina dela e a da sheet, presa as maos. */
 function slashAngles(kind,step){
- if(kind==='dashslash'||kind==='mantisdash')return[-0.55,0.42];
+ if(kind==='dashslash')return[-0.3,0.08]; /* estocada em dash */
+ if(kind==='mantisdash')return[-1.05,0.4];
  if(kind==='mantis'){
-  if(step===1)return[0.8,-2.1];
-  if(step===3)return[-2.3,0.9];
-  return[-2.05,0.7]}
- if(kind==='launcher'||kind==='juggle')return[0.92,-2.3];
- if(kind==='spike')return[-2.3,0.95];
- if(kind==='counter'||kind==='finisher')return[-2.15,0.85];
- if(kind==='enemy'||kind==='boss'||kind==='duelist')return[-1.95,0.62];
- if(step===1)return[0.78,-2.18];
- if(step===2)return[0.95,-2.35];
- return[-2.0,0.62]}
+  if(step===1)return[0.72,-1.85];  /* ascendente gemeo */
+  if(step===2)return[-2.25,-0.35]; /* diagonal descendente */
+  if(step===3)return[-2.55,0.75];  /* giratorio */
+  return[-2.15,-0.55]}             /* diagonal descendente */
+ if(kind==='heavy')return[-2.45,0.5]; /* slam de cima pra baixo */
+ if(kind==='launcher'||kind==='juggle')return[0.85,-2.15];
+ if(kind==='spike')return[-2.2,0.8];
+ if(kind==='counter'||kind==='finisher')return[-2.0,0.7];
+ if(kind==='enemy'||kind==='boss')return[-2.05,-0.45];
+ if(kind==='duelist')return step===1?[0.7,-1.95]:[-2.1,-0.5];
+ if(step===1)return[0.72,-2.0];
+ if(step===2)return[-2.2,0.55];
+ return[-2.05,-0.45]}
 function slashPhase(kind,prog){
- var windEnd=kind==='heavy'?0.45:(kind==='mantis'?0.18:0.22);
- var strikeEnd=kind==='heavy'?0.72:(kind==='mantis'?0.58:0.58);
+ var windEnd=kind==='heavy'?0.42:(kind==='mantis'?0.16:0.2);
+ var strikeEnd=kind==='heavy'?0.68:(kind==='mantis'?0.5:0.54);
  if(prog<windEnd)return{ph:'wind',t:prog/windEnd};
  if(prog<strikeEnd)return{ph:'strike',t:(prog-windEnd)/(strikeEnd-windEnd)};
  return{ph:'rec',t:clamp((prog-strikeEnd)/(1-strikeEnd),0,1)}}
 function slashAngleAt(kind,step,prog){
  var ab=slashAngles(kind,step),a0=ab[0],a1=ab[1];
  var ph=slashPhase(kind,prog),dirSign=a1>a0?1:-1;
- if(ph.ph==='wind')return a0-dirSign*0.22*(1-easeOut(ph.t))+dirSign*0.05*ph.t;
- if(ph.ph==='strike')return lerp(a0,a1,easeInOut(ph.t));
- return a1+dirSign*0.1*Math.sin(ph.t*Math.PI)*(1-ph.t)}
+ if(ph.ph==='wind')return a0-dirSign*0.2*(1-easeOut(ph.t));
+ if(ph.ph==='strike'){var t=ph.t;
+  /* acelera pelo meio do corte, freia no fim: peso, nao pendulo */
+  var e=t<0.5?2.2*t*t:1-Math.pow(-2*t+2,2)/2*0.9-0.05;
+  return lerp(a0,a1,clamp(e,0,1))}
+ return a1+dirSign*0.09*Math.sin(ph.t*Math.PI)*(1-ph.t)}
 function drawPixelBlade(hx,hy,ang,dir,len,edge,alpha,echo){
  var ux=Math.cos(ang)*dir,uy=Math.sin(ang);
  var pxn=-uy,pyn=ux;
@@ -2632,8 +2722,8 @@ function drawPixelBlade(hx,hy,ang,dir,len,edge,alpha,echo){
   if(echo){
    pixRect(cx,cy,w+1,w+1,edge,2);
   }else{
-   pixRect(cx-pxn*1.4,cy-pyn*1.4,w,w,'#3f4c63',2);
-   pixRect(cx,cy,w,w,'#8fa3bf',2);
+   pixRect(cx-pxn*1.4,cy-pyn*1.4,w,w,'#475569',2);
+   pixRect(cx,cy,w,w,'#dbeafe',2);
    pixRect(cx+pxn*(w*0.55),cy+pyn*(w*0.55),3,3,edge,2)}}
  /* ponta em degrau */
  var tx=hx+ux*(len+9),ty=hy+uy*(len+9);
@@ -2646,9 +2736,11 @@ function drawSlashShape(x,y,dir,prog,r,color,step,kind,neuro){
   ph.ph==='strike'?1:1-ph.t*0.92;
  if(env<=0.02)return;
  var hx=x+dir*12,hy=y+2;
+ var rFac=ph.ph==='wind'?0.68+0.32*ph.t:ph.ph==='strike'?1:0.97;
+ r=r*rFac;
  var mantis=kind==='mantis'||kind==='mantisdash';
- function ribbon(off,alpha,col){
-  /* faixa fina do arco ja percorrido (ponta -> meio da lamina) */
+ function ribbon(off,alpha,col,innerF){
+  /* faixa do arco ja percorrido (ponta -> meio da lamina) */
   if(ph.ph==='wind')return;
   var a0=slashAngles(kind,step)[0];
   var aCur=slashAngleAt(kind,step,prog);
@@ -2662,7 +2754,7 @@ function drawSlashShape(x,y,dir,prog,r,color,step,kind,neuro){
    if(i===0)ctx.moveTo(qx,qy);else ctx.lineTo(qx,qy)}
   for(var j=seg;j>=0;j--){
    var ang2=lerp(a0,aCur,j/seg);
-   var rr2=(r+off)*0.48;
+   var rr2=(r+off)*(innerF===undefined?0.48:innerF);
    ctx.lineTo(hx+Math.cos(ang2)*dir*(rr2+6),hy+Math.sin(ang2)*(rr2+6))}
   ctx.closePath();ctx.fill();ctx.restore()}
  function bladeSet(offY,angOff,edge,progOff,lenMul){
@@ -2690,16 +2782,21 @@ function drawSlashShape(x,y,dir,prog,r,color,step,kind,neuro){
     pixRect(fx+dir*2,fy+4,9,5,'#831843',3)}
    ctx.restore()}
   ribbon(0,0.1,color);return}
- ribbon(0,neuro?0.2:0.13,color);
+ ribbon(0,neuro?0.3:0.24,color);
+ ribbon(2,neuro?0.5:0.42,'#ffffff',0.72); /* nucleo branco do corte */
  if(neuro&&Q()>=1){
-  ribbon(7,0.1,'#a855f7');
-  ribbon(-7,0.1,'#67e8f9')}
+  ribbon(8,0.14,'#a855f7');
+  ribbon(-8,0.14,'#67e8f9')}
  if(mantis){
   bladeSet(-11,0,'#22d3ee',0,1);
   bladeSet(13,0,step===3?'#e879f9':'#c084fc',0.035,0.94);
   if(step===3||kind==='mantisdash')bladeSet(1,0.5,'#f0abfc',0.018,0.8);
  }else bladeSet(0,0,color,0,1)}
 function drawSlashes(){slashes.forEach(function(s){
+ if(s.follow){ /* preso ao dono: acompanha passo, dash e queda */
+  if(s.follow===player){s.x=player.x;s.y=player.y-58;s.dir=player.dir}
+  else if(!s.follow.dead){s.x=s.follow.x;s.y=s.follow.y-52;
+   s.dir=s.follow.dir}}
  var yOff=(s.kind==='dashslash'||s.kind==='mantisdash')?18:0;
  drawSlashShape(s.x-cam.x+s.dir*16,s.y+yOff,s.dir,s.t/s.life,s.r,
   s.color,s.step,s.kind,s.neuro)})}
@@ -4503,7 +4600,7 @@ function drawCharTint(kind,x,y,dir,targetH,alpha,rot,squash){
  ctx.restore();return true}
 /* copias tingidas do atlas p/ rim light neon barato */
 function buildTints(){
- ['#a855f7','#22d3ee','#67e8f9','#7c3aed','#fb7185','#f0abfc','#f59e0b'].forEach(function(col){
+ ['#a855f7','#22d3ee','#67e8f9','#7c3aed','#fb7185','#f0abfc','#f59e0b','#ffffff','#e9d5ff'].forEach(function(col){
   var c=document.createElement('canvas');
   c.width=Math.floor(spriteImg.naturalWidth/2);
   c.height=Math.floor(spriteImg.naturalHeight/2);
@@ -4582,6 +4679,13 @@ function drawFrameArt(img,scaleF,f,x,y,dir,targetH,alpha,filter,pose,anim){
   ctx.drawImage(img,f[0]*scaleF,(f[1]+b*sbh)*scaleF,f[2]*scaleF,(sbh+0.6)*scaleF,
    -w/2+ox,-targetH+b*bh+oy,w,bh+0.6)}
  ctx.restore()}
+/* 2.0: deslocamento (px da sheet) do centro do CORPO em cada quadro.
+   Nos quadros de golpe o arco ocupa metade da celula; ancorar pelo
+   centro da celula jogava o Kael pra tras no meio do corte. */
+var FRAME_OFF={k_run:[-16,-18,-10,-17],k_jump:[-17,-9,0,-7,9],
+ k_atk1:[12,12,15],k_atk2:[26,46,27],k_heavy:[7,11,31,3,18],
+ k_up:[3,10,10,-7],k_down:[9,28,49],k_spin:[5,-3,7,15],
+ k_guard:[6,1],k_dodge:[6,9,7],k_fin:[-8,-15]};
 function drawSpriteArt(anim,idxF,x,y,dir,targetH,alpha,filter,pose,tint){
  var list=SPRITES[anim];if(!list||!spriteReady)return false;
  var img=tint?TINTS[tint]:(spriteClean||spriteImg);if(!img)return false;
@@ -4590,6 +4694,8 @@ function drawSpriteArt(anim,idxF,x,y,dir,targetH,alpha,filter,pose,tint){
     borrava a silhueta. A fluidez vem do timing (antecipacao/impacto/
     recuperacao) + pose continua do corpo inteiro. */
  var i0=clamp(Math.floor(idxF+0.12),0,list.length-1);
+ if(pose&&pose.anchor&&FRAME_OFF[anim])
+  x+=dir*(FRAME_OFF[anim][i0]||0)*frameScale(anim,targetH);
  drawFrameArt(img,scaleF,list[i0],x,y,dir,targetH,alpha,filter,pose,anim);
  return true}
 function drawSprite(anim,idx,x,y,dir,targetH,alpha,filter,rot,squash){
@@ -4706,94 +4812,98 @@ var KAEL_AMBER_PAL={near:'#3a2410',far:'#1d1206',hi:'#5b3a16',shadow:'#170c04',k
    antecipacao, execucao e recuperacao, com peso (quadril que desce,
    tronco que inclina, overshoot) e interpolacao continua entre frames.
    lean = tronco a frente/tras, hip = agachamento, twist = giro do torso. */
+/* 2.0: fora do idle, o Kael e o corpo INTEIRO da sheet (full=1):
+   tronco, bracos, pernas, casaco e lamina desenhados juntos, com
+   poses-chave de antecipacao/golpe/recuperacao e translacao do peso
+   (ox). Nada de tronco fatiado + pernas de codigo + lamina solta —
+   era isso que fazia o golpe parecer brinquedo e a corrida, torta.
+   O idle aprovado (full=0) continua exatamente como na 1.9. */
+function techPose(p){
+ var tc=TECH[p.tech]||TECH.horiz;
+ var dur=p.atkDur||tc.dur;
+ var pr=clamp(1-Math.max(p.atkT,p.heavyT)/dur,0,1);
+ var fi,ox,arc=0,lean,twist;
+ if(pr<tc.wind*0.55){fi=0;ox=-3*(pr/(tc.wind*0.55));lean=-2.5;twist=-2}
+ else if(pr<tc.wind){fi=1;ox=-6;lean=-4;twist=-3.5;
+  arc=0.25*(pr-tc.wind*0.55)/(tc.wind*0.45)}
+ else if(pr<tc.strike){fi=2;var st=(pr-tc.wind)/(tc.strike-tc.wind);
+  ox=lerp(-6,9,Math.min(1,st*1.6));lean=4.5;twist=3.5;
+  arc=Math.sin(Math.min(1,st*1.25)*Math.PI*0.62)}
+ else{fi=3;var rc=(pr-tc.strike)/(1-tc.strike);
+  ox=lerp(9,2,easeOut(rc));lean=lerp(4.5,0.5,rc);
+  twist=lerp(3.5,0,rc);arc=Math.max(0,0.72*(1-rc*1.5))}
+ return{anim:tc.f[fi][0],idxF:tc.f[fi][1],ox:ox,arc:arc,
+  lean:lean,twist:twist,pr:pr}}
 function playerAnim(){var p=player;
- var anim='k_idle',idxF=(globalT*3.6)%5,th=126,rot=0,squash=1,bob=0;
- var lean=0,hip=0,twist=0;
+ var anim='k_idle',idxF=2,th=126,rot=0,squash=1,bob=0;
+ var lean=0,hip=0,twist=0,full=0,ox=0,arc=0;
  if(p.dead){var dp=easeOut((p.deadT||0)/0.85);
-  anim='k_fin';idxF=1;th=126;rot=-1.3*dp;hip=8*dp;lean=-10*dp;bob=6*dp}
+  anim='k_fin';idxF=1;th=132;full=1;rot=-0.5*dp;ox=-8*dp}
  else if(p.atkT>0){
-  var mantisAtk=p.atkKind==='mantis'||p.atkKind==='mantisdash';
-  var dur=mantisAtk&&p.atkKind==='mantis'?0.2:
-   (p.atkKind==='dashslash'||p.atkKind==='mantisdash'?0.3:0.34);
-  var pr=clamp(1-p.atkT/dur,0,1);th=126;
-  /* 1.7: antecipacao -> golpe -> recuperacao, arco corporal legivel
-     sem deformar a silhueta (lean/twist contidos, quadro por fase) */
-  var wind=pr<0.22?Math.sin(pr/0.22*Math.PI/2):Math.max(0,1-(pr-0.22)/0.2);
-  var strike=easeInOut(clamp((pr-0.22)/0.36,0,1));
-  var rec=easeInOut(clamp((pr-0.58)/0.42,0,1));
-  lean=-8*wind+13*strike-7*rec;
-  hip=5*wind+2*strike+2.5*Math.sin(rec*Math.PI);
-  twist=(p.atkStep===1?5:-5)*strike*(1-rec*0.7);
-  rot=0.02+0.07*strike-0.03*rec;
-  squash=1-0.025*Math.sin(pr*Math.PI);
-  bob=2.4*strike-1.2*rec;
-  var framePh=pr<0.22?0:pr<0.58?1+strike:2+rec*0.9;
-  if(mantisAtk){
-   anim=p.atkStep%2?'k_atk2':'k_atk1';
-   if(p.atkStep===3)anim='k_spin';
-   var mf=anim==='k_spin'?4:3;
-   idxF=Math.min(mf-0.01,framePh*(mf/3))}
-  else if(p.atkKind==='launcher'||p.atkStep===1&&p.atkKind!=='sword'){
-   anim='k_up';idxF=Math.min(3.99,framePh*1.33);lean-=4*strike;hip-=2*strike}
-  else if(p.atkKind==='spike'){anim='k_down';idxF=Math.min(2.99,framePh);
-   lean+=5*strike;rot+=0.07*strike}
-  else if(p.atkKind==='juggle'){anim='k_atk2';idxF=Math.min(2.99,framePh)}
-  else if(p.atkStep===0){anim='k_atk1';idxF=Math.min(2.99,framePh)}
-  else if(p.atkStep===1){anim='k_atk2';idxF=Math.min(2.99,framePh)}
-  else{anim='k_spin';idxF=Math.min(3.99,framePh*1.33);rot=0.04;twist=7*Math.sin(pr*Math.PI)}}
- else if(p.heavyT>0){var hp=clamp(1-p.heavyT/0.44,0,1);
-  anim='k_heavy';th=126;
-  idxF=hp<0.45?hp/0.45*1.6:hp<0.72?1.6+(hp-0.45)/0.27*1.9:
-   3.5+(hp-0.72)/0.28*1.4;
-  idxF=Math.min(4.99,idxF);
-  var hwind=hp<0.45?Math.sin(hp/0.45*Math.PI/2):Math.max(0,1-(hp-0.45)/0.2);
-  var hstrike=easeInOut(clamp((hp-0.45)/0.27,0,1));
-  var hrec=easeInOut(clamp((hp-0.72)/0.28,0,1));
-  lean=-11*hwind+16*hstrike-7*hrec;
-  hip=7*hwind+3*hstrike+3*Math.sin(hrec*Math.PI);
-  twist=-7*hwind+6*hstrike;
-  rot=-0.04*hwind+0.11*hstrike-0.04*hrec;
-  squash=1-0.035*Math.sin(hp*Math.PI);bob=3*hstrike}
+  var tp=techPose(p);
+  anim=tp.anim;idxF=tp.idxF;ox=tp.ox;arc=tp.arc;
+  lean=tp.lean;twist=tp.twist;full=1;
+  th=p.atkKind==='mantis'||p.atkKind==='mantisdash'?136:139;
+  rot=0.012;squash=1-0.018*Math.sin(tp.pr*Math.PI);
+  bob=p.tech==='spike'?2:0}
+ else if(p.heavyT>0){ /* Gorilla: preparo, golpe, recuperacao */
+  var hp=clamp(1-p.heavyT/(p.atkDur||0.46),0,1);
+  full=1;th=140;
+  if(p.tech==='gorillaSlam'){
+   anim=hp<0.34?'k_down':hp<0.62?'k_down':'k_fin';
+   idxF=hp<0.34?0:hp<0.62?1:1;arc=hp>0.34&&hp<0.8?0.8:0.2}
+  else{
+   anim=hp<0.3?'k_heavy':hp<0.58?'k_heavy':'k_heavy';
+   idxF=hp<0.3?1:hp<0.58?2:3;arc=hp>0.3&&hp<0.78?0.65:0.15}
+  ox=hp<0.3?-6*hp/0.3:hp<0.58?lerp(-6,10,(hp-0.3)/0.28):lerp(10,2,(hp-0.58)/0.42);
+  lean=hp<0.3?-5:hp<0.58?6:1;twist=hp<0.58?-4:2;
+  rot=0.02;squash=1-0.03*Math.sin(hp*Math.PI)}
  else if(p.parryT>0){var pp=clamp(1-p.parryT/(p.parryDur||0.16),0,1);
-  anim='k_guard';idxF=pp<0.3?pp/0.3:1;th=126;
-  lean=-7*Math.sin(Math.min(1,pp*1.6)*Math.PI/2)+4*pp;
-  hip=5*Math.sin(Math.min(1,pp*1.4)*Math.PI/2);twist=-7;
-  rot=0.05;squash=0.975}
+  anim='k_guard';idxF=pp<0.35?0:1;th=134;full=1;
+  lean=-3+3*pp;twist=-3;rot=0.015;ox=-2+3*pp;squash=0.985}
  else if(p.slideT>0){var sp=clamp(1-p.slideT/0.46,0,1);
-  anim='k_dodge';idxF=1+Math.min(0.99,sp);th=126;
-  lean=20*Math.sin(Math.min(1,sp*1.5)*Math.PI/2);hip=9;rot=0.42;squash=0.92;
-  bob=2*Math.sin(sp*Math.PI)}
+  anim='k_dodge';idxF=sp<0.4?0:1;th=134;full=1;
+  lean=5;rot=0.16;squash=0.96;ox=4}
  else if(p.dodgeT>0){var dp2=clamp(1-p.dodgeT/0.32,0,1);
-  anim='k_dodge';th=126;idxF=Math.min(2.99,easeInOut(dp2)*3);
-  lean=16*Math.sin(dp2*Math.PI);hip=6*Math.sin(dp2*Math.PI);
-  rot=0.3*Math.sin(Math.min(1,dp2*1.4)*Math.PI/2);squash=0.94}
- else if(p.grappleT>0){anim='k_jump';idxF=0.4;th=126;lean=14;hip=2;rot=0.18;
-  twist=6*Math.sin(globalT*9)}
- else if(!p.onGround){anim='k_jump';th=126;
-  /* subida estica, apice recolhe, queda inclina pra frente */
-  idxF=clamp(1.6-p.vy/520,0,3.6);
-  var air=clamp(Math.abs(p.vy)/820,0,1);
-  squash=1+clamp(-p.vy/2400,-0.045,0.09);
-  hip=p.vy>240?2:6*(1-air);
-  lean=clamp(p.vx*p.dir/38,-8,13)+(p.vy>300?5:0);
-  rot=clamp(p.vx/2800,-0.08,0.14);
+  anim='k_dodge';th=134;full=1;
+  idxF=dp2<0.35?0:dp2<0.75?1:2;
+  lean=6*Math.sin(dp2*Math.PI);rot=0.1*Math.sin(dp2*Math.PI);
+  squash=0.97;ox=5*Math.sin(dp2*Math.PI)}
+ else if(p.grappleT>0){anim='k_jump';idxF=0;th=132;full=1;
+  lean=6;rot=0.08;twist=2*Math.sin(globalT*9)}
+ else if(!p.onGround){anim='k_jump';th=132;full=1;
+  idxF=p.vy<-420?0:p.vy<-120?1:p.vy<220?2:p.vy<560?3:4;
+  squash=1+clamp(-p.vy/3200,-0.03,0.05);
+  lean=clamp(p.vx*p.dir/90,-4,7)+(p.vy>320?2.5:0);
+  rot=clamp(p.vx/5200,-0.04,0.07);
   if(p.wallDir!==0&&save.unlocked.wallrun){
-   anim='k_run';idxF=((p.gaitPhase||0)/(Math.PI*2)*4)%4;rot=0.46;lean=12;hip=4}}
- else if(p.turnT>0){var tp=p.turnT/0.22;
-  anim='k_run';idxF=((p.gaitPhase||0)/(Math.PI*2)*4)%4;th=126;
-  lean=-15*tp;hip=7*tp;twist=10*tp;rot=-0.06*tp;squash=1-0.04*tp;bob=3*tp}
+   anim='k_run';idxF=Math.floor((p.gaitPhase||0)/(Math.PI*2)*4)%4;
+   th=134;rot=0.34;lean=4}}
+ else if(p.turnT>0){var tp2=p.turnT/0.22;
+  anim='k_guard';idxF=0;th=132;full=1;
+  lean=-7*tp2;twist=5*tp2;rot=-0.05*tp2;squash=1-0.03*tp2;ox=-4*tp2}
  else if(Math.abs(p.vx)>42){
-  /* correr/andar: fase pela distancia percorrida (pes sem patinar) */
-  var spd=Math.abs(p.vx);
-  anim='k_run';th=126;
+  /* 2.0 CORRIDA: a sheet ja tem a passada, o casaco e a lamina
+     atras. Sem inclinar de novo (era o tronco curvado), sem pernas
+     de codigo por cima (era a silhueta quebrada) e sem encolher:
+     escala um pouco maior que o idle pra ler em movimento. A fase
+     avanca pela distancia real, entao o pe nao patina. */
+  var spd=Math.abs(p.vx),axisNow=moveAxis();
+  anim='k_run';full=1;
+  th=spd>215?137:131;
   var cyc=p.gaitPhase||0;
-  idxF=(cyc/(Math.PI*2)*4)%4;
-  bob=-Math.abs(Math.sin(cyc))*(spd>215?4.2:2.4);
-  hip=2.5+Math.sin(cyc*2)*1.6;
-  lean=3+spd/42;twist=Math.sin(cyc)*4.5;
-  rot=0.03+spd/5200;squash=1+Math.sin(cyc*2)*0.016}
- else if(p.counterT>0){anim='k_up';idxF=1;th=126;lean=-6;hip=5;twist=-8;rot=0.04;
-  bob=Math.sin(globalT*6)*1.2}
+  idxF=Math.floor(cyc/(Math.PI*2)*4)%4;
+  bob=0;hip=0;
+  lean=axisNow===0?-3.5:1.2; /* freando: peso pra tras */
+  twist=Math.sin(cyc)*1.6;
+  rot=axisNow===0?-0.028:0.008;
+  squash=1;ox=0}
+ else if(p.counterT>0){anim='k_guard';idxF=1;th=134;full=1;
+  lean=-3.5;twist=-4;rot=0.015;ox=-3;
+  bob=Math.sin(globalT*6)*0.8}
+ else if(p.landT>0&&p.onGround){var lp=p.landT/0.16;
+  anim='k_atk1';idxF=0;th=134;full=1;
+  lean=4*lp;rot=0.03*lp;squash=1-0.07*lp;ox=3*lp}
  else{ /* idle vivo: respiracao e peso sutil sobre UM frame estavel.
     1.9: frame fixo (o ciclo de 5 quadros mudava cabeca/ombro a cada
     0,28s e a ancora do cigarro nunca casava com o desenho) e warp
@@ -4814,16 +4924,15 @@ function playerAnim(){var p=player;
    squash*=0.998}
   else if(st==='exhale'||st==='hold'){
    lean-=0.3;hip+=0.9;rot+=Math.sin(globalT*0.8)*0.004}}
- if(p.landT>0&&p.onGround&&p.atkT<=0){var lp=p.landT/0.16;
-  hip+=11*lp;lean+=6*lp;squash*=1-0.09*lp;bob+=3*lp}
- if(roomCur&&roomCur.id==='trem'){rot+=Math.sin(globalT*13)*0.02;
+ if(roomCur&&roomCur.id==='trem'&&!full){rot+=Math.sin(globalT*13)*0.02;
   hip+=Math.sin(globalT*17)*1.4}
- rot+=(p.lean||0);
+ rot+=(p.lean||0)*(full?0.35:1);
  squash*=(p.stretch||1);
  if(p.hurtT>0.05){var hu=clamp(p.hurtT/0.32,0,1);
-  rot-=0.16*hu;lean-=17*hu;twist+=11*hu;hip+=4*hu}
+  rot-=0.13*hu;lean-=12*hu;twist+=8*hu;hip+=full?0:4*hu;ox-=7*hu}
  return{anim:anim,idxF:idxF,idx:Math.floor(idxF),th:th,rot:rot,
-  squash:squash,bob:bob,lean:lean,hip:hip,twist:twist}}
+  squash:squash,bob:bob,lean:lean,hip:hip,twist:twist,
+  full:full,ox:ox,arc:arc}}
 
 /* ===== 1.3: designs ORIGINAIS de Velmora (arquétipo, sem copiar IP alheia) ===== */
 function amberSkinOn(){return mode==='overdrive'&&!(save.settings&&save.settings.amberSkin===false)}
@@ -4944,6 +5053,7 @@ function drawContainmentCraft(ax,ay,sc,flip,alpha){
  drawGlow(ax,ay,190*sc,'#a855f7',0.16)}
 
 function kaelFeet(p,info){
+ if(info&&info.full)return null; /* 2.0: corpo inteiro da sheet */
  /* 1.9 POSTURA: quadril alinhado sob o tronco (~-58 no idle), pes
     plantados perto da linha do corpo e joelho com flexao contida
     (bend). Antes: pes a +-20 com quadril a -52 = agachamento largo
@@ -5056,7 +5166,7 @@ function drawKaelGhost(g){
  var slices=g.neuro?qn(1,4,6):1;
  if(slices<=1){
   drawSpriteArt(anim,idxF,gx,g.y,g.dir,126,baseA,null,
-   {stretchX:stretch},tint);
+   {stretchX:stretch,anchor:1},tint);
  }else{
   /* fatias: recorte horizontal via clip, deslocamento digital */
   var top=g.y-128,sliceH=128/slices;
@@ -5066,7 +5176,7 @@ function drawKaelGhost(g){
    ctx.save();ctx.beginPath();
    ctx.rect(gx-90,top+si*sliceH,180,sliceH+1);ctx.clip();
    drawSpriteArt(anim,idxF,gx+glitch,g.y,g.dir,126,
-    baseA*(si%2?0.82:1),null,{stretchX:stretch},tint);
+    baseA*(si%2?0.82:1),null,{stretchX:stretch,anchor:1},tint);
    ctx.restore()}}
  if(g.neuro&&Q()>=1){
   /* detalhe avermelhado: olho/coluna da pos-imagem + aberracao */
@@ -5077,10 +5187,11 @@ function drawKaelGhost(g){
   ctx.restore();
   if((g.spd||0)>520)
    drawSpriteArt(anim,idxF,gx+3.5,g.y,g.dir,126,baseA*0.32,null,
-    {stretchX:stretch},'#fb7185')}}
+    {stretchX:stretch,anchor:1},'#fb7185')}}
 function drawPlayer(){var p=player;if(!p)return;
  ghosts.forEach(function(g){if(g.boss||g.duelist)return;drawKaelGhost(g)});
- var x=p.x-cam.x,info=playerAnim();
+ var info=playerAnim();
+ var x=p.x-cam.x+(info.ox?p.dir*info.ox:0);
  var hAbove=clamp(GROUND-p.y,0,430);
  shadow(x,GROUND,34*clamp(1-hAbove/460,0.42,1),0.46*clamp(1-hAbove/520,0.3,1));
  if(p.grappleT>0){ctx.strokeStyle='#a3e635';ctx.lineWidth=2.6;
@@ -5088,7 +5199,7 @@ function drawPlayer(){var p=player;if(!p)return;
   ctx.lineTo(p.grappleX-cam.x,p.grappleY);ctx.stroke();
   drawGlow(p.grappleX-cam.x,p.grappleY,26,'#a3e635',0.6)}
  /* abas do casaco voando: tecido em degraus de pixel, sem gradiente */
- if(!p.dead){var flow=clamp(-p.vx*p.dir*0.09,-8,34)+
+ if(!p.dead&&!info.full){var flow=clamp(-p.vx*p.dir*0.09,-8,34)+
     (roomCur&&roomCur.id==='trem'?30:0);
   var wav=Math.sin(globalT*7.4)*5,wav2=Math.cos(globalT*6.1)*4;
   var lift=p.onGround?0:clamp(p.vy*0.02,-14,16);
@@ -5105,14 +5216,18 @@ function drawPlayer(){var p=player;if(!p)return;
    13,6,shadeCol(coatBase,0.72),null,3)}
  if(!p.dead&&(Math.abs(p.vx)>210||p.dodgeT>0||p.neuroT>0)){
   var scFlow=clamp(Math.abs(p.vx)*0.08,8,36),scWav=Math.sin(globalT*8.2)*3.6;
-  pixCloth(x-p.dir*5,p.y-74+info.bob,
-   x-p.dir*(24+scFlow*0.6),p.y-68+scWav,
-   x-p.dir*(36+scFlow),p.y-58+scWav*1.5,
+  var neckX=info.anim==='k_run'?x+p.dir*24:x-p.dir*5;
+  var neckY=info.anim==='k_run'?p.y-88:p.y-74+info.bob;
+  pixCloth(neckX,neckY,
+   neckX-p.dir*(26+scFlow*0.6),neckY+7+scWav,
+   neckX-p.dir*(40+scFlow),neckY+17+scWav*1.5,
    6,3,amberSkinOn()?'#b45309':'#4c1d95',
    amberSkinOn()?'#f59e0b':'#7c3aed',3)}
  var filter=p.hurtT>0.1?'brightness(1.9) saturate(0.3)':
   (p.invulnT>0&&p.hurtT<=0&&Math.floor(globalT*18)%2===0?'brightness(1.35)':
-   amberSkinOn()?AMBER_FILTER:'saturate(1.06) contrast(1.04)');
+   amberSkinOn()?AMBER_FILTER:(info.full?
+   'brightness(1.16) saturate(1.18) contrast(1.05)':
+   'saturate(1.06) contrast(1.04)'));
  if(phaseActive&&!p.dead){
   drawGlow(x,p.y-58,92,'#2dd4bf',0.24+Math.sin(globalT*5)*0.07);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
@@ -5127,10 +5242,12 @@ function drawPlayer(){var p=player;if(!p)return;
   p.poseSm[kk]=lerp(p.poseSm[kk],info[kk],pk)});
  var feet=kaelFeet(p,info);
  var pose={rot:p.poseSm.rot,squash:info.squash,lean:p.poseSm.lean,
-  hip:p.poseSm.hip,twist:p.poseSm.twist,crop:feet?feet.crop:1};
+  hip:info.full?0:p.poseSm.hip,twist:p.poseSm.twist,crop:feet?feet.crop:1,
+  anchor:info.full?1:0};
  /* 1.5: sem copia tingida deslocada (era a faixa grossa atras do Kael);
     so um halo suave atras do corpo pra separar do fundo. */
- drawGlow(x,p.y-62,62,amberSkinOn()?'#f59e0b':'#7c3aed',0.07);
+ drawGlow(x,p.y-62,74,amberSkinOn()?'#f59e0b':'#7c3aed',
+  info.full?0.15:0.09);
  if(amberSkinOn()&&!p.dead)drawAmberSkin(x,p,info);
  if(feet)drawLegsPair(x,p.y,p.y-feet.hip+info.bob*0.55+info.hip*0.18,p.dir,1,
   amberSkinOn()?KAEL_AMBER_PAL:KAEL_PAL,feet.a,feet.b,1,feet.bend);
@@ -5146,10 +5263,26 @@ function drawPlayer(){var p=player;if(!p)return;
    pixRect(x-p.dir*9,p.y-72+ni*10+info.bob,4,4,
     ni===1?'#fb7185':'#67e8f9',2);
   ctx.restore()}
+ if(info.full&&!p.dead&&neuroEnv<=0.03){
+  /* contorno violeta/ciano sutil: separa do fundo roxo sem borda
+     branca de PNG e sem apagar o preto/roxo oficial */
+  drawSpriteArt(info.anim,info.idxF,x-p.dir*2.6,p.y+info.bob-1,p.dir,
+   info.th*1.016,0.4,null,pose,'#7c3aed');
+  drawSpriteArt(info.anim,info.idxF,x+p.dir*2,p.y+info.bob,p.dir,
+   info.th*1.01,0.18,null,pose,'#22d3ee')}
+ if(info.arc>0.03&&!p.dead){
+  /* o arco da sheet acende: nucleo branco + halo ciano/violeta
+     exatamente sobre a trajetoria desenhada da lamina */
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  drawSpriteArt(info.anim,info.idxF,x+p.dir*5,p.y+info.bob,p.dir,
+   info.th*1.03,0.26*info.arc,null,pose,'#22d3ee');
+  drawSpriteArt(info.anim,info.idxF,x+p.dir*2.5,p.y+info.bob,p.dir,
+   info.th*1.015,0.4*info.arc,null,pose,'#ffffff');
+  ctx.restore()}
  if(!drawSpriteArt(info.anim,info.idxF,x,p.y+info.bob,p.dir,info.th,1,
    filter,pose))
   fallbackFigure(x,p.y,p.dir,116,'#2a1650');
- drawKaelHairEye(x,p,info);
+ if(!info.full)drawKaelHairEye(x,p,info);
  drawKaelIdleArm(x,p,info);
  /* sem lamina acesa parada na frente do Kael: a arma so aparece
     no movimento do golpe, como arco fino + linhas de velocidade. */
@@ -6174,7 +6307,7 @@ function chooseEnding(kind){
  var ark=Math.round(1500*DIFF[save.difficulty].ark);save.ark+=ark;persist();
  SFX.unlock();cine(2.5);
  var e=ENDINGS[kind],rank=rankFor();
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
   '<div class="grid2"><div class="card">Ranking final<br><span class="rank">'+rank+'</span></div>'+
   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK</span></div>'+
   '<div class="card">Sua jornada<br><b>'+save.stats.kills+' abates</b><br><span class="sub">Parries perfeitos: '+save.stats.parries+' · Finalizadores: '+save.stats.finishers+'<br>Mortes: '+save.stats.deaths+' · Dificuldade: '+DIFF[save.difficulty].name+'</span></div>'+
@@ -6348,7 +6481,7 @@ function travelTo(roomId,ch){
  loadRoom('hub',300,true);state='game';showGameUI();
  toast('BECO DA NIX','O trio te espera.')}
 function showCredits(){
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Créditos</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>Créditos</h2>'+
   '<p><b>CYBER LOTUS</b> — ação/aventura cyberpunk no universo <b>ELYSIUM</b>, Velmora, 2196.</p>'+
   '<ul class="demoList">'+
   '<li><b>Kael Veyr</b> — o mercenário de preto e roxo, katana, Mantis Blades e Gorilla Arm.</li>'+
@@ -6397,8 +6530,8 @@ function updateMantis(e,dt,dx,dist){
   if(e.teleT<=0){
    if(e.pendingMove==='stars'){e.state='shoot';bossStars(e,e.phase>=2?3:2,'#67e8f9',500,15);e.atkCd=1.1}
    else{e.state='lunge';e.vx=e.dir*(e.phase===3?920:800);e.hitDone=false;SFX.swing();
-    spawnSlash(e.x,e.y-56,e.dir,'mantis',e.comboStep%4);
-    spawnSlash(e.x,e.y-44,e.dir,'mantis',(e.comboStep+2)%4)}}
+    spawnSlash(e.x,e.y-56,e.dir,'mantis',e.comboStep%4,e);
+    spawnSlash(e.x,e.y-44,e.dir,'mantis',(e.comboStep+2)%4,e)}}
   return}
  if(e.state==='lunge'){
   if(bossDashMove(e,dt,0,e.dmg+3)){
@@ -6431,7 +6564,7 @@ function updateRaven(e,dt,dx,dist){
     burst(e.x,e.y-55,'#fbbf24',26,360,0.5,120);SFX.dash();
     e.pendingMove='cut';e.teleT=0.3;e.state='windup'}
    else{e.state='lunge';e.vx=e.dir*780;e.hitDone=false;SFX.swing();
-    spawnSlash(e.x,e.y-56,e.dir,'boss',1)}}
+    spawnSlash(e.x,e.y-56,e.dir,'boss',1,e)}}
   return}
  if(e.state==='lunge'){
   if(bossDashMove(e,dt,0,e.dmg+4)){e.state='recover';e.atkCd=e.phase===3?0.55:0.85}
@@ -6492,7 +6625,7 @@ function updateLotus(e,dt,dx,dist){
     burst(e.x,GROUND,'#f0abfc',52,540,0.85,680);
     if(p.onGround&&Math.abs(p.x-e.x)<345)hurtPlayer(e.dmg+2,e.x,e)}
    else{e.state='lunge';e.vx=e.dir*(e.phase===3?940:830);e.hitDone=false;SFX.swing();
-    spawnSlash(e.x,e.y-56,e.dir,'finisher',e.comboStep%3)}}
+    spawnSlash(e.x,e.y-56,e.dir,'finisher',e.comboStep%3,e)}}
   return}
  if(e.state==='lunge'){
   if(bossDashMove(e,dt,0,e.dmg+4)){
@@ -6559,7 +6692,7 @@ function odRestoreUnlocks(){
   save.odBackup=null;persist()}
  if(typeof refreshTouchButtons==='function')refreshTouchButtons()}
 function showOverdrive(){initAudio();
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
  '<p>DLC pessoal de acesso total, com a skin <b style="color:#fbbf24">Runner Âmbar</b> do Kael: <b>todos os capítulos abertos desde o início</b> — parry, deslize, salto duplo, air dash, wall run, gancho, NEUROBLITZ, EMP, Temporal e Nó Cego. A arma (katana, Mantis ou Gorilla) você escolhe antes de cada capítulo e fica com ela até o fim. Sem grind e sem trava.</p>'+
   '<button class="btn" onclick="showWeaponSelect(\'overdrive\')">Arma da fase: '+weaponName()+'<small>Escolha antes de entrar — vale o capítulo inteiro</small></button><div class="grid2">';
  OD_CHAPTERS.forEach(function(c){var done=save.overdrive.cleared['od'+c.n];
@@ -7110,7 +7243,7 @@ function menuButtons(){var b=[];
  b.push('<button class="btn" onclick="showContracts(false)">Contratos<small>Missões secundárias por ARK</small></button>');
  b.push('<button class="btn" onclick="showCodex()">Códice<small>Como jogar · universo · implantes</small></button>');
  b.push('<button class="btn" onclick="showSettings()">Configurações<small>HUD, som, dificuldade, paisagem</small></button>');
- b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.9 OVERDRIVE</small></button>');
+ b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 2.0 OVERDRIVE</small></button>');
  return b.join('')}
 function showMenu(){odRestoreUnlocks();od=null;odLock=false;$('odTop').style.display='none';
  state='menu';mode='story';gameActive=false;boss.active=false;radioQueue=[];
@@ -7135,7 +7268,7 @@ function pickDifficultyPanel(){panel('<h2>Dificuldade</h2><p>Inimigos batem fort
 function newGame(diff){var st=save.settings;save=defaultSave();save.settings=st;
  save.difficulty=diff;save.started=true;persist();startGame(false)}
 function showChapters(){
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
   '<p>Seis capítulos jogáveis em Velmora e além. Complete um para liberar o próximo; rejogue qualquer capítulo liberado quando quiser.</p><div class="grid2">';
  CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=chapterUnlocked(c.n);
   h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+
@@ -7197,7 +7330,7 @@ function claimContract(id,fromGame){var c=CONTRACTS[id],st=save.contracts[id];
 function closePanelToGame(){state=mode==='moto'?'moto':'game';showGameUI()}
 function showCodex(){var u=save.unlocked;
  function row(name,keys,desc,got){return '<div class="card'+(got?'':' locked')+'"><b>'+name+'</b> <span class="sub">'+keys+'</span><div class="sub">'+desc+(got?'':'<br><b>Ainda não desbloqueado.</b>')+'</div></div>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
  '<p><b>Campanha:</b> 6 capítulos — Último Contrato (Executor V-01), Ecos da Máquina (Mantis), Ordem de Silêncio (General Raven), Memórias Mortas (O Vazio), O Peso da Consciência (TITAN-09) e Florescer no Vazio (LOTUS, com três finais: Humanidade, Evolução ou O Vazio). Distritos interconectados com atalhos de volta ao Beco da Nix.</p>'+
  '<h3>Combate</h3><div class="grid2">'+
  row('Arma da fase','menu · ATACAR / J','Uma arma por fase, escolhida no menu antes de entrar: KATANA (arco amplo), MANTIS BLADES (4 cortes gêmeos rapidíssimos) ou GORILLA ARM (soco pesado que quebra fadiga). Sem trocar no meio da luta.',true)+
@@ -7223,7 +7356,7 @@ function showCodex(){var u=save.unlocked;
  backBtn())}
 function showSettings(){var s=save.settings;
  function sw(id,label){return '<label class="row">'+label+'<button class="switch '+(s[id]?'on':'')+'" onclick="toggleSetting(\''+id+'\')">'+(s[id]?'LIGADO':'DESLIGADO')+'</button></label>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Configurações</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 2.0 OVERDRIVE</div><h2>Configurações</h2>'+
  '<label class="row">Dificuldade<select onchange="setDifficulty(this.value)">'+
   Object.keys(DIFF).map(function(k){return '<option value="'+k+'"'+(save.difficulty===k?' selected':'')+'>'+DIFF[k].name+'</option>'}).join('')+'</select></label>'+
  '<label class="row">Música<input type="range" min="0" max="1" step="0.05" value="'+s.music+'" oninput="setVol(\'music\',this.value)"></label>'+
@@ -7246,9 +7379,9 @@ function showSettings(){var s=save.settings;
  '<button class="btn" onclick="goFullscreen()">⛶ Tela cheia + paisagem</button>'+
  '<button class="btn" onclick="toggleRotate()">⟳ Girar tela (paisagem forçada)</button>'+
  (gameActive?'<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>':'')+
- '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.9 inclui</small></button>'+
+ '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 2.0 inclui</small></button>'+
  '<button class="btn" onclick="showCredits()">Créditos</button>'+
- '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 1.9 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
+ '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 2.0 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
  backBtn())}
 function toggleSetting(id){save.settings[id]=!save.settings[id];persist();
  if(id==='rain'&&rainGain)rainGain.gain.value=save.settings.rain?0.016:0;
@@ -7296,14 +7429,15 @@ function restartCurrent(){if(mode==='overdrive'&&od)startOverdrive(od.ch);
 /* cartão inicial da demo */
 function dismissDemoIntro(){save.settings.demoSeen=true;save.settings.seen16=true;
  save.settings.seen17=true;persist();showMenu()}
-function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.9</h2>'+
+function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 2.0</h2>'+
  '<ul class="demoList">'+
  '<li><b>NEUROBLITZ:</b> aceleração temporal do OSIRIS FRAME, disponível desde o início no botão NEUROBLITZ (ou tecla N). O mundo quase congela — inimigos e projéteis pesados e lentos — enquanto Kael corre e corta com pós-imagens ciano/violeta. Medidor próprio: enche com golpes e parry; aperte de novo para desligar e guardar a carga.</li>'+
  '<li><b>Pernas pixeladas:</b> calça e bota em blocos de pixel com sombreamento em degraus, articuladas e sincronizadas com a distância — Kael, inimigos, NPCs e cidadãos, sem deslizar como PNG e sem tubo de metal.</li>'+
  '<li><b>Sem borda branca:</b> franja do recorte limpa e sprite pixel-crisp, integrado ao fundo com rim violeta sutil.</li>'+
  '<li><b>Espada refeita:</b> antecipação, varredura com a lâmina visível e afterimages finos do arco, impacto e recuperação — sem faíscas no golpe normal (só no impacto do NEUROBLITZ).</li>'+
  '<li><b>Fundo vivo em camadas (1.8):</b> nada de imagem estática — skyline, fachadas comerciais, estações com azulejos/colunas/placas balançando, letreiros falhando, veículos ao fundo, trem, hologramas e chuva com reflexos, cada distrito com sua paleta (beco violeta, rua azul-marinho, entardecer, amanhecer, estações verde-limão/ciano/violeta).</li>'+
- '<li><b>Detalhes 1.9:</b> cigarro ancorado na mão desenhada do Kael em todo o ritual (bolso, acende, boca, tragada) e nos cidadãos, com punho e dedos sobre a haste e fumaça nascendo na brasa/boca; postura das pernas refeita (quadril alinhado, joelhos na direção certa, pés plantados) no idle, andar, correr e aterrissagem. Barra de vida no topo e rastros longos do NEUROBLITZ mantidos.</li>'+
+ '<li><b>Combate 2.0:</b> animações de espada refeitas como técnicas de espadachim — combo de katana com corte horizontal, diagonal descendente, diagonal ascendente, estocada e corte descendente pesado com as duas mãos, cada um com antecipação, giro do corpo inteiro, passo transferindo peso, impacto e recuperação que encadeia o próximo golpe. Aéreo com corte ascendente, giratório e mergulho com impacto no solo; contra-ataque após parry e finalizador com pose marcada. Mantis Blades rápidas e gêmeas, Gorilla Arm na força bruta. Corrida refeita sem tronco curvado nem deslize, e Kael como ponto focal contra o fundo. Idle e cigarro aprovados, intocados.</li>'
+ +'<li><b>Detalhes 1.9:</b> cigarro ancorado na mão desenhada do Kael em todo o ritual (bolso, acende, boca, tragada) e nos cidadãos, com punho e dedos sobre a haste e fumaça nascendo na brasa/boca; postura das pernas refeita (quadril alinhado, joelhos na direção certa, pés plantados) no idle, andar, correr e aterrissagem. Barra de vida no topo e rastros longos do NEUROBLITZ mantidos.</li>'+
  '<li><b>Velmora viva:</b> chuva dinâmica com relâmpagos, cidadãos em silhueta conversando/fumando/sentados e perseguição de moto ao blindado da Vanthra (hack de 10 minutos com barra vermelha no topo).</li></ul>'+
  '<p><b>Celular deitado</b>, de preferência em tela cheia. Teclado: A/D, Espaço, J, L, F, R, H, N (NEUROBLITZ), B, M, O (hackear). Progresso salvo neste aparelho. Qualidade visual nas Configurações reduz os efeitos do NEUROBLITZ em aparelhos fracos.</p>'+
  (save.started?'<button class="btn primary" onclick="save.settings.demoSeen=true;save.settings.seen16=true;save.settings.seen17=true;persist();startGame(true)">Continuar a campanha</button>':'')+
