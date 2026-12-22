@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CYBER LOTUS — Versão 1.4 OVERDRIVE · ELYSIUM</title>
+<title>CYBER LOTUS — Versão 1.4.1 OVERDRIVE · ELYSIUM</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05030d;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#f1eaff;touch-action:none;overscroll-behavior:none}
@@ -15,12 +15,12 @@ body.rotated #wrap{width:100vh;height:100vw;transform:rotate(90deg);flex:none}
 canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block}
 .overlay{position:absolute;inset:0;display:none;z-index:10}
 .overlay.on{display:block}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .btn{position:relative;overflow:hidden;display:block;width:100%;min-height:44px;margin:6px 0;padding:10px 16px;background:linear-gradient(90deg,rgba(120,20,170,.55),rgba(35,8,80,.55));border:1px solid #d946ef;border-left:4px solid #22d3ee;color:#fff;font-size:16px;font-weight:700;letter-spacing:.05em;text-align:left;clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}
 .btn:hover,.btn:focus{background:linear-gradient(90deg,rgba(217,70,239,.75),rgba(88,28,180,.7))}
 .btn::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);transition:left .45s ease;pointer-events:none}
 .btn:hover::after,.btn:focus::after{left:115%}
-.btn:active{transform:translateX(2px) scale(.995)}
+.btn:active,.btn.pressed{transform:translateX(2px) scale(.995);background:linear-gradient(90deg,rgba(217,70,239,.85),rgba(88,28,180,.8))}
 #menuBtns .btn{animation:btnIn .55s cubic-bezier(.2,.9,.25,1) both}
 #menuBtns .btn:nth-child(2){animation-delay:.05s}#menuBtns .btn:nth-child(3){animation-delay:.1s}
 #menuBtns .btn:nth-child(4){animation-delay:.15s}#menuBtns .btn:nth-child(5){animation-delay:.2s}
@@ -46,7 +46,7 @@ button{font-family:inherit;cursor:pointer}
 #logo span{background:linear-gradient(100deg,#f0abfc,#e879f9 30%,#fff 52%,#22d3ee 78%,#f0abfc);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chromeSweep 4.6s ease-in-out infinite reverse}
 #tagline{color:#e9d5ff;font-size:clamp(11px,1.5vw,14px);margin:6px 0 12px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
 #demoBadge{display:inline-block;vertical-align:top;margin:8px 0 0 10px;padding:3px 11px 4px;font-size:13px;font-style:normal;font-weight:900;letter-spacing:.34em;text-indent:.34em;color:#a5f3fc;-webkit-text-fill-color:#a5f3fc;background:linear-gradient(120deg,rgba(8,47,61,.72),rgba(58,16,110,.55));-webkit-background-clip:border-box;background-clip:border-box;border:1px solid #22d3ee;border-radius:999px;box-shadow:0 0 14px rgba(34,211,238,.55),inset 0 0 10px rgba(34,211,238,.25);transform:rotate(-3deg);filter:none}
-#demoVersion{position:absolute;left:50%;transform:translateX(-50%);bottom:2.2%;color:#c4b5fd;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 4px #000;pointer-events:none;background:rgba(10,4,30,.55);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:4px 14px;white-space:nowrap;backdrop-filter:blur(4px)}
+#demoVersion{position:absolute;left:50%;transform:translateX(-50%);bottom:2.2%;color:#c4b5fd;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 4px #000;pointer-events:none;background:rgba(10,4,30,.78);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:4px 14px;white-space:nowrap;}
 #demoVersion b{color:#67e8f9}
 body.compact #demoBadge{font-size:10px;margin-top:4px;padding:2px 8px 3px}
 body.compact #demoVersion{font-size:9.5px;bottom:1.2%}
@@ -58,10 +58,10 @@ body.compact #demoVersion{font-size:9.5px;bottom:1.2%}
 .demoList b{color:#fff}
 .demoKicker{color:#67e8f9;font-size:12px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;margin-bottom:2px}
 body.compact .demoList li{font-size:13px;padding:5px 0 5px 22px}
-#menuInfo{position:absolute;right:3%;bottom:4%;text-align:right;color:#f5d0fe;font-size:13px;text-shadow:0 1px 4px #000;max-width:44%;background:linear-gradient(120deg,rgba(24,6,56,.55),rgba(8,3,24,.35));border:1px solid rgba(240,171,252,.35);border-right:3px solid #22d3ee;padding:8px 12px;backdrop-filter:blur(5px)}
+#menuInfo{position:absolute;right:3%;bottom:4%;text-align:right;color:#f5d0fe;font-size:13px;text-shadow:0 1px 4px #000;max-width:44%;background:linear-gradient(120deg,rgba(24,6,56,.78),rgba(8,3,24,.62));border:1px solid rgba(240,171,252,.35);border-right:3px solid #22d3ee;padding:8px 12px;}
 #menuInfo b{color:#fbbf24}
 #panel{background:rgba(6,3,18,.88)}
-#panelBox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,95%);max-height:95%;overflow-y:auto;padding:20px 22px;background:linear-gradient(160deg,rgba(58,16,110,.9),rgba(15,6,40,.94));border:1px solid #d946ef;box-shadow:0 0 40px rgba(217,70,239,.45),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(7px) saturate(1.35);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));touch-action:pan-y;-webkit-overflow-scrolling:touch;outline:none}
+#panelBox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,95%);max-height:95%;overflow-y:auto;padding:20px 22px;background:linear-gradient(160deg,rgba(58,16,110,.97),rgba(15,6,40,.98));border:1px solid #d946ef;box-shadow:0 0 40px rgba(217,70,239,.45),inset 0 1px 0 rgba(255,255,255,.18);;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));touch-action:pan-y;-webkit-overflow-scrolling:touch;outline:none}
 #panelBox h2{margin:0 0 4px;font-size:26px;letter-spacing:.07em;color:#fff;text-shadow:0 0 12px #d946ef}
 #panelBox h3{color:#f0abfc;margin:16px 0 6px;letter-spacing:.05em}
 #panelBox p{color:#ede9fe;line-height:1.5;font-size:15px}
@@ -101,7 +101,7 @@ select{background:#3b0764;color:#fff;border:1px solid #d946ef;padding:8px;font-s
 #hudMeta{margin-top:4px;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;line-height:1.35}
 #hudMeta b{color:#fbbf24}#hudMeta .arm{color:#67e8f9}
 #objective{position:absolute;top:2%;left:50%;transform:translateX(-50%);max-width:42%;text-align:center;font-size:12px;font-weight:800;color:#fff;text-shadow:0 0 8px #7c3aed,0 1px 3px #000;background:linear-gradient(90deg,transparent,rgba(20,5,48,.72) 18%,rgba(20,5,48,.72) 82%,transparent);border-top:1px solid rgba(240,171,252,.4);border-bottom:1px solid rgba(34,211,238,.35);padding:5px 18px}
-#radio{position:absolute;top:10%;left:50%;transform:translateX(-50%);max-width:min(620px,76%);background:rgba(10,8,36,.88);border:1px solid #22d3ee;border-left:4px solid #22d3ee;backdrop-filter:blur(5px);padding:9px 14px;font-size:15.5px;line-height:1.45;display:none;text-align:left;box-shadow:0 8px 28px rgba(0,0,0,.42)}
+#radio{position:absolute;top:10%;left:50%;transform:translateX(-50%);max-width:min(620px,76%);background:rgba(10,8,36,.95);border:1px solid #22d3ee;border-left:4px solid #22d3ee;;padding:9px 14px;font-size:15.5px;line-height:1.45;display:none;text-align:left;box-shadow:0 8px 28px rgba(0,0,0,.42)}
 body.compact #objective{font-size:11.5px;max-width:48%;padding:4px 10px}
 body.compact #radio{top:12.5%;font-size:12.5px;max-width:78%}
 body.compact #bossBar{bottom:92px;width:min(520px,54%)}
@@ -109,7 +109,7 @@ body.compact #bossBar .bname{font-size:14px}
 #radio b{color:#67e8f9;letter-spacing:.08em}
 #combo{position:absolute;right:2.4%;top:10.5%;text-align:right;font-weight:900;font-style:italic;font-size:27px;color:#fff;text-shadow:0 0 10px #e879f9,0 0 26px #db2777,2px 2px 0 rgba(34,211,238,.6);opacity:0;transition:opacity .2s;transform-origin:top right}
 #combo small{display:block;font-size:11px;color:#f5d0fe;letter-spacing:.2em}
-#pauseBtn{position:absolute;right:1.6%;top:2%;width:40px;height:40px;border-radius:50%;background:rgba(58,16,110,.75);border:2px solid #d946ef;color:#fff;font-size:16px;font-weight:900;pointer-events:auto;z-index:14}
+#pauseBtn{touch-action:none;position:absolute;right:1.6%;top:2%;width:40px;height:40px;border-radius:50%;background:rgba(58,16,110,.75);border:2px solid #d946ef;color:#fff;font-size:16px;font-weight:900;pointer-events:auto;z-index:14}
 #bossBar{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);width:min(600px,62%);display:none;text-align:center}
 #bossBar .bname{font-weight:900;letter-spacing:.18em;text-shadow:0 0 10px #f43f5e;font-size:17px}
 #bossBar .bsub{font-size:12px;color:#fda4af;letter-spacing:.1em}
@@ -125,7 +125,7 @@ body.swapped #joyZone{left:auto;right:0}
 #joyKnob{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(219,39,119,.8);border:2px solid #f9a8d4;left:50%;top:50%;transform:translate(-50%,-50%)}
 #btns{position:absolute;right:1.6%;bottom:2.4%;width:286px;height:238px;pointer-events:none;transform-origin:bottom right}
 body.swapped #btns{right:auto;left:2%;transform-origin:bottom left}
-.tbtn{position:absolute;border-radius:50%;border:2px solid rgba(245,208,254,.85);background:radial-gradient(circle at 32% 26%,rgba(240,171,252,.4),rgba(58,16,110,.55) 58%,rgba(16,5,40,.72));box-shadow:inset 0 0 18px rgba(217,70,239,.35),0 0 14px rgba(124,58,237,.35);backdrop-filter:blur(3px);color:#fff;font-weight:900;font-size:11px;letter-spacing:.03em;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;user-select:none;-webkit-user-select:none;line-height:1.15}
+.tbtn{position:absolute;border-radius:50%;border:2px solid rgba(245,208,254,.85);background:radial-gradient(circle at 32% 26%,rgba(240,171,252,.5),rgba(58,16,110,.7) 58%,rgba(16,5,40,.86));box-shadow:inset 0 0 18px rgba(217,70,239,.35),0 0 14px rgba(124,58,237,.35);color:#fff;font-weight:900;font-size:11px;letter-spacing:.03em;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;user-select:none;-webkit-user-select:none;line-height:1.15}
 .tbtn.pressed{background:rgba(219,39,119,.9);transform:scale(.93)}
 .tbtn.locked{display:none}
 #btnAtk{width:86px;height:86px;right:0;bottom:30px;font-size:13px;border-color:#f9a8d4}
@@ -148,12 +148,12 @@ body.swapped #btnHack{left:228px;right:auto}
 #odTrack{height:14px;border:1px solid #f0abfc;background:rgba(24,4,36,.88);margin-top:3px;clip-path:polygon(1% 0,99% 0,100% 100%,0 100%)}
 #odFill{height:100%;background:linear-gradient(90deg,#db2777,#e879f9,#22d3ee);transition:width .18s}
 body.compact #odTop{top:12%;width:min(560px,66%)}body.compact #odTop .odname{font-size:13px}body.compact #odTimer{font-size:12.5px}
-#interactBtn{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);display:none;min-height:34px;max-width:44%;padding:6px 16px;background:rgba(10,6,32,.82);border:1.5px solid #22d3ee;color:#fff;font-weight:800;font-size:13px;border-radius:999px;pointer-events:auto;z-index:15;box-shadow:0 4px 16px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#interactBtn{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);display:none;min-height:34px;max-width:44%;padding:6px 16px;background:rgba(10,6,32,.82);border:1.5px solid #22d3ee;color:#fff;font-weight:800;font-size:13px;border-radius:999px;pointer-events:auto;z-index:15;touch-action:none;box-shadow:0 4px 16px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dialogue{background:linear-gradient(transparent 58%,rgba(4,2,14,.92) 84%);z-index:20}
 #dlgBox{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);width:min(900px,96%);display:flex;gap:12px;align-items:flex-end}
 #dlgFace{width:78px;height:78px;flex:none;border:2px solid #d946ef;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);background-repeat:no-repeat;box-shadow:0 0 22px rgba(217,70,239,.55)}
 body.compact #dlgFace{width:56px;height:56px;font-size:22px}
-#dlgMain{flex:1;background:linear-gradient(120deg,rgba(38,10,84,.94),rgba(12,4,34,.96));border:1px solid #d946ef;border-left:4px solid #22d3ee;padding:11px 16px;min-height:84px;backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(124,58,237,.45)}
+#dlgMain{flex:1;background:linear-gradient(120deg,rgba(38,10,84,.94),rgba(12,4,34,.96));border:1px solid #d946ef;border-left:4px solid #22d3ee;padding:11px 16px;min-height:84px;box-shadow:0 0 28px rgba(124,58,237,.45)}
 #dlgBox{animation:dlgIn .38s cubic-bezier(.2,.9,.25,1) both}
 @keyframes dlgIn{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
 #dlgWho{font-weight:900;letter-spacing:.14em;color:#f0abfc;font-size:15px}
@@ -161,13 +161,13 @@ body.compact #dlgFace{width:56px;height:56px;font-size:22px}
 body.compact #dlgText{font-size:16.5px}body.compact #dlgMain{min-height:70px;padding:8px 12px}
 #dlgNext{margin-top:7px;color:#e9d5ff;font-size:12.5px}
 #dlgSkip{position:absolute;right:2.4%;top:3%;min-height:36px;padding:6px 14px;font-size:13px;background:rgba(58,16,110,.85);border:1px solid #d946ef;color:#fff;font-weight:700;z-index:21}
-#toast{position:absolute;left:50%;top:17%;transform:translate(-50%,-12px);max-width:88%;padding:13px 22px;background:linear-gradient(120deg,rgba(52,12,104,.92),rgba(16,5,42,.94));border:1px solid #f0abfc;box-shadow:0 0 30px rgba(219,39,119,.6);backdrop-filter:blur(6px);text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:40}
+#toast{position:absolute;left:50%;top:17%;transform:translate(-50%,-12px);max-width:88%;padding:13px 22px;background:linear-gradient(120deg,rgba(52,12,104,.92),rgba(16,5,42,.94));border:1px solid #f0abfc;box-shadow:0 0 30px rgba(219,39,119,.6);text-align:center;opacity:0;pointer-events:none;transition:all .3s;z-index:40}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast b{color:#f0abfc;font-size:18px;letter-spacing:.06em}
 #toast p{margin:4px 0 0;color:#f5d0fe;font-size:14px;line-height:1.45}
 #rotateHint{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(5,2,16,.93);padding:18px;text-align:center}
 #rotateHint button{min-height:48px;padding:10px 18px;font-size:15px;width:min(330px,88%);background:rgba(58,16,110,.94);border:1px solid #f0abfc;color:#fff;font-weight:800;border-radius:999px}
-#vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.72);z-index:5}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(0,0,0,.66) 100%);z-index:5}
 #hurtFx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(244,63,94,.85);opacity:0;z-index:6;transition:opacity .12s}
 #parryFx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px rgba(251,191,36,.75);opacity:0;z-index:6;transition:opacity .15s}
 #phaseFx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px rgba(45,212,191,.62),inset 0 0 26px rgba(163,230,53,.35);opacity:0;z-index:6;transition:opacity .28s}
@@ -226,12 +226,12 @@ body.compact #dlgText{font-size:16.5px}body.compact #dlgMain{min-height:70px;pad
         <path d="M112 38 C94 40 78 50 68 64 C88 64 104 55 112 38Z"/>
         <path d="M22 68 Q60 80 98 68" stroke-linecap="round"/>
       </g><circle cx="60" cy="40" r="4.5" fill="#fff"/></svg>
-      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.4</em></div>
+      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.4.1</em></div>
       <div id="tagline">ELYSIUM · Velmora, 2196</div>
       <div id="menuBtns"></div>
     </div>
     <div id="menuInfo"></div>
-    <div id="demoVersion"><b>Versão 1.4</b> — animação fluida · uma arma por fase · tela limpa</div>
+    <div id="demoVersion"><b>Versão 1.4.1</b> — botões corrigidos · desempenho no celular · animação fluida</div>
   </div>
   <div id="panel" class="overlay"><div id="panelBox" tabindex="-1" aria-label="Painel"></div></div>
   <div id="dialogue" class="overlay">
@@ -251,7 +251,7 @@ body.compact #dlgText{font-size:16.5px}body.compact #dlgMain{min-height:70px;pad
 </div>
 <script>
 'use strict';
-/* CYBER LOTUS 1.4 — metroidvania de ação original (universo ELYSIUM).
+/* CYBER LOTUS 1.4.1 — metroidvania de ação original (universo ELYSIUM).
    Animação articulada fluida, uma arma por fase (Katana/Mantis/Gorilla),
    parry/fadiga/finalizador, distritos interconectados. Arte e código originais. */
 function $(id){return document.getElementById(id)}
@@ -263,17 +263,41 @@ function srand(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function
 var W=960,H=540,GROUND=470;
 var canvas=$('game'),ctx=canvas.getContext('2d');
 var renderScale=1;
-function fitCanvas(){var wrap=$('wrap');if(!wrap)return;
+/* 1.4.1: resolucao interna com teto + adaptacao automatica.
+   A 1.4 renderizava em DPR ate 2 (1920px) com smoothing 'high' e
+   saturava CPU/GPU de celular fraco: frames de centenas de ms e os
+   toques enfileiravam atras deles (botoes "nao respondiam"). */
+var RENDER_STEPS=[832,960,1152,1280,1440,1600],renderStep=3,wrapLayoutW=0;
+var frameWorkEma=8,frameCount=0,renderCooldown=0,renderUpVotes=0;
+function fitCanvas(force){var wrap=$('wrap');if(!wrap)return;
  var r=wrap.getBoundingClientRect();
- var dpr=Math.min(window.devicePixelRatio||1,2);
- var targetW=Math.round(Math.min(Math.max(r.width,320)*dpr,1920));
+ /* no modo girado o rect visual troca largura/altura */
+ var layoutW=document.body.classList.contains('rotated')?r.height:r.width;
+ if(!force&&wrapLayoutW&&Math.abs(layoutW-wrapLayoutW)<2)return;
+ wrapLayoutW=layoutW;
+ var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ var targetW=Math.round(clamp(layoutW*dpr,640,RENDER_STEPS[renderStep]));
  var targetH=Math.round(targetW*H/W);
  if(canvas.width!==targetW||canvas.height!==targetH){
   canvas.width=targetW;canvas.height=targetH}
  renderScale=canvas.width/W;
  ctx.setTransform(renderScale,0,0,renderScale,0,0);
  ctx.imageSmoothingEnabled=true;
- try{ctx.imageSmoothingQuality='high'}catch(e){}}
+ try{ctx.imageSmoothingQuality='low'}catch(e){}}
+var frameDeltaEma=16;
+function adaptRender(workMs,deltaMs){frameWorkEma=frameWorkEma*0.92+workMs*0.08;
+ if(deltaMs>0&&deltaMs<250)frameDeltaEma=frameDeltaEma*0.92+deltaMs*0.08;
+ if(renderCooldown>0){renderCooldown--;return}
+ if(frameCount%45!==0)return;
+ /* desce se o JS estoura o orcamento OU se a GPU nao acompanha
+    (delta alto sem teto de FPS configurado) */
+ var gpuBound=!save.settings.fpsCap&&frameDeltaEma>27;
+ if((frameWorkEma>13||gpuBound)&&renderStep>0){renderStep--;renderUpVotes=0;
+  renderCooldown=180;fitCanvas(true)}
+ else if(frameWorkEma<5.5&&frameDeltaEma<18&&renderStep<RENDER_STEPS.length-1){
+  if(++renderUpVotes>=3){renderStep++;renderUpVotes=0;
+   renderCooldown=300;fitCanvas(true)}}
+ else renderUpVotes=0}
 var SPRITES={"k_idle": [[42, 30, 132, 186], [261, 30, 126, 186], [483, 35, 114, 181], [696, 35, 120, 181], [912, 57, 120, 159]], "k_run": [[1102, 70, 172, 146], [1299, 75, 210, 141], [1528, 66, 184, 150], [14, 283, 187, 149]], "k_jump": [[246, 305, 155, 127], [471, 276, 138, 156], [690, 269, 132, 163], [909, 289, 126, 143], [1116, 298, 143, 134]], "k_atk1": [[1326, 258, 155, 174], [1554, 258, 132, 174], [27, 474, 161, 174]], "k_atk2": [[235, 475, 178, 173], [441, 512, 197, 136], [651, 487, 210, 161]], "k_heavy": [[892, 474, 159, 174], [1095, 475, 186, 173], [1310, 475, 187, 173], [1553, 476, 133, 172], [63, 731, 89, 133]], "k_up": [[252, 671, 143, 193], [480, 671, 120, 193], [681, 680, 149, 184], [905, 677, 134, 187]], "k_down": [[1113, 671, 149, 193], [1323, 671, 161, 193], [1545, 682, 149, 182]], "k_spin": [[36, 887, 143, 193], [258, 887, 132, 193], [465, 898, 149, 182], [689, 932, 134, 148]], "k_guard": [[912, 926, 120, 154], [1116, 922, 143, 158]], "k_dodge": [[1321, 955, 166, 125], [1539, 948, 161, 132], [59, 1190, 98, 106]], "k_fin": [[252, 1182, 143, 114], [450, 1138, 179, 158]], "k_summon": [[710, 1154, 92, 142], [920, 1155, 103, 141], [1133, 1144, 109, 152], [1347, 1138, 113, 158]], "e_trooper": [[1564, 1162, 111, 134], [53, 1372, 109, 140], [273, 1372, 101, 140], [473, 1376, 134, 136], [681, 1372, 149, 140], [882, 1379, 179, 133], [1129, 1377, 117, 135], [1329, 1372, 150, 140], [1533, 1394, 173, 118]], "e_android": [[55, 1590, 105, 138], [262, 1589, 124, 139], [485, 1592, 110, 136], [686, 1595, 140, 133], [902, 1584, 139, 144], [1098, 1590, 179, 138], [1348, 1593, 111, 135], [1562, 1584, 116, 144], [29, 1824, 158, 120]], "e_drone": [[242, 1834, 164, 110], [456, 1834, 167, 110], [673, 1856, 166, 88], [898, 1848, 147, 96], [1115, 1848, 146, 96], [1325, 1873, 157, 71], [1534, 1843, 171, 101], [14, 2059, 188, 101], [237, 2060, 174, 100], [457, 2052, 165, 108]], "e_melee": [[674, 2025, 163, 135], [919, 2025, 106, 135], [1125, 2034, 126, 126], [1299, 2038, 210, 122], [1515, 2041, 210, 119], [3, 2254, 210, 122], [219, 2254, 210, 122]], "e_titan": [[435, 2178, 210, 198], [653, 2166, 206, 210], [867, 2176, 210, 200], [1083, 2257, 210, 119], [1299, 2180, 210, 196], [1515, 2260, 210, 116]], "mika": [[278, 2382, 92, 210]]};
 window.addEventListener('error',function(e){var b=$('errBox');b.style.display='block';
  b.textContent='Erro: '+(e.message||'desconhecido')+' — tire um print e mande pra Nix. Toque aqui para fechar.';
@@ -407,14 +431,16 @@ function moveAxis(){var m=0;
  if(joy.active&&Math.abs(joy.dx)>0.32)m=joy.dx>0?1:-1;
  return m}
 function downHeld(){return !!(keys['s']||keys['arrowdown']||(joy.active&&joy.dy>0.62))}
-function bindBtn(id,name){var el=$(id);
- function down(e){e.preventDefault();initAudio();touchHeld[name]=true;
+function bindBtn(id,name){var el=$(id),held={};
+ function down(e){e.preventDefault();initAudio();held[e.pointerId]=true;touchHeld[name]=true;
   try{el.setPointerCapture(e.pointerId)}catch(err){}
   press(name);
   el.classList.add('pressed')}
- function up(e){touchHeld[name]=false;el.classList.remove('pressed')}
+ function up(e){delete held[e.pointerId];
+  if(!Object.keys(held).length){touchHeld[name]=false;el.classList.remove('pressed')}}
  el.addEventListener('pointerdown',down);
- el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('lostpointercapture',up);
  el.addEventListener('contextmenu',function(e){e.preventDefault()})}
 bindBtn('btnAtk','atk');bindBtn('btnJump','jump');bindBtn('btnDodge','dodge');
 bindBtn('btnParry','parry');bindBtn('btnGrapple','grapple');
@@ -435,9 +461,48 @@ bindBtn('btnNeuro','neuro');bindBtn('btnEmp','emp');bindBtn('btnTemp','temporal'
   joy.dx=dx/max;joy.dy=dy/max;
   knob.style.transform='translate(calc(-50% + '+(dx*0.9)+'px),calc(-50% + '+(dy*0.9)+'px))'});
  function end(e){if(e.pointerId!==joy.id)return;joy.active=false;joy.dx=0;joy.dy=0;base.style.display='none'}
- zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end)})();
-$('pauseBtn').addEventListener('click',function(){initAudio();if(state==='game'||state==='moto')pauseGame()});
+ zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end);
+ zone.addEventListener('lostpointercapture',end)})();
+/* 1.4.1: botoes de UI respondem no pointerdown/pointerup, sem depender
+   do click (que enfileirava atras dos frames longos e parecia morto).
+   O click nativo seguinte e suprimido pra nao ativar duas vezes;
+   teclado (Enter/Espaco) continua pelo click. */
+var uiSuppressClickUntil=0;
+function tapActivate(el,fn){var lastPointer=0;
+ el.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();
+  lastPointer=performance.now();initAudio();fn(e)});
+ el.addEventListener('click',function(e){
+  if(performance.now()-lastPointer<800){e.preventDefault();e.stopPropagation();return}
+  initAudio();fn(e)})}
+tapActivate($('pauseBtn'),function(){if(state==='game'||state==='moto')pauseGame()});
 $('interactBtn').addEventListener('pointerdown',function(e){e.preventDefault();initAudio();press('interact')});
+/* menu/painel: ativa no pointerup se o dedo nao arrastou (scroll cancela) */
+var btnGesture={};
+document.addEventListener('pointerdown',function(e){
+ if(!e.target.closest)return;
+ var b=e.target.closest('#menu .btn,#panel .btn,#panel .card,#panel .switch');
+ if(!b||b.disabled)return;
+ btnGesture[e.pointerId]={el:b,x:e.clientX,y:e.clientY,t:performance.now()};
+ b.classList.add('pressed')},true);
+document.addEventListener('pointermove',function(e){var g=btnGesture[e.pointerId];
+ if(!g)return;
+ if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>16){
+  g.el.classList.remove('pressed');delete btnGesture[e.pointerId]}},true);
+function btnGestureEnd(e){var g=btnGesture[e.pointerId];if(!g)return;
+ delete btnGesture[e.pointerId];g.el.classList.remove('pressed');
+ if(e.type!=='pointerup'||performance.now()-g.t>900||g.el.disabled)return;
+ var r=g.el.getBoundingClientRect();
+ if(e.clientX<r.left-10||e.clientX>r.right+10||
+    e.clientY<r.top-10||e.clientY>r.bottom+10)return;
+ uiSuppressClickUntil=performance.now()+600;
+ initAudio();
+ if(g.el.onclick)g.el.onclick.call(g.el,e)}
+document.addEventListener('pointerup',btnGestureEnd,true);
+document.addEventListener('pointercancel',btnGestureEnd,true);
+document.addEventListener('click',function(e){
+ if(performance.now()<uiSuppressClickUntil&&e.target.closest&&
+    e.target.closest('#menu,#panel')){
+  e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('pointerdown',function(){initAudio()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 document.addEventListener('visibilitychange',function(){
@@ -2709,24 +2774,28 @@ function drawBackground(theme,camX,t,camY){var th=THEMES[theme]||THEMES.street;
   ctx.restore()}
  if(theme!=='duel'&&Q()>0)drawHologram(th,theme,camX,t);
  if(bgReady){var bw2=1420,bx=-((camX*0.13)%bw2);if(bx>0)bx-=bw2;
-  ctx.save();
-  if(Q()===0)ctx.filter='none';
-  else if(theme==='virtual')ctx.filter='hue-rotate(105deg) saturate(1.3) brightness(0.8)';
-  else if(theme==='market')ctx.filter='hue-rotate(-18deg) saturate(1.15) brightness(0.92)';
-  else if(theme==='duel')ctx.filter='hue-rotate(42deg) saturate(0.72) brightness(0.5)';
-  else if(theme==='facility'||theme==='arena')ctx.filter='hue-rotate(-32deg) brightness(0.82)';
-  else if(theme==='viaduct')ctx.filter='hue-rotate(24deg) brightness(0.94)';
-  else if(theme==='lab')ctx.filter='hue-rotate(88deg) saturate(1.05) brightness(0.78)';
-  else if(theme==='fortress')ctx.filter='hue-rotate(-48deg) saturate(1.1) brightness(0.76)';
-  else if(theme==='void')ctx.filter='hue-rotate(64deg) saturate(0.9) brightness(0.62)';
-  else if(theme==='foundry')ctx.filter='hue-rotate(-58deg) saturate(1.25) brightness(0.8)';
-  else if(theme==='lotus')ctx.filter='hue-rotate(18deg) saturate(1.25) brightness(0.9)';
-  else ctx.filter='brightness(0.94)';
+  var bgFilter=null;
+  if(Q()===0)bgFilter=null;
+  else if(theme==='virtual')bgFilter='hue-rotate(105deg) saturate(1.3) brightness(0.8)';
+  else if(theme==='market')bgFilter='hue-rotate(-18deg) saturate(1.15) brightness(0.92)';
+  else if(theme==='duel')bgFilter='hue-rotate(42deg) saturate(0.72) brightness(0.5)';
+  else if(theme==='facility'||theme==='arena')bgFilter='hue-rotate(-32deg) brightness(0.82)';
+  else if(theme==='viaduct')bgFilter='hue-rotate(24deg) brightness(0.94)';
+  else if(theme==='lab')bgFilter='hue-rotate(88deg) saturate(1.05) brightness(0.78)';
+  else if(theme==='fortress')bgFilter='hue-rotate(-48deg) saturate(1.1) brightness(0.76)';
+  else if(theme==='void')bgFilter='hue-rotate(64deg) saturate(0.9) brightness(0.62)';
+  else if(theme==='foundry')bgFilter='hue-rotate(-58deg) saturate(1.25) brightness(0.8)';
+  else if(theme==='lotus')bgFilter='hue-rotate(18deg) saturate(1.25) brightness(0.9)';
+  else bgFilter='brightness(0.94)';
   if(phaseActive&&theme!=='virtual'&&theme!=='void'&&Q()>0)
-   ctx.filter='hue-rotate(112deg) saturate(1.35) brightness(0.82)';
+   bgFilter='hue-rotate(112deg) saturate(1.35) brightness(0.82)';
+  var bgDraw=bgImg;
+  if(bgFilter){var bfc=filteredCopy(bgImg,bgFilter,1);
+   if(bfc)bgDraw=bfc.img}
+  ctx.save();
   ctx.globalAlpha=0.92;
-  ctx.drawImage(bgImg,bx,-226+camY*0.1,bw2,800);
-  ctx.drawImage(bgImg,bx+bw2,-226+camY*0.1,bw2,800);
+  ctx.drawImage(bgDraw,bx,-226+camY*0.1,bw2,800);
+  ctx.drawImage(bgDraw,bx+bw2,-226+camY*0.1,bw2,800);
   ctx.restore();
   ctx.fillStyle=theme==='duel'?'rgba(2,20,44,0.52)':'rgba(10,4,28,0.15)';
   ctx.fillRect(0,0,W,H);
@@ -3329,12 +3398,14 @@ Object.keys(CHAR_IMGS).forEach(function(k){var c=CHAR_IMGS[k];
  c.img.src=c.src});
 function drawCharImg(kind,x,y,dir,targetH,alpha,rot,squash,filter){
  var c=CHAR_IMGS[kind];if(!c||!c.ready)return false;
- var w=c.img.naturalWidth/c.img.naturalHeight*targetH;
+ var w=c.img.naturalWidth/c.img.naturalHeight*targetH,img=c.img;
+ if(filter){var fc=filteredCopy(img,filter,1);
+  if(fc){img=fc.img;filter=null}}
  ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);
  ctx.scale(dir,squash===undefined?1:squash);
  if(alpha!==undefined)ctx.globalAlpha=alpha;
  if(filter)ctx.filter=filter;
- ctx.drawImage(c.img,-w/2,-targetH,w,targetH);
+ ctx.drawImage(img,-w/2,-targetH,w,targetH);
  ctx.restore();return true}
 function drawCharTint(kind,x,y,dir,targetH,alpha,rot,squash){
  var c=CHAR_IMGS[kind];if(!c||!c.tint)return false;
@@ -3359,15 +3430,35 @@ function buildTints(){
    horizontais com deslocamento progressivo (cabeca/ombros lideram, quadril
    segue, pes plantados), gerando poses intermediarias articuladas entre os
    frames da sheet. Somado ao crossfade entre frames, nada troca seco. */
+/* 1.4.1: ctx.filter por frame cai pra CPU no Android e trava o jogo.
+   Cada filtro vira uma copia pre-renderizada em cache (LRU pequeno). */
+var FILTER_CACHE={},FILTER_KEYS=[],imgUid=0;
+function filteredCopy(img,filter,scaleF){
+ var id=img===spriteImg?'atlas':(img.__fid||(img.__fid='i'+(++imgUid)));
+ var key=id+'|'+filter,hit=FILTER_CACHE[key];
+ if(hit){var ix=FILTER_KEYS.indexOf(key);
+  if(ix>=0){FILTER_KEYS.splice(ix,1);FILTER_KEYS.push(key)}
+  return{img:hit.img,scaleF:scaleF*hit.k}}
+ var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ if(!iw||!ih)return null;
+ var k=iw>1100?0.5:1;
+ var c=document.createElement('canvas');
+ c.width=Math.max(2,Math.floor(iw*k));c.height=Math.max(2,Math.floor(ih*k));
+ var g=c.getContext('2d');
+ try{g.filter=filter}catch(e){}
+ g.drawImage(img,0,0,c.width,c.height);
+ FILTER_CACHE[key]={img:c,k:k};FILTER_KEYS.push(key);
+ while(FILTER_KEYS.length>8)delete FILTER_CACHE[FILTER_KEYS.shift()];
+ return{img:c,scaleF:scaleF*k}}
 function drawFrameArt(img,scaleF,f,x,y,dir,targetH,alpha,filter,pose){
  var w=f[2]/f[3]*targetH;
  var rot=pose.rot||0,squash=pose.squash===undefined?1:pose.squash;
+ if(filter){var fc=filteredCopy(img,filter,scaleF);
+  if(fc){img=fc.img;scaleF=fc.scaleF;filter=null}}
  ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);
  ctx.scale(dir,squash);
  if(alpha!==undefined)ctx.globalAlpha=alpha;
  if(filter)ctx.filter=filter;
- ctx.imageSmoothingEnabled=true;
- try{ctx.imageSmoothingQuality='high'}catch(e){}
  var lean=pose.lean||0,hip=pose.hip||0,twist=pose.twist||0;
  if(squash<0||(!lean&&!hip&&!twist)){
   ctx.drawImage(img,f[0]*scaleF,f[1]*scaleF,f[2]*scaleF,f[3]*scaleF,
@@ -4712,7 +4803,7 @@ function chooseEnding(kind){
  var ark=Math.round(1500*DIFF[save.difficulty].ark);save.ark+=ark;persist();
  SFX.unlock();cine(2.5);
  var e=ENDINGS[kind],rank=rankFor();
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
   '<div class="grid2"><div class="card">Ranking final<br><span class="rank">'+rank+'</span></div>'+
   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK</span></div>'+
   '<div class="card">Sua jornada<br><b>'+save.stats.kills+' abates</b><br><span class="sub">Parries perfeitos: '+save.stats.parries+' · Finalizadores: '+save.stats.finishers+'<br>Mortes: '+save.stats.deaths+' · Dificuldade: '+DIFF[save.difficulty].name+'</span></div>'+
@@ -4826,7 +4917,7 @@ function travelTo(roomId,ch){
  loadRoom('hub',300,true);state='game';showGameUI();
  toast('BECO DA NIX','O trio te espera.')}
 function showCredits(){
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>Créditos</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>Créditos</h2>'+
   '<p><b>CYBER LOTUS</b> — ação/aventura cyberpunk no universo <b>ELYSIUM</b>, Velmora, 2196.</p>'+
   '<ul class="demoList">'+
   '<li><b>Kael Veyr</b> — o mercenário de preto e roxo, katana, Mantis Blades e Gorilla Arm.</li>'+
@@ -5037,7 +5128,7 @@ function odRestoreUnlocks(){
   save.odBackup=null;persist()}
  if(typeof refreshTouchButtons==='function')refreshTouchButtons()}
 function showOverdrive(){initAudio();
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
  '<p>DLC pessoal de acesso total, com a skin <b style="color:#fbbf24">Runner Âmbar</b> do Kael: <b>todos os capítulos abertos desde o início</b> — parry, deslize, salto duplo, air dash, wall run, gancho, NEUROBLITZ, EMP, Temporal e Nó Cego. A arma (katana, Mantis ou Gorilla) você escolhe antes de cada capítulo e fica com ela até o fim. Sem grind e sem trava.</p>'+
   '<button class="btn" onclick="showWeaponSelect(\'overdrive\')">Arma da fase: '+weaponName()+'<small>Escolha antes de entrar — vale o capítulo inteiro</small></button><div class="grid2">';
  OD_CHAPTERS.forEach(function(c){var done=save.overdrive.cleared['od'+c.n];
@@ -5474,25 +5565,31 @@ function refreshTouchButtons(){var u=save.unlocked;
  if(save.settings.swap){btns.style.left='calc(1.6% + '+(save.settings.hudX||0)+'px)';btns.style.right='auto'}
  else{btns.style.right='calc(1.6% + '+(save.settings.hudX||0)+'px)';btns.style.left='auto'}
  $('hudTop').style.opacity=save.settings.hudOpacity}
+var hudCache={};
+function hudSet(key,val,apply){if(hudCache[key]!==val){hudCache[key]=val;apply(val)}}
 function updateHUD(){if(!player)return;var p=player;
  var hp=mode==='moto'&&moto?moto.hp:p.hp;
- $('hpFill').style.width=clamp(hp/maxHP()*100,0,100)+'%';
- $('hudTop').classList.toggle('low',hp>0&&hp<maxHP()*0.3);
- $('hpText').textContent=Math.max(0,Math.ceil(hp))+' / '+maxHP();
- $('enFill').style.width=clamp(p.energy/maxEnergy()*100,0,100)+'%';
- $('enText').textContent='ENERGIA '+Math.floor(p.energy)+' / '+maxEnergy();
- var nb=$('neuroBar');
- if(p.neuroT>0){nb.style.display='block';
-  $('neuroFill').style.width=clamp(p.neuroT/(p.neuroMax||3)*100,0,100)+'%'}
- else nb.style.display='none';
- $('hudMeta').innerHTML='<b>'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+
+ hudSet('hpW',Math.round(clamp(hp/maxHP()*100,0,100)*2)/2,function(v){$('hpFill').style.width=v+'%'});
+ hudSet('low',hp>0&&hp<maxHP()*0.3,function(v){$('hudTop').classList.toggle('low',v)});
+ hudSet('hpT',Math.max(0,Math.ceil(hp))+' / '+maxHP(),function(v){$('hpText').textContent=v});
+ hudSet('enW',Math.round(clamp(p.energy/maxEnergy()*100,0,100)*2)/2,function(v){$('enFill').style.width=v+'%'});
+ hudSet('enT','ENERGIA '+Math.floor(p.energy)+' / '+maxEnergy(),function(v){$('enText').textContent=v});
+ hudSet('nb',p.neuroT>0,function(v){$('neuroBar').style.display=v?'block':'none'});
+ if(p.neuroT>0)hudSet('nbW',Math.round(clamp(p.neuroT/(p.neuroMax||3)*100,0,100)*2)/2,
+  function(v){$('neuroFill').style.width=v+'%'});
+ hudSet('meta','<b>'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+
   ' · <span class="arm">'+weaponName()+'</span>'+
   (p.counterT>0?'<br><span style="color:#fbbf24">CONTRA-ATAQUE PRONTO</span>':'')+
   (p.neuroT>0?'<br><span style="color:#f0abfc">NEUROBLITZ ATIVO</span>':'')+
-  (phaseActive?'<br><span style="color:#2dd4bf">◆ NÓ CEGO ATIVO'+(roomCur&&(roomCur.theme==='virtual'||roomCur.theme==='void')?'':' · drenando energia')+'</span>':'');
- if(boss.active&&boss.ref){$('bossFill').style.width=clamp(boss.ref.hp/boss.ref.maxHp*100,0,100)+'%';
-  $('bossPoiseFill').style.width=clamp(boss.ref.poise/boss.ref.maxPoise*100,0,100)+'%';
-  if(boss.sub)$('bossSub').textContent=boss.sub+' · FASE '+(boss.ref.phase||1)+'/3';
+  (phaseActive?'<br><span style="color:#2dd4bf">◆ NÓ CEGO ATIVO'+(roomCur&&(roomCur.theme==='virtual'||roomCur.theme==='void')?'':' · drenando energia')+'</span>':''),
+  function(v){$('hudMeta').innerHTML=v});
+ if(boss.active&&boss.ref){
+  hudSet('bossW',Math.round(clamp(boss.ref.hp/boss.ref.maxHp*100,0,100)*2)/2,
+   function(v){$('bossFill').style.width=v+'%'});
+  hudSet('bossP',Math.round(clamp(boss.ref.poise/boss.ref.maxPoise*100,0,100)*2)/2,
+   function(v){$('bossPoiseFill').style.width=v+'%'});
+  if(boss.sub)hudSet('bossS',boss.sub+' · FASE '+(boss.ref.phase||1)+'/3',
+   function(v){$('bossSub').textContent=v});
   if(boss.ref.dead){boss.active=false;$('bossBar').style.display='none'}}}
 function menuButtons(){var b=[];
  var chDone=[save.cleared.boss,save.cleared.ch2,save.cleared.ch3,save.cleared.ch4,save.cleared.ch5,save.cleared.ch6]
@@ -5514,7 +5611,7 @@ function menuButtons(){var b=[];
  b.push('<button class="btn" onclick="showContracts(false)">Contratos<small>Missões secundárias por ARK</small></button>');
  b.push('<button class="btn" onclick="showCodex()">Códice<small>Como jogar · universo · implantes</small></button>');
  b.push('<button class="btn" onclick="showSettings()">Configurações<small>HUD, som, dificuldade, paisagem</small></button>');
- b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.4 OVERDRIVE</small></button>');
+ b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.4.1 OVERDRIVE</small></button>');
  return b.join('')}
 function showMenu(){odRestoreUnlocks();od=null;odLock=false;$('odTop').style.display='none';
  state='menu';mode='story';gameActive=false;boss.active=false;radioQueue=[];
@@ -5539,7 +5636,7 @@ function pickDifficultyPanel(){panel('<h2>Dificuldade</h2><p>Inimigos batem fort
 function newGame(diff){var st=save.settings;save=defaultSave();save.settings=st;
  save.difficulty=diff;save.started=true;persist();startGame(false)}
 function showChapters(){
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
   '<p>Seis capítulos jogáveis em Velmora e além. Complete um para liberar o próximo; rejogue qualquer capítulo liberado quando quiser.</p><div class="grid2">';
  CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=chapterUnlocked(c.n);
   h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+
@@ -5601,7 +5698,7 @@ function claimContract(id,fromGame){var c=CONTRACTS[id],st=save.contracts[id];
 function closePanelToGame(){state=mode==='moto'?'moto':'game';showGameUI()}
 function showCodex(){var u=save.unlocked;
  function row(name,keys,desc,got){return '<div class="card'+(got?'':' locked')+'"><b>'+name+'</b> <span class="sub">'+keys+'</span><div class="sub">'+desc+(got?'':'<br><b>Ainda não desbloqueado.</b>')+'</div></div>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
  '<p><b>Campanha:</b> 6 capítulos — Último Contrato (Executor V-01), Ecos da Máquina (Mantis), Ordem de Silêncio (General Raven), Memórias Mortas (O Vazio), O Peso da Consciência (TITAN-09) e Florescer no Vazio (LOTUS, com três finais: Humanidade, Evolução ou O Vazio). Distritos interconectados com atalhos de volta ao Beco da Nix.</p>'+
  '<h3>Combate</h3><div class="grid2">'+
  row('Arma da fase','menu · ATACAR / J','Uma arma por fase, escolhida no menu antes de entrar: KATANA (arco amplo), MANTIS BLADES (4 cortes gêmeos rapidíssimos) ou GORILLA ARM (soco pesado que quebra fadiga). Sem trocar no meio da luta.',true)+
@@ -5627,7 +5724,7 @@ function showCodex(){var u=save.unlocked;
  backBtn())}
 function showSettings(){var s=save.settings;
  function sw(id,label){return '<label class="row">'+label+'<button class="switch '+(s[id]?'on':'')+'" onclick="toggleSetting(\''+id+'\')">'+(s[id]?'LIGADO':'DESLIGADO')+'</button></label>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4 OVERDRIVE</div><h2>Configurações</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.4.1 OVERDRIVE</div><h2>Configurações</h2>'+
  '<label class="row">Dificuldade<select onchange="setDifficulty(this.value)">'+
   Object.keys(DIFF).map(function(k){return '<option value="'+k+'"'+(save.difficulty===k?' selected':'')+'>'+DIFF[k].name+'</option>'}).join('')+'</select></label>'+
  '<label class="row">Música<input type="range" min="0" max="1" step="0.05" value="'+s.music+'" oninput="setVol(\'music\',this.value)"></label>'+
@@ -5650,9 +5747,9 @@ function showSettings(){var s=save.settings;
  '<button class="btn" onclick="goFullscreen()">⛶ Tela cheia + paisagem</button>'+
  '<button class="btn" onclick="toggleRotate()">⟳ Girar tela (paisagem forçada)</button>'+
  (gameActive?'<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>':'')+
- '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.4 OVERDRIVE inclui</small></button>'+
+ '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.4.1 OVERDRIVE inclui</small></button>'+
  '<button class="btn" onclick="showCredits()">Créditos</button>'+
- '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 1.4 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
+ '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 1.4.1 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
  backBtn())}
 function toggleSetting(id){save.settings[id]=!save.settings[id];persist();
  refreshTouchButtons();showSettings()}
@@ -5680,7 +5777,7 @@ function goFullscreen(){initAudio();var el=$('wrap');
    screen.orientation.lock('landscape').catch(function(){})}catch(e){}
  toast('TELA CHEIA','Se o aparelho não girar, use o botão ⟳ Girar tela.')}
 function toggleRotate(){document.body.classList.toggle('rotated');
- $('rotateHint').style.display='none';applyCompact()}
+ $('rotateHint').style.display='none';applyCompact();fitCanvas(true)}
 function pauseGame(){if(state!=='game'&&state!=='moto')return;prevState=state;state='pause';
  panel('<h2>Pausado</h2><p>'+(roomCur?roomCur.name:'')+' · <b style="color:#fbbf24">'+save.ark+' ARK</b> · '+DIFF[save.difficulty].name+'</p>'+
  '<button class="btn primary" onclick="resumeGame()">Continuar</button>'+
@@ -5698,7 +5795,7 @@ function restartCurrent(){if(mode==='overdrive'&&od)startOverdrive(od.ch);
  else if(mode==='moto')startMoto();else startGame(true)}
 /* cartão inicial da demo */
 function dismissDemoIntro(){save.settings.demoSeen=true;persist();showMenu()}
-function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.4 OVERDRIVE</h2>'+
+function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.4.1 OVERDRIVE</h2>'+
  '<ul class="demoList">'+
  '<li><b>⚡ OVERDRIVE:</b> 6 capítulos novos com <b>todas as fases e mecânicas liberadas</b> — skin Runner Âmbar, hacking, esquadrão de contenção, Colosso impossível e OSIRIS FRAME cronometrado (15:00 / objetivo 10:00).</li>'+
  '<li><b>Campanha ELYSIUM:</b> 6 capítulos, 3 finais, Nó Cego alternável, Farm Zone, moto e Pátio Azul.</li>'+
@@ -5739,7 +5836,7 @@ function endDialogue(){$('dialogue').classList.remove('on');
  var cb=dialogue.onDone;dialogue.onDone=null;if(cb)cb()}
 $('dialogue').addEventListener('pointerdown',function(e){
  if(e.target.id!=='dlgSkip')nextDialogue()});
-$('dlgSkip').addEventListener('click',function(e){e.stopPropagation();
+tapActivate($('dlgSkip'),function(){
  dialogue.i=dialogue.list.length;endDialogue()});
 /* paisagem / compacto */
 var rotateDismissed=false;
@@ -5747,16 +5844,24 @@ function applyCompact(){var r=$('wrap').getBoundingClientRect();
  document.body.classList.toggle('compact',Math.min(r.width,r.height)<430)}
 function applyLandscape(){var portrait=window.innerHeight>window.innerWidth;
  var rotated=document.body.classList.contains('rotated');
+ /* aparelho ja em paisagem: a rotacao forcada so atrapalharia */
+ if(!portrait&&rotated){document.body.classList.remove('rotated');
+  rotated=false;fitCanvas(true)}
  $('rotateHint').style.display=(portrait&&!rotated&&!rotateDismissed)?'flex':'none';
  applyCompact()}
 window.addEventListener('resize',function(){applyLandscape();fitCanvas()});
-$('rotateBtn').addEventListener('click',toggleRotate);
-$('fsBtn').addEventListener('click',goFullscreen);
-$('rotateDismiss').addEventListener('click',function(){rotateDismissed=true;applyLandscape()});
+window.addEventListener('orientationchange',function(){
+ setTimeout(function(){applyLandscape();fitCanvas(true)},60)});
+tapActivate($('rotateBtn'),toggleRotate);
+tapActivate($('fsBtn'),goFullscreen);
+tapActivate($('rotateDismiss'),function(){rotateDismissed=true;applyLandscape()});
 /* ---------- LOOP ---------- */
 var lastTs=0;
-function frame(ts){requestAnimationFrame(frame);fitCanvas();
+function frame(ts){requestAnimationFrame(frame);
  if(save.settings.fpsCap&&lastTs&&ts-lastTs<1000/save.settings.fpsCap-1)return;
+ var workT0=performance.now();frameCount++;
+ if(frameCount%30===0)fitCanvas();
+ ctx.setTransform(renderScale,0,0,renderScale,0,0);
  if(!lastTs)lastTs=ts;
  var rawDt=clamp((ts-lastTs)/1000,0,0.05);lastTs=ts;globalT+=rawDt;
  var dt=rawDt;
@@ -5771,8 +5876,10 @@ function frame(ts){requestAnimationFrame(frame);fitCanvas();
   updateEnemies(enemyDt);updateProjectiles(dt);updateOverdrive(rawDt);
   updateFx(dt);drawWorld()}
  updateRadio(rawDt);
- prunePressed()}
+ prunePressed();
+ adaptRender(performance.now()-workT0,rawDt*1000)}
 player=newPlayer(300);
+fitCanvas(true);
 refreshTouchButtons();showMenu();applyLandscape();
 if(!save.settings.demoSeen)showDemoIntro();
 requestAnimationFrame(frame);
