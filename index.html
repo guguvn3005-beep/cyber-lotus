@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>CYBER LOTUS — Versão 1.8 OVERDRIVE · ELYSIUM</title>
+<title>CYBER LOTUS — Versão 1.9 OVERDRIVE · ELYSIUM</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#05030d;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#f1eaff;touch-action:none;overscroll-behavior:none}
@@ -240,12 +240,12 @@ body.compact #dlgText{font-size:16.5px}body.compact #dlgMain{min-height:70px;pad
         <path d="M112 38 C94 40 78 50 68 64 C88 64 104 55 112 38Z"/>
         <path d="M22 68 Q60 80 98 68" stroke-linecap="round"/>
       </g><circle cx="60" cy="40" r="4.5" fill="#fff"/></svg>
-      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.8</em></div>
+      <div id="logo">CYBER<br><span>LOTUS</span><em id="demoBadge">1.9</em></div>
       <div id="tagline">ELYSIUM · Velmora, 2196</div>
       <div id="menuBtns"></div>
     </div>
     <div id="menuInfo"></div>
-    <div id="demoVersion"><b>Versão 1.8</b> — fundo vivo em camadas · cigarro na mão · HUD no topo · rastros longos</div>
+    <div id="demoVersion"><b>Versão 1.9</b> — cigarro preso na mão · postura das pernas corrigida · fundo vivo · HUD no topo</div>
   </div>
   <div id="panel" class="overlay"><div id="panelBox" tabindex="-1" aria-label="Painel"></div></div>
   <div id="dialogue" class="overlay">
@@ -2381,7 +2381,9 @@ function drawCrowd(th,t){
    var ember=smokingNow?1:0.52+Math.sin(t*4.4+c.phase)*0.18;
    drawCigarette(cigPose.hand,cigPose.tip,c.dir,sc,ember);
    /* punho em silhueta por cima da base: cigarro preso entre os dedos */
-   pixRect(handX,handY,7.5*sc,7.5*sc,SIL,3);
+   pixRect(handX,handY,9*sc,9*sc,SIL,3);
+   pixRect(handX+c.dir*3.4*sc,handY-2.2*sc,4.4*sc,3.4*sc,SIL2,3);
+   pixRect(handX+c.dir*3*sc,handY+2.4*sc,4*sc,3.2*sc,SIL2,3);
    ctx.fillStyle=c.trim;ctx.globalAlpha=0.55;
    ctx.fillRect(handX+c.dir*2.6*sc-1,handY-2.6*sc,2,2);
    ctx.globalAlpha=c.holo?0.45:1}
@@ -2499,31 +2501,40 @@ function citizenCig(c,t){
 /* Kael: mesma ideia no idle (bolso -> acende -> boca -> tragada).
    originX pode ser mundo (fumaca) ou tela (desenho). */
 function kaelCigPose(p,originX,bob){
+ /* 1.9 ANCORAS MEDIDAS NO SPRITE: o conteudo do frame idle ocupa so a
+    parte baixa da celula (cabeca ~-90, boca ~-77, ombro ~-62, cinto
+    ~-47 em relacao aos pes). As ancoras antigas (boca -102, ombro -91)
+    ficavam 25px acima do corpo: o braco sumia no casaco escuro e so a
+    brasa aparecia flutuando. Agora mao/ponta/boca nascem do desenho,
+    com o frame idle fixo e warp contido durante o ritual. */
  var dir=p.dir,st=p.idleStage||'breathe',stT=p.idleStageT||0;
- var shoulder={x:originX+dir*9,y:p.y-91+bob};
- var rest={x:originX+dir*20,y:p.y-60+bob*0.4};
- var pocket={x:originX+dir*15,y:p.y-55+bob*0.4};
- var mouth={x:originX+dir*12,y:p.y-102+bob};
- var hold={x:originX+dir*24,y:p.y-63+bob*0.4+
-  Math.sin((p.breathT||0)*2.35)*1.2};
+ var shoulder={x:originX+dir*20,y:p.y-62+bob};
+ var rest={x:originX+dir*23,y:p.y-43+bob*0.5};
+ var pocket={x:originX+dir*13,y:p.y-47+bob*0.5};
+ var mouth={x:originX+dir*7,y:p.y-77+bob};
+ var hold={x:originX+dir*21,y:p.y-52+bob*0.5+
+  Math.sin((p.breathT||0)*2.35)*0.9};
  var hand,raise=0;
  if(st==='reach'){var rp=easeInOut(clamp(stT/0.85,0,1));
   hand={x:lerp(rest.x,pocket.x,rp),
-        y:lerp(rest.y,pocket.y,rp)+Math.sin(rp*Math.PI)*5}}
+        y:lerp(rest.y,pocket.y,rp)+Math.sin(rp*Math.PI)*4}}
  else if(st==='light'){var lp=easeInOut(clamp(stT/0.95,0,1));raise=lp;
-  hand={x:lerp(pocket.x,mouth.x+dir*2,lp),
-        y:lerp(pocket.y,mouth.y+1.5,lp)-Math.sin(lp*Math.PI)*7}}
+  hand={x:lerp(pocket.x,mouth.x+dir*4,lp),
+        y:lerp(pocket.y,mouth.y+1.5,lp)-Math.sin(lp*Math.PI)*6}}
  else if(st==='drag'){raise=1;
-  hand={x:mouth.x+dir*2,y:mouth.y+1.5+Math.sin(globalT*2.2)*0.8}}
+  hand={x:mouth.x+dir*4,y:mouth.y+1.5+Math.sin(globalT*2.2)*0.6}}
  else if(st==='exhale'||st==='hold')
-  hand={x:hold.x+Math.sin(globalT*1.6)*1.4,y:hold.y};
+  hand={x:hold.x+Math.sin(globalT*1.6)*1.1,y:hold.y};
  else if(st==='cancel'){var cp=easeOut(clamp(1-(p.idleCancelT||0)/0.22,0,1));
-  hand={x:lerp(hold.x,rest.x,cp),y:lerp(hold.y,rest.y,cp)+cp*7}}
+  hand={x:lerp(hold.x,rest.x,cp),y:lerp(hold.y,rest.y,cp)+cp*5}}
  else hand=rest;
  var tip=null;
  if(st!=='reach'&&st!=='breathe')
-  tip={x:hand.x+dir*lerp(11,12.5,raise),
-       y:hand.y+lerp(3.5,-4,raise)};
+  tip={x:hand.x+dir*lerp(10,11,raise),
+       y:hand.y+lerp(3,-3.5,raise)};
+ /* trava de seguranca: se a mao sair do alcance do ombro desenhado,
+    o cigarro some neste frame em vez de flutuar solto */
+ if(tip&&Math.hypot(hand.x-shoulder.x,hand.y-shoulder.y)>40)tip=null;
  return{shoulder:shoulder,hand:hand,tip:tip,mouth:mouth,
   raise:raise,stage:st}}
 function drawCigarette(hand,tip,dir,sc,ember){
@@ -2532,15 +2543,15 @@ function drawCigarette(hand,tip,dir,sc,ember){
  ctx.strokeStyle='rgba(5,2,16,0.65)';ctx.lineWidth=4.4*sc;
  ctx.beginPath();ctx.moveTo(hand.x-dir*2*sc,hand.y+0.5*sc);
  ctx.lineTo(tip.x,tip.y);ctx.stroke();
- ctx.strokeStyle='#fafaf9';ctx.lineWidth=2.7*sc;
+ ctx.strokeStyle='#fafaf9';ctx.lineWidth=3.3*sc;
  ctx.beginPath();ctx.moveTo(hand.x-dir*2*sc,hand.y+0.5*sc);
  ctx.lineTo(tip.x,tip.y);ctx.stroke();
- ctx.strokeStyle='#d6a35c';ctx.lineWidth=2.7*sc;
+ ctx.strokeStyle='#d6a35c';ctx.lineWidth=3.3*sc;
  ctx.beginPath();ctx.moveTo(hand.x-dir*2*sc,hand.y+0.5*sc);
  ctx.lineTo(hand.x+dir*2.5*sc,hand.y+0.2*sc);ctx.stroke();
- drawGlow(tip.x,tip.y,10*sc,'#f97316',0.55*ember);
+ drawGlow(tip.x,tip.y,7.5*sc,'#f97316',0.5*ember);
  ctx.fillStyle=ember>0.8?'#fff7ed':'#fb923c';
- ctx.beginPath();ctx.arc(tip.x,tip.y,1.9*sc,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(tip.x,tip.y,2.2*sc,0,7);ctx.fill();
  ctx.save();ctx.globalAlpha=0.45*ember;ctx.fillStyle='#dc2626';
  ctx.beginPath();ctx.arc(tip.x,tip.y,3.1*sc,0,7);ctx.fill();ctx.restore()}
 
@@ -4633,7 +4644,7 @@ function segPoly(x1,y1,x2,y2,w1,w2,color){
  var dir=x2>=x1?1:-1;
  pixSeg(x1,y1,x2,y2,w1,w2,color,shadeCol(color,1.5),shadeCol(color,0.55),
   dir,Math.max(w1,w2)/12,null)}
-function drawLegIK(hipX,hipY,footX,footY,dir,scale,pal,far){
+function drawLegIK(hipX,hipY,footX,footY,dir,scale,pal,far,bend){
  var l1=33*scale,l2=34*scale;
  var dx=footX-hipX,dy=footY-hipY;
  var rawDist=Math.hypot(dx,dy)||1;
@@ -4644,6 +4655,9 @@ function drawLegIK(hipX,hipY,footX,footY,dir,scale,pal,far){
  var mx=hipX+ux*a,my=hipY+uy*a;
  var pxn=-uy,pyn=ux;
  if(pxn*dir<0){pxn=-pxn;pyn=-pyn}
+ /* 1.9: teto de flexao — sem ele, quadril baixo + pe longe jogava o
+    joelho ~17px pra frente e a postura quebrava em agachamento */
+ hgt=Math.min(hgt,(bend===undefined?9:bend)*scale);
  var kneeX=mx+pxn*hgt,kneeY=my+pyn*hgt;
  var pants=far?pal.far:pal.near;
  var hi=far?null:(pal.hi||shadeCol(pants,1.55));
@@ -4666,7 +4680,7 @@ function drawLegIK(hipX,hipY,footX,footY,dir,scale,pal,far){
  if(!far){
   pixRect(footX+dir*11*scale,footY-5.4*scale,px,px,hi||pal.knee,px);
   pixRect(footX+dir*2*scale,footY-6.4*scale,px,px,pal.seam,px)}
- pixRect(footX+dir*4*scale,footY-0.9*scale,21*scale,2.2*scale,
+ pixRect(footX+dir*3*scale,footY-0.9*scale,18*scale,2.2*scale,
   pal.sole||'#04020c',px)}
 function gaitFoot(phase,amp,lift,moveDir){
  return{dx:Math.cos(phase)*amp*moveDir,
@@ -4680,11 +4694,11 @@ function pixCloth(x0,y0,cx,cy,x1,y1,w0,w1,base,edge,px){
   var w=lerp(w0,w1,t);
   pixRect(qx,qy,w,w*0.9,base,px||3);
   if(edge&&i%2===0)pixRect(qx,qy-w*0.42,px||3,px||3,edge,px||3)}}
-function drawLegsPair(x,baseY,hipY,dir,scale,pal,footA,footB,alpha){
+function drawLegsPair(x,baseY,hipY,dir,scale,pal,footA,footB,alpha,bend){
  ctx.save();if(alpha!==undefined)ctx.globalAlpha=alpha;
- /* perna de tras primeiro, mais escura */
- drawLegIK(x-dir*3*scale,hipY,x+footB.dx,baseY+footB.dy,dir,scale,pal,true);
- drawLegIK(x+dir*3*scale,hipY,x+footA.dx,baseY+footA.dy,dir,scale,pal,false);
+ /* perna de tras primeiro, mais escura; quadris alinhados ao tronco */
+ drawLegIK(x-dir*4*scale,hipY,x+footB.dx,baseY+footB.dy,dir,scale,pal,true,bend);
+ drawLegIK(x+dir*4*scale,hipY,x+footA.dx,baseY+footA.dy,dir,scale,pal,false,bend);
  ctx.restore()}
 var KAEL_PAL={near:'#2e1c5c',far:'#1a1138',hi:'#4c348a',shadow:'#140b2c',knee:'#3d2673',seam:'#7c3aed',boot:'#17102e',sole:'#04020c'};
 var KAEL_AMBER_PAL={near:'#3a2410',far:'#1d1206',hi:'#5b3a16',shadow:'#170c04',knee:'#4a2c10',seam:'#b45309',boot:'#140b04',sole:'#070302'};
@@ -4780,23 +4794,26 @@ function playerAnim(){var p=player;
   rot=0.03+spd/5200;squash=1+Math.sin(cyc*2)*0.016}
  else if(p.counterT>0){anim='k_up';idxF=1;th=126;lean=-6;hip=5;twist=-8;rot=0.04;
   bob=Math.sin(globalT*6)*1.2}
- else{ /* idle vivo 1.6: respiracao, ombros, cabeca, peso e cigarro */
-  th=126;
+ else{ /* idle vivo: respiracao e peso sutil sobre UM frame estavel.
+    1.9: frame fixo (o ciclo de 5 quadros mudava cabeca/ombro a cada
+    0,28s e a ancora do cigarro nunca casava com o desenho) e warp
+    contido, pra mao/boca calculadas serem as do sprite na tela. */
+  th=126;idxF=2;
   var br=Math.sin((p.breathT||0)*2.35);
-  var weight=Math.sin(globalT*0.42)*1.6;
-  squash=0.991+br*0.009;bob=1.3+br*1.0;
-  hip=3.6+br*1.5+Math.abs(weight)*0.35;
-  lean=2.4+Math.sin(globalT*0.9)*1.7+weight*0.4;
-  twist=Math.sin(globalT*0.72)*3.0;
-  rot=0.032+Math.sin(globalT*1.05)*0.011;
+  var weight=Math.sin(globalT*0.42)*1.2;
+  squash=0.994+br*0.006;bob=1.3+br*1.0;
+  hip=2.0+br*0.8+Math.abs(weight)*0.25;
+  lean=1.4+Math.sin(globalT*0.9)*0.9+weight*0.3;
+  twist=Math.sin(globalT*0.72)*1.4;
+  rot=0.012+Math.sin(globalT*1.05)*0.005;
   var st=p.idleStage||'breathe',stT=p.idleStageT||0;
   if(st==='reach'){var rp=easeInOut(clamp(stT/0.85,0,1));
-   lean+=5*rp;hip+=2.4*rp;rot+=0.035*rp}
-  else if(st==='light'){lean+=3.4;hip+=1.6;rot+=0.025}
-  else if(st==='drag'){lean-=1.6;hip+=1.1;rot-=0.018;
+   lean+=2.6*rp;hip+=1.2*rp;rot+=0.014*rp}
+  else if(st==='light'){lean+=1.8;hip+=0.8;rot+=0.01}
+  else if(st==='drag'){lean-=0.9;hip+=0.6;rot-=0.008;
    squash*=0.998}
   else if(st==='exhale'||st==='hold'){
-   lean-=0.6;hip+=1.8;rot+=Math.sin(globalT*0.8)*0.008}}
+   lean-=0.3;hip+=0.9;rot+=Math.sin(globalT*0.8)*0.004}}
  if(p.landT>0&&p.onGround&&p.atkT<=0){var lp=p.landT/0.16;
   hip+=11*lp;lean+=6*lp;squash*=1-0.09*lp;bob+=3*lp}
  if(roomCur&&roomCur.id==='trem'){rot+=Math.sin(globalT*13)*0.02;
@@ -4824,11 +4841,11 @@ function drawAmberSkin(x,p,info){
  var speed=Math.abs(p.vx);
  if(speed<150&&p.atkT<=0&&p.dodgeT<=0&&p.neuroT<=0)return;
  var flow=clamp(speed*0.09,6,38),wav=Math.sin(globalT*8.4)*3.4;
- pixCloth(x-p.dir*6,p.y-96+bob,
-  x-p.dir*(24+flow*0.6),p.y-90+wav,
-  x-p.dir*(34+flow),p.y-76+wav*1.5,
+ pixCloth(x-p.dir*6,p.y-72+bob,
+  x-p.dir*(24+flow*0.6),p.y-67+wav,
+  x-p.dir*(34+flow),p.y-56+wav*1.5,
   7,3,'#92400e','#f59e0b',3);
- if(p.neuroT>0)drawGlow(x-p.dir*12,p.y-82+bob,30,'#f59e0b',0.2)}
+ if(p.neuroT>0)drawGlow(x-p.dir*12,p.y-64+bob,30,'#f59e0b',0.2)}
 /* Esquadrão de Contenção: capacete escuro, coluna de lentes violeta + pontos
    ciano em arranjo próprio, colete da ORDEM ZERO com chevron violeta. */
 function drawSquadGear(e,x,y,info,bob,alpha,rot){
@@ -4927,46 +4944,51 @@ function drawContainmentCraft(ax,ay,sc,flip,alpha){
  drawGlow(ax,ay,190*sc,'#a855f7',0.16)}
 
 function kaelFeet(p,info){
+ /* 1.9 POSTURA: quadril alinhado sob o tronco (~-58 no idle), pes
+    plantados perto da linha do corpo e joelho com flexao contida
+    (bend). Antes: pes a +-20 com quadril a -52 = agachamento largo
+    com joelhos estourados pra frente, silhueta quebrada. */
  if(p.dead)return null;
  var dir0=p.dir;
  if(p.slideT>0){ /* deslize: perna da frente estendida, outra flexionada */
-  return{a:{dx:dir0*40,dy:0},b:{dx:-dir0*4,dy:-5},hip:25,crop:0.58}}
+  return{a:{dx:dir0*38,dy:0},b:{dx:-dir0*2,dy:-5},hip:32,crop:0.58,bend:13}}
  if(p.dodgeT>0){ /* esquiva: centro baixo, pernas recolhidas no impulso */
   var dp=clamp(1-p.dodgeT/0.32,0,1);
-  return{a:{dx:dir0*(16+16*dp),dy:-7+7*dp},
-         b:{dx:-dir0*(24-8*dp),dy:-15+11*dp},hip:40,crop:0.6}}
- if(p.landT>0&&p.onGround){ /* aterrissagem: base larga, joelhos absorvem */
+  return{a:{dx:dir0*(15+14*dp),dy:-6+6*dp},
+         b:{dx:-dir0*(22-7*dp),dy:-13+9*dp},hip:44,crop:0.6,bend:12}}
+ if(p.landT>0&&p.onGround){ /* aterrissagem: base firme, joelhos absorvem sem quebrar */
   var lp2=clamp(p.landT/0.16,0,1);
-  return{a:{dx:dir0*(22+10*lp2),dy:0},b:{dx:-dir0*(24+10*lp2),dy:0},
-   hip:54-9*lp2,crop:0.62}}
+  return{a:{dx:dir0*(19+6*lp2),dy:0},b:{dx:-dir0*(21+6*lp2),dy:0},
+   hip:57-5*lp2,crop:0.62,bend:10}}
  var dir=p.dir,spd=Math.abs(p.vx);
- var stanceA={dx:dir*19,dy:0},stanceB={dx:-dir*21,dy:0};
+ var stanceA={dx:dir*11,dy:0},stanceB={dx:-dir*13,dy:0};
  if(!p.onGround){
   var tuck=clamp(-p.vy/700,-0.4,1);
-  return{a:{dx:dir*(17+7*tuck),dy:-25-7*tuck},
-         b:{dx:-dir*(24+8*(1-tuck)),dy:-9-13*tuck},hip:44,crop:0.64}}
+  return{a:{dx:dir*(15+6*tuck),dy:-22-6*tuck},
+         b:{dx:-dir*(21+7*(1-tuck)),dy:-8-11*tuck},hip:50,crop:0.64,bend:11}}
  if(p.atkT>0||p.heavyT>0||p.parryT>0||p.counterT>0){
   var push=clamp(info.lean,-8,22);
-  return{a:{dx:dir*(27+push*0.35),dy:0},
-         b:{dx:-dir*(30-push*0.2),dy:0},hip:55,crop:0.6}}
+  return{a:{dx:dir*(24+push*0.3),dy:0},
+         b:{dx:-dir*(27-push*0.18),dy:0},hip:57,crop:0.6,bend:9}}
  var moveDir=p.vx!==0?Math.sign(p.vx):dir;
- var amp=clamp(15+spd*0.058,17,36);
- var lift=clamp(3.5+spd*0.036,5,16);
+ var amp=clamp(13+spd*0.05,15,31);
+ var lift=clamp(3+spd*0.03,4.5,13);
  var ga=gaitFoot(p.gaitPhase||0,amp,lift,moveDir);
  var gb=gaitFoot((p.gaitPhase||0)+Math.PI,amp,lift,moveDir);
  var blend=clamp(p.legBlend||0,0,1);
- /* parado: peso trocando de perna, joelhos relaxados */
- var weight=Math.sin(globalT*0.42)*2.2;
+ /* parado: troca de peso sutil, pes plantados na mesma linha */
+ var weight=Math.sin(globalT*0.42)*1.3;
  stanceA.dx+=weight;stanceB.dx+=weight*0.55;
  return{a:{dx:lerp(stanceA.dx,ga.dx,blend),dy:lerp(0,ga.dy,blend)},
         b:{dx:lerp(stanceB.dx,gb.dx,blend),dy:lerp(0,gb.dy,blend)},
-        hip:spd>180?50:54,crop:spd>42?0.66:0.62}}
+        hip:spd>42?(spd>180?55:57):59,
+        crop:spd>42?0.66:0.62,bend:spd>42?10.5:6.5}}
 function drawKaelHairEye(x,p,info){
  if(p.dead)return;
  var bob=info.bob,dir=p.dir;
- var headX=x+dir*3,headY=p.y-111+bob;
- if(!p.onGround)headY=p.y-98+bob;
- if(p.atkT>0||p.heavyT>0)headY=p.y-104+bob;
+ var headX=x+dir*5,headY=p.y-84+bob;
+ if(!p.onGround)headY=p.y-80+bob;
+ if(p.atkT>0||p.heavyT>0)headY=p.y-82+bob;
  /* cabelo com atraso: mechas em blocos de pixel atras da cabeca */
  var flow=clamp(-p.vx*dir*0.055,-5,22)+(roomCur&&roomCur.id==='trem'?13:0);
  for(var i=0;i<3;i++){
@@ -4976,31 +4998,39 @@ function drawKaelHairEye(x,p,info){
    headX-dir*(23+flow),headY+11+i*6+sway*1.5,
    6-i,3,i===1?'#2e1065':'#0a0618',i===1?'#6d28d9':null,3)}
  /* olho cibernetico violeta: pixel aceso, halo contido */
- var eyeX=headX+dir*8,eyeY=headY+3;
+ var eyeX=headX+dir*5,eyeY=headY+4;
  drawGlow(eyeX,eyeY,9,'#a855f7',0.4+Math.sin(globalT*3.4)*0.12);
  pixRect(eyeX,eyeY,4,4,'#c084fc',2);
  pixRect(eyeX,eyeY,2,2,'#f5f3ff',2)}
 function drawKaelIdleArm(x,p,info){
  var st=p.idleStage||'breathe';
  if(p.dead||st==='breathe')return;
+ /* so desenha na pose ancorada: fora dela, nada de cigarro solto */
+ if(!spriteReady||!p.onGround||Math.abs(p.vx)>22||p.atkT>0||
+    p.heavyT>0||p.dodgeT>0||p.slideT>0||p.hurtT>0)return;
  var dir=p.dir,bob=info.bob,stT=p.idleStageT||0;
- /* 1.8: mao/ponta/boca da mesma pose que gera a fumaca */
  var pose=kaelCigPose(p,x,bob);
  var shoulder=pose.shoulder,hand=pose.hand,tip=pose.tip;
- var elbow={x:(shoulder.x+hand.x)/2+dir*8,
-            y:(shoulder.y+hand.y)/2+13};
- /* manga do casaco + antebraco */
- segPoly(shoulder.x,shoulder.y,elbow.x,elbow.y,11,8.5,
-  amberSkinOn()?'#4a2c10':'#1d123d');
- segPoly(elbow.x,elbow.y,hand.x,hand.y,8,6.2,
-  amberSkinOn()?'#5b3a16':'#261653');
+ var elbow={x:(shoulder.x+hand.x)/2+dir*5,
+            y:(shoulder.y+hand.y)/2+10};
+ var amber=amberSkinOn();
+ /* contorno escuro primeiro: o braco se le contra qualquer fundo */
+ segPoly(shoulder.x,shoulder.y,elbow.x,elbow.y,13,10,'#070313');
+ segPoly(elbow.x,elbow.y,hand.x,hand.y,10,8,'#070313');
+ /* manga do casaco com luz fosca (nao some no fundo roxo) */
+ segPoly(shoulder.x,shoulder.y,elbow.x,elbow.y,10.5,8,
+  amber?'#6b4218':'#3a2470');
+ segPoly(elbow.x,elbow.y,hand.x,hand.y,7.6,6,
+  amber?'#7d4f1e':'#462c84');
  if(tip){
   var ember=st==='drag'?1:st==='light'?0.75:
-   0.52+Math.sin(globalT*4.6)*0.18;
+   0.55+Math.sin(globalT*4.6)*0.18;
   drawCigarette(hand,tip,dir,1,ember)}
- /* luva por cima da base do cigarro: preso entre os dedos */
- pixRect(hand.x,hand.y,8,8,'#0d0820',3);
- pixRect(hand.x+dir*2,hand.y-2,3,3,'#3d2673',3);
+ /* punho + dedos por cima da base da haste: preso entre os dedos */
+ pixRect(hand.x,hand.y,10,9,'#150b30',3);
+ pixRect(hand.x+dir*3.6,hand.y-2.4,5,3.6,'#c98a5e',3);
+ pixRect(hand.x+dir*3.2,hand.y+2.4,4.6,3.4,'#a96f47',3);
+ pixRect(hand.x-dir*2,hand.y-3,3,3,amber?'#b45309':'#5b3a9e',3);
  if(st==='light'&&tip&&stT>0.35&&stT<0.9){
   /* chama do isqueiro na ponta, pequena e contida */
   var fl=1+Math.sin(globalT*31)*0.22;
@@ -5008,7 +5038,7 @@ function drawKaelIdleArm(x,p,info){
   ctx.moveTo(tip.x-3,tip.y+2);
   ctx.quadraticCurveTo(tip.x,tip.y-11*fl,tip.x+3,tip.y+2);
   ctx.quadraticCurveTo(tip.x,tip.y+5,tip.x-3,tip.y+2);ctx.fill();
-  drawGlow(tip.x,tip.y-3,17,'#f59e0b',0.5)}}
+  drawGlow(tip.x,tip.y-3,15,'#f59e0b',0.5)}}
 function drawKaelGhost(g){
  /* pos-imagem translucida fragmentada: fatias horizontais deslocadas,
     azul-ciano + violeta com detalhe avermelhado, alongada com a
@@ -5041,9 +5071,9 @@ function drawKaelGhost(g){
  if(g.neuro&&Q()>=1){
   /* detalhe avermelhado: olho/coluna da pos-imagem + aberracao */
   ctx.save();ctx.globalAlpha=baseA*1.15;
-  pixRect(gx+g.dir*11,g.y-108,4,4,'#fb7185',2);
-  pixRect(gx-g.dir*7,g.y-88,3,7,'#f43f5e',2);
-  pixRect(gx-g.dir*8,g.y-72,3,5,'#fb7185',2);
+  pixRect(gx+g.dir*10,g.y-80,4,4,'#fb7185',2);
+  pixRect(gx-g.dir*7,g.y-68,3,7,'#f43f5e',2);
+  pixRect(gx-g.dir*8,g.y-56,3,5,'#fb7185',2);
   ctx.restore();
   if((g.spd||0)>520)
    drawSpriteArt(anim,idxF,gx+3.5,g.y,g.dir,126,baseA*0.32,null,
@@ -5064,20 +5094,20 @@ function drawPlayer(){var p=player;if(!p)return;
   var lift=p.onGround?0:clamp(p.vy*0.02,-14,16);
   var coatBase=amberSkinOn()?'#4a2c10':'#1d123d';
   var coatEdge=amberSkinOn()?'#92400e':'#3d2673';
-  var coatLen=(amberSkinOn()?34:50)+flow;
-  pixCloth(x-p.dir*8,p.y-84+info.bob,
-   x-p.dir*(40+flow),p.y-54+wav+lift,
-   x-p.dir*coatLen,p.y-(amberSkinOn()?34:20)+wav*1.6+lift,
+  var coatLen=(amberSkinOn()?30:38)+flow;
+  pixCloth(x-p.dir*8,p.y-66+info.bob,
+   x-p.dir*(40+flow),p.y-44+wav+lift,
+   x-p.dir*coatLen,p.y-(amberSkinOn()?30:17)+wav*1.6+lift,
    17,7,coatBase,coatEdge,3);
-  pixCloth(x-p.dir*10,p.y-58+info.bob*0.5,
+  pixCloth(x-p.dir*10,p.y-50+info.bob*0.5,
    x-p.dir*(32+flow*0.6),p.y-30+wav2,
    x-p.dir*(coatLen*0.72),p.y-10+wav2*0.7,
    13,6,shadeCol(coatBase,0.72),null,3)}
  if(!p.dead&&(Math.abs(p.vx)>210||p.dodgeT>0||p.neuroT>0)){
   var scFlow=clamp(Math.abs(p.vx)*0.08,8,36),scWav=Math.sin(globalT*8.2)*3.6;
-  pixCloth(x-p.dir*5,p.y-97+info.bob,
-   x-p.dir*(24+scFlow*0.6),p.y-90+scWav,
-   x-p.dir*(36+scFlow),p.y-78+scWav*1.5,
+  pixCloth(x-p.dir*5,p.y-74+info.bob,
+   x-p.dir*(24+scFlow*0.6),p.y-68+scWav,
+   x-p.dir*(36+scFlow),p.y-58+scWav*1.5,
    6,3,amberSkinOn()?'#b45309':'#4c1d95',
    amberSkinOn()?'#f59e0b':'#7c3aed',3)}
  var filter=p.hurtT>0.1?'brightness(1.9) saturate(0.3)':
@@ -5102,8 +5132,8 @@ function drawPlayer(){var p=player;if(!p)return;
     so um halo suave atras do corpo pra separar do fundo. */
  drawGlow(x,p.y-62,62,amberSkinOn()?'#f59e0b':'#7c3aed',0.07);
  if(amberSkinOn()&&!p.dead)drawAmberSkin(x,p,info);
- if(feet)drawLegsPair(x,p.y,p.y-feet.hip+info.bob+info.hip*0.22,p.dir,1,
-  amberSkinOn()?KAEL_AMBER_PAL:KAEL_PAL,feet.a,feet.b,1);
+ if(feet)drawLegsPair(x,p.y,p.y-feet.hip+info.bob*0.55+info.hip*0.18,p.dir,1,
+  amberSkinOn()?KAEL_AMBER_PAL:KAEL_PAL,feet.a,feet.b,1,feet.bend);
  if(neuroEnv>0.03&&!p.dead){
   /* contorno luminoso azulado/violeta sem esconder a pixel art */
   drawSpriteArt(info.anim,info.idxF,x-p.dir*2.5,p.y+info.bob,p.dir,
@@ -5113,7 +5143,7 @@ function drawPlayer(){var p=player;if(!p)return;
   /* nos do implante na coluna */
   ctx.save();ctx.globalAlpha=0.85*neuroEnv;
   for(var ni=0;ni<3;ni++)
-   pixRect(x-p.dir*9,p.y-94+ni*11+info.bob,4,4,
+   pixRect(x-p.dir*9,p.y-72+ni*10+info.bob,4,4,
     ni===1?'#fb7185':'#67e8f9',2);
   ctx.restore()}
  if(!drawSpriteArt(info.anim,info.idxF,x,p.y+info.bob,p.dir,info.th,1,
@@ -6144,7 +6174,7 @@ function chooseEnding(kind){
  var ark=Math.round(1500*DIFF[save.difficulty].ark);save.ark+=ark;persist();
  SFX.unlock();cine(2.5);
  var e=ENDINGS[kind],rank=rankFor();
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>'+e.name+'</h2><p>'+e.txt+'</p>'+
   '<div class="grid2"><div class="card">Ranking final<br><span class="rank">'+rank+'</span></div>'+
   '<div class="card">Recompensa<br><b style="color:#fbbf24">+'+ark+' ARK</b><br><span class="sub">Total: '+save.ark+' ARK</span></div>'+
   '<div class="card">Sua jornada<br><b>'+save.stats.kills+' abates</b><br><span class="sub">Parries perfeitos: '+save.stats.parries+' · Finalizadores: '+save.stats.finishers+'<br>Mortes: '+save.stats.deaths+' · Dificuldade: '+DIFF[save.difficulty].name+'</span></div>'+
@@ -6318,7 +6348,7 @@ function travelTo(roomId,ch){
  loadRoom('hub',300,true);state='game';showGameUI();
  toast('BECO DA NIX','O trio te espera.')}
 function showCredits(){
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>Créditos</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Créditos</h2>'+
   '<p><b>CYBER LOTUS</b> — ação/aventura cyberpunk no universo <b>ELYSIUM</b>, Velmora, 2196.</p>'+
   '<ul class="demoList">'+
   '<li><b>Kael Veyr</b> — o mercenário de preto e roxo, katana, Mantis Blades e Gorilla Arm.</li>'+
@@ -6529,7 +6559,7 @@ function odRestoreUnlocks(){
   save.odBackup=null;persist()}
  if(typeof refreshTouchButtons==='function')refreshTouchButtons()}
 function showOverdrive(){initAudio();
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>OVERDRIVE — tudo liberado</h2>'+
  '<p>DLC pessoal de acesso total, com a skin <b style="color:#fbbf24">Runner Âmbar</b> do Kael: <b>todos os capítulos abertos desde o início</b> — parry, deslize, salto duplo, air dash, wall run, gancho, NEUROBLITZ, EMP, Temporal e Nó Cego. A arma (katana, Mantis ou Gorilla) você escolhe antes de cada capítulo e fica com ela até o fim. Sem grind e sem trava.</p>'+
   '<button class="btn" onclick="showWeaponSelect(\'overdrive\')">Arma da fase: '+weaponName()+'<small>Escolha antes de entrar — vale o capítulo inteiro</small></button><div class="grid2">';
  OD_CHAPTERS.forEach(function(c){var done=save.overdrive.cleared['od'+c.n];
@@ -7080,7 +7110,7 @@ function menuButtons(){var b=[];
  b.push('<button class="btn" onclick="showContracts(false)">Contratos<small>Missões secundárias por ARK</small></button>');
  b.push('<button class="btn" onclick="showCodex()">Códice<small>Como jogar · universo · implantes</small></button>');
  b.push('<button class="btn" onclick="showSettings()">Configurações<small>HUD, som, dificuldade, paisagem</small></button>');
- b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.8 OVERDRIVE</small></button>');
+ b.push('<button class="btn" onclick="showCredits()">Créditos<small>CYBER LOTUS — Versão 1.9 OVERDRIVE</small></button>');
  return b.join('')}
 function showMenu(){odRestoreUnlocks();od=null;odLock=false;$('odTop').style.display='none';
  state='menu';mode='story';gameActive=false;boss.active=false;radioQueue=[];
@@ -7105,7 +7135,7 @@ function pickDifficultyPanel(){panel('<h2>Dificuldade</h2><p>Inimigos batem fort
 function newGame(diff){var st=save.settings;save=defaultSave();save.settings=st;
  save.difficulty=diff;save.started=true;persist();startGame(false)}
 function showChapters(){
- var h='<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
+ var h='<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Campanha — ELYSIUM</h2>'+
   '<p>Seis capítulos jogáveis em Velmora e além. Complete um para liberar o próximo; rejogue qualquer capítulo liberado quando quiser.</p><div class="grid2">';
  CHAPTERS.forEach(function(c){var done=c.done&&c.done(),open=chapterUnlocked(c.n);
   h+='<button class="card chapterCard'+(open?'':' locked')+'" onclick="'+
@@ -7167,7 +7197,7 @@ function claimContract(id,fromGame){var c=CONTRACTS[id],st=save.contracts[id];
 function closePanelToGame(){state=mode==='moto'?'moto':'game';showGameUI()}
 function showCodex(){var u=save.unlocked;
  function row(name,keys,desc,got){return '<div class="card'+(got?'':' locked')+'"><b>'+name+'</b> <span class="sub">'+keys+'</span><div class="sub">'+desc+(got?'':'<br><b>Ainda não desbloqueado.</b>')+'</div></div>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Códice de Velmora</h2>'+
  '<p><b>Campanha:</b> 6 capítulos — Último Contrato (Executor V-01), Ecos da Máquina (Mantis), Ordem de Silêncio (General Raven), Memórias Mortas (O Vazio), O Peso da Consciência (TITAN-09) e Florescer no Vazio (LOTUS, com três finais: Humanidade, Evolução ou O Vazio). Distritos interconectados com atalhos de volta ao Beco da Nix.</p>'+
  '<h3>Combate</h3><div class="grid2">'+
  row('Arma da fase','menu · ATACAR / J','Uma arma por fase, escolhida no menu antes de entrar: KATANA (arco amplo), MANTIS BLADES (4 cortes gêmeos rapidíssimos) ou GORILLA ARM (soco pesado que quebra fadiga). Sem trocar no meio da luta.',true)+
@@ -7193,7 +7223,7 @@ function showCodex(){var u=save.unlocked;
  backBtn())}
 function showSettings(){var s=save.settings;
  function sw(id,label){return '<label class="row">'+label+'<button class="switch '+(s[id]?'on':'')+'" onclick="toggleSetting(\''+id+'\')">'+(s[id]?'LIGADO':'DESLIGADO')+'</button></label>'}
- panel('<div class="demoKicker">CYBER LOTUS — Versão 1.8 OVERDRIVE</div><h2>Configurações</h2>'+
+ panel('<div class="demoKicker">CYBER LOTUS — Versão 1.9 OVERDRIVE</div><h2>Configurações</h2>'+
  '<label class="row">Dificuldade<select onchange="setDifficulty(this.value)">'+
   Object.keys(DIFF).map(function(k){return '<option value="'+k+'"'+(save.difficulty===k?' selected':'')+'>'+DIFF[k].name+'</option>'}).join('')+'</select></label>'+
  '<label class="row">Música<input type="range" min="0" max="1" step="0.05" value="'+s.music+'" oninput="setVol(\'music\',this.value)"></label>'+
@@ -7216,9 +7246,9 @@ function showSettings(){var s=save.settings;
  '<button class="btn" onclick="goFullscreen()">⛶ Tela cheia + paisagem</button>'+
  '<button class="btn" onclick="toggleRotate()">⟳ Girar tela (paisagem forçada)</button>'+
  (gameActive?'<button class="btn primary" onclick="closePanelToGame()">Voltar ao jogo</button>':'')+
- '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.8 inclui</small></button>'+
+ '<button class="btn" onclick="showDemoIntro()">Sobre o jogo<small>O que a Versão 1.9 inclui</small></button>'+
  '<button class="btn" onclick="showCredits()">Créditos</button>'+
- '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 1.8 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
+ '<p style="color:#c4b5fd;font-size:13px;line-height:1.5">CYBER LOTUS — Versão 1.9 OVERDRIVE · 6 capítulos · 3 finais · Nó Cego alternável<br>Fragmentos de memória: '+memoryCount()+'/12 · Caches do Nó: '+save.stats.phaseCaches+'<br>Universo ELYSIUM · Velmora, 2196 · Kael Veyr, Nix, Roux e Mika.<br>O progresso fica salvo neste aparelho.</p>'+
  backBtn())}
 function toggleSetting(id){save.settings[id]=!save.settings[id];persist();
  if(id==='rain'&&rainGain)rainGain.gain.value=save.settings.rain?0.016:0;
@@ -7266,14 +7296,14 @@ function restartCurrent(){if(mode==='overdrive'&&od)startOverdrive(od.ch);
 /* cartão inicial da demo */
 function dismissDemoIntro(){save.settings.demoSeen=true;save.settings.seen16=true;
  save.settings.seen17=true;persist();showMenu()}
-function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.8</h2>'+
+function showDemoIntro(){panel('<div class="demoKicker">Bem-vindo a Velmora</div><h2>CYBER LOTUS — Versão 1.9</h2>'+
  '<ul class="demoList">'+
  '<li><b>NEUROBLITZ:</b> aceleração temporal do OSIRIS FRAME, disponível desde o início no botão NEUROBLITZ (ou tecla N). O mundo quase congela — inimigos e projéteis pesados e lentos — enquanto Kael corre e corta com pós-imagens ciano/violeta. Medidor próprio: enche com golpes e parry; aperte de novo para desligar e guardar a carga.</li>'+
  '<li><b>Pernas pixeladas:</b> calça e bota em blocos de pixel com sombreamento em degraus, articuladas e sincronizadas com a distância — Kael, inimigos, NPCs e cidadãos, sem deslizar como PNG e sem tubo de metal.</li>'+
  '<li><b>Sem borda branca:</b> franja do recorte limpa e sprite pixel-crisp, integrado ao fundo com rim violeta sutil.</li>'+
  '<li><b>Espada refeita:</b> antecipação, varredura com a lâmina visível e afterimages finos do arco, impacto e recuperação — sem faíscas no golpe normal (só no impacto do NEUROBLITZ).</li>'+
  '<li><b>Fundo vivo em camadas (1.8):</b> nada de imagem estática — skyline, fachadas comerciais, estações com azulejos/colunas/placas balançando, letreiros falhando, veículos ao fundo, trem, hologramas e chuva com reflexos, cada distrito com sua paleta (beco violeta, rua azul-marinho, entardecer, amanhecer, estações verde-limão/ciano/violeta).</li>'+
- '<li><b>Detalhes 1.8:</b> cigarro preso na mão do Kael e dos cidadãos (a fumaça nasce na brasa/boca), barra de vida e do chefe ancoradas no topo da tela e rastros do NEUROBLITZ permanecendo mais tempo antes de sumir.</li>'+
+ '<li><b>Detalhes 1.9:</b> cigarro ancorado na mão desenhada do Kael em todo o ritual (bolso, acende, boca, tragada) e nos cidadãos, com punho e dedos sobre a haste e fumaça nascendo na brasa/boca; postura das pernas refeita (quadril alinhado, joelhos na direção certa, pés plantados) no idle, andar, correr e aterrissagem. Barra de vida no topo e rastros longos do NEUROBLITZ mantidos.</li>'+
  '<li><b>Velmora viva:</b> chuva dinâmica com relâmpagos, cidadãos em silhueta conversando/fumando/sentados e perseguição de moto ao blindado da Vanthra (hack de 10 minutos com barra vermelha no topo).</li></ul>'+
  '<p><b>Celular deitado</b>, de preferência em tela cheia. Teclado: A/D, Espaço, J, L, F, R, H, N (NEUROBLITZ), B, M, O (hackear). Progresso salvo neste aparelho. Qualidade visual nas Configurações reduz os efeitos do NEUROBLITZ em aparelhos fracos.</p>'+
  (save.started?'<button class="btn primary" onclick="save.settings.demoSeen=true;save.settings.seen16=true;save.settings.seen17=true;persist();startGame(true)">Continuar a campanha</button>':'')+
